@@ -1,0 +1,41 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'wp_head', function () {
+	if ( ! flab_is_lab_page() ) {
+		return;
+	}
+	$home  = home_url( '/' );
+	$offer = array();
+	foreach ( flab_services() as $s ) {
+		$offer[] = array(
+			'@type'       => 'Offer',
+			'itemOffered' => array( '@type' => 'Service', 'name' => $s[0], 'url' => home_url( $s[1] ) ),
+		);
+	}
+	$areas = array();
+	foreach ( array_filter( array_map( 'trim', explode( ',', flab_opt( 'cities' ) ) ) ) as $c ) {
+		$areas[] = array( '@type' => 'City', 'name' => $c );
+	}
+	$org = array(
+		'@context'           => 'https://schema.org',
+		'@type'              => 'ProfessionalService',
+		'@id'                => $home . '#organization',
+		'name'               => 'frshlabs',
+		'url'                => $home,
+		'telephone'          => flab_tel(),
+		'areaServed'         => $areas,
+		'knowsLanguage'      => array( 'en', 'es' ),
+		'hasOfferCatalog'    => array( '@type' => 'OfferCatalog', 'name' => 'Digital Marketing Agency Services', 'itemListElement' => $offer ),
+	);
+	$logo = get_site_icon_url( 512 );
+	if ( $logo ) {
+		$org['logo'] = $logo;
+	}
+	$faq = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+	foreach ( flab_faqs() as $f ) {
+		$faq['mainEntity'][] = array( '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ) );
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( $faq, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+}, 20 );

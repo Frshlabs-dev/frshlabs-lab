@@ -1,0 +1,10 @@
+Hero footage: free stock lab clips, graded and cut by FrshLabs, shown as an image sequence (assets/seq).
+Mixkit (mixkit.co), Mixkit Stock Video Free License, commercial use allowed, no attribution required:
+47782, 47780, 4733, 47584, 45699, 17497, 6412, 17456, 4719, 33268, 17556, 29979, 3839
+Pixabay (pixabay.com), Pixabay Content License, commercial use allowed, no attribution required:
+262188, 262187, 262189, 86259, 216233, 76396, 76395
+Beat cuts (seconds): 0, 9, 20.2, 32.2, 44.2, 54.7
+
+FAQ call voices: interrogator = Azure "Jenny" (angry style) generated via texttovoice.online (check its commercial-use terms before launch); agent = Google Translate TTS (unofficial) pitch- and formant-shifted to a male voice. Desk slam and static are synthesized.
+
+FAQ call bed: synthesized radio static (generated, no licence needed).

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": { "title": "FrshLabs lab home page", "description": "Fresh WordPress with Contact Form 7 and the frshlabs-lab plugin from main." },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "login", "username": "admin" },
+    { "step": "setSiteOptions", "options": { "blogname": "FrshLabs", "permalink_structure": "/%postname%/" } },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "contact-form-7" }, "options": { "activate": true } },
+    { "step": "installPlugin", "pluginData": { "resource": "git:directory", "url": "https://github.com/Frshlabs-dev/frshlabs-lab", "ref": "main", "refType": "branch", "path": "frshlabs-lab" }, "options": { "activate": true } },
+    { "step": "writeFile", "path": "/wordpress/wp-content/mu-plugins/playground-mail.php", "data": "<?php\n// Playground only: there is no mail server here, so mail counts as sent. Submissions still land in Lab Requests.\nadd_filter( 'pre_wp_mail', '__return_true' );\n" }
+  ]
+}

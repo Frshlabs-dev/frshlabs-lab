@@ -1,0 +1,117 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+function flab_register_cpt() {
+	register_post_type( 'flab_request', array(
+		'labels'          => array( 'name' => 'Lab Requests', 'singular_name' => 'Lab Request', 'menu_name' => 'Lab Requests' ),
+		'public'          => false,
+		'show_ui'         => true,
+		'menu_icon'       => 'dashicons-filter',
+		'supports'        => array( 'title' ),
+		'capability_type' => 'post',
+		'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+		'map_meta_cap'    => true,
+	) );
+}
+add_action( 'init', 'flab_register_cpt' );
+
+add_action( 'wp_ajax_flab_request', 'flab_handle_request' );
+add_action( 'wp_ajax_nopriv_flab_request', 'flab_handle_request' );
+
+function flab_handle_request() {
+	if ( ! check_ajax_referer( 'flab_request', 'nonce', false ) ) {
+		wp_send_json_error( array( 'msg' => 'Session expired. Refresh the page and try again.' ), 403 );
+	}
+	if ( ! empty( $_POST['website'] ) ) { // honeypot
+		wp_send_json_success();
+	}
+	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key = 'flab_rl_' . md5( $ip );
+	$n   = (int) get_transient( $key );
+	if ( $n >= 6 ) {
+		wp_send_json_error( array( 'msg' => 'Too many requests. Please call us instead.' ), 429 );
+	}
+	set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
+
+	$kind  = in_array( $_POST['kind'] ?? '', array( 'calculator', 'estimate' ), true ) ? sanitize_key( $_POST['kind'] ) : 'intake';
+	$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+	if ( ! is_email( $email ) ) {
+		wp_send_json_error( array( 'msg' => 'Enter a valid email.' ), 400 );
+	}
+	$data = array(
+		'kind'     => $kind,
+		'email'    => $email,
+		'name'     => sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ),
+		'city'     => sanitize_text_field( wp_unslash( $_POST['city'] ?? '' ) ),
+		'services' => array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['services'] ?? array() ) ),
+		'ref'      => sanitize_text_field( wp_unslash( $_POST['ref'] ?? '' ) ),
+		'visits'   => absint( $_POST['visits'] ?? 0 ),
+		'conv'     => (float) ( $_POST['conv'] ?? 0 ),
+		'aov'      => absint( $_POST['aov'] ?? 0 ),
+		'lift'     => sanitize_text_field( wp_unslash( $_POST['lift'] ?? '' ) ),
+		'platform' => sanitize_text_field( wp_unslash( $_POST['platform'] ?? '' ) ),
+		'estimate' => sanitize_text_field( wp_unslash( $_POST['estimate'] ?? '' ) ),
+		'page'     => esc_url_raw( wp_unslash( $_POST['page'] ?? '' ) ),
+		'time'     => current_time( 'mysql' ),
+	);
+	if ( 'intake' === $kind && ( '' === $data['name'] || '' === $data['city'] ) ) {
+		wp_send_json_error( array( 'msg' => 'Add your name and city.' ), 400 );
+	}
+
+	$title = 'intake' === $kind
+		? sprintf( '%s · %s · %s', $data['name'], $data['city'], $data['ref'] ?: 'Intake' )
+		: ( 'estimate' === $kind ? sprintf( 'App estimate · %s · %s', $email, $data['estimate'] ) : sprintf( 'Calculator · %s · %s/mo', $email, $data['lift'] ) );
+	$id = wp_insert_post( array( 'post_type' => 'flab_request', 'post_status' => 'private', 'post_title' => $title ) );
+	if ( $id && ! is_wp_error( $id ) ) {
+		foreach ( $data as $k => $v ) {
+			update_post_meta( $id, '_flab_' . $k, $v );
+		}
+	}
+
+	// email the team
+	$to = flab_opt( 'notify' ) ?: get_option( 'admin_email' );
+	$lines = array();
+	foreach ( $data as $k => $v ) {
+		if ( '' !== $v && array() !== $v && 0 !== $v ) {
+			$lines[] = ucfirst( $k ) . ': ' . ( is_array( $v ) ? implode( ', ', $v ) : $v );
+		}
+	}
+	wp_mail( $to, 'New Lab Request: ' . $title, implode( "\n", $lines ), array( 'Reply-To: ' . ( $data['name'] ?: $email ) . ' <' . $email . '>' ) );
+
+	// optional CRM webhook
+	$hook = flab_opt( 'webhook' );
+	if ( $hook ) {
+		wp_remote_post( $hook, array(
+			'blocking' => false,
+			'timeout'  => 3,
+			'headers'  => array( 'Content-Type' => 'application/json' ),
+			'body'     => wp_json_encode( $data ),
+		) );
+	}
+	do_action( 'flab_request_received', $data, $id );
+	wp_send_json_success();
+}
+
+/* admin list columns */
+add_filter( 'manage_flab_request_posts_columns', function ( $c ) {
+	return array( 'cb' => $c['cb'], 'title' => 'Request', 'kind' => 'Form', 'email' => 'Email', 'services' => 'Services', 'date' => 'Received' );
+} );
+add_action( 'manage_flab_request_posts_custom_column', function ( $col, $id ) {
+	$v = get_post_meta( $id, '_flab_' . $col, true );
+	echo esc_html( is_array( $v ) ? implode( ', ', $v ) : $v );
+}, 10, 2 );
+
+/* read-only detail box */
+add_action( 'add_meta_boxes_flab_request', function () {
+	add_meta_box( 'flab_detail', 'Request details', function ( $post ) {
+		echo '<table class="widefat striped">';
+		foreach ( get_post_meta( $post->ID ) as $k => $v ) {
+			if ( 0 !== strpos( $k, '_flab_' ) ) {
+				continue;
+			}
+			$val = maybe_unserialize( $v[0] );
+			echo '<tr><th style="width:140px">' . esc_html( ucfirst( substr( $k, 6 ) ) ) . '</th><td>' . esc_html( is_array( $val ) ? implode( ', ', $val ) : $val ) . '</td></tr>';
+		}
+		echo '</table>';
+	}, 'flab_request', 'normal', 'high' );
+} );
