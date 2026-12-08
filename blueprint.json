@@ -49,6 +49,10 @@
       "step": "writeFile",
       "path": "/wordpress/wp-content/mu-plugins/playground-mail.php",
       "data": "<?php\n// Playground only: there is no mail server here, so mail counts as sent. Submissions still land in Lab Requests.\nadd_filter( 'pre_wp_mail', '__return_true' );\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n// Home page on the lab template, set as the front page.\n$home = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Home', 'post_name' => 'home' ) );\nupdate_post_meta( $home, '_wp_page_template', 'frshlabs-lab-home.php' );\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $home );\n$pp = (int) get_option( 'wp_page_for_privacy_policy' );\nif ( $pp ) { wp_update_post( array( 'ID' => $pp, 'post_status' => 'publish' ) ); }\n// Test copies of the three live FRSH Insights posts (placeholder excerpts) for the notes board.\nwp_delete_post( 1, true );\n$seo = wp_create_category( 'SEO' );\n$dm  = wp_create_category( 'Digital marketing' );\n$posts = array(\n\tarray( 'How to Rank on Google', '2025-03-25 00:00:00', $seo, '' ),\n\tarray( 'Why Businesses Need Digital Marketing in Lehigh Valley in 2026', '2026-04-21 09:00:00', $dm, 'Digital marketing in LV' ),\n\tarray( 'How Search Engine Marketing in Lehigh Valley Helps Businesses Get Found', '2026-04-21 10:00:00', $seo, 'SEM in Lehigh Valley' ),\n);\nforeach ( $posts as $p ) {\n\t$id = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => $p[0], 'post_date' => $p[1], 'post_excerpt' => 'Test copy for Playground: the live article is on frshlabs.co.', 'post_content' => 'Test copy for Playground: the live article is on frshlabs.co.', 'post_category' => array( $p[2] ) ) );\n\tif ( $p[3] ) { update_post_meta( $id, 'lab_note_label', $p[3] ); }\n}\nflush_rewrite_rules();\n"
     }
   ]
 }
