@@ -1,6 +1,6 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "meta": { "title": "FrshLabs lab home page", "description": "Fresh WordPress with Contact Form 7 and the frshlabs-lab plugin from main." },
+  "meta": { "title": "FrshLabs lab home page", "author": "FrshLabs", "description": "Fresh WordPress with Contact Form 7 and the frshlabs-lab plugin from main." },
   "landingPage": "/",
   "preferredVersions": { "php": "8.3", "wp": "latest" },
   "features": { "networking": true },
