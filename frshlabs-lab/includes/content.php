@@ -94,3 +94,14 @@ function flab_call_audio() {
 	}
 	return $out;
 }
+
+/**
+ * Heavy hero media (footage + frame sheets). Bundled in the plugin zip; when a build ships without them
+ * (the GitHub / Playground copy), they load from the repo's media/ folder on jsDelivr instead.
+ */
+function flab_media_url( $rel ) {
+	if ( file_exists( FLAB_DIR . 'assets/' . $rel ) ) {
+		return FLAB_URL . 'assets/' . $rel;
+	}
+	return apply_filters( 'flab_media_cdn', 'https://cdn.jsdelivr.net/gh/Frshlabs-dev/frshlabs-lab@main/media/' ) . $rel;
+}

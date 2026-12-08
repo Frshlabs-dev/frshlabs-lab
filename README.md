@@ -14,4 +14,6 @@ It loads signed in as `admin`. Form submissions show up under **Lab Requests** i
 
 Zip the `frshlabs-lab/` folder and upload it under Plugins → Add New → Upload. Install Contact Form 7 for the intake form (the plugin creates the form on first load).
 
+The hero footage and frame sheets live in `media/` and load from jsDelivr when the plugin copy here runs without them; the release zip bundles them.
+
 Credits for footage, audio and voices: `frshlabs-lab/assets/video/CREDITS.txt`.
