@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrshLabs Lab Homepage
  * Description: The FrshLabs "lab" homepage experience: server-rendered sections, specimen hero, morphing services bento, lab board blog, Lab Request intake with lead inbox, email + webhook delivery, and schema.
- * Version: 4.89.0
+ * Version: 4.90.0
  * Author: FrshLabs
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLAB_VER', '4.89.0' );
+define( 'FLAB_VER', '4.90.0' );
 define( 'FLAB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLAB_URL', plugin_dir_url( __FILE__ ) );
 define( 'FLAB_TEMPLATE', 'frshlabs-lab-home.php' );
@@ -61,19 +61,15 @@ add_action( 'wp_enqueue_scripts', function () {
 		'nonce' => wp_create_nonce( 'flab_request' ),
 	) ) . ';' . flab_viewport_adapter_js() );
 
-	wp_enqueue_script( 'flab-main', FLAB_URL . 'assets/lab-main.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-bento', FLAB_URL . 'assets/lab-bento.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-hero', FLAB_URL . 'assets/lab-hero.js', array( 'flab-core', 'flab-bento' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-video', FLAB_URL . 'assets/lab-video.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-folders', FLAB_URL . 'assets/lab-folders.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-redact', FLAB_URL . 'assets/lab-redact.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-wiretap', FLAB_URL . 'assets/lab-wiretap.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-tests', FLAB_URL . 'assets/lab-tests.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-ptable', FLAB_URL . 'assets/lab-ptable.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-specimens', FLAB_URL . 'assets/lab-specimens.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-mega', FLAB_URL . 'assets/lab-mega.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-cursor', FLAB_URL . 'assets/lab-cursor.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'flab-flow', FLAB_URL . 'assets/lab-flow.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	/* v4.90 (decision 311): one minified, deferred bundle (assets/lab.min.js) when present; the readable sources are the fallback */
+	$flab_js = array( 'main', 'bento', 'video', 'folders', 'redact', 'wiretap', 'tests', 'ptable', 'specimens', 'mega', 'cursor', 'flow' );
+	if ( file_exists( FLAB_DIR . 'assets/lab.min.js' ) ) {
+		wp_enqueue_script( 'flab-app', FLAB_URL . 'assets/lab.min.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	} else {
+		foreach ( $flab_js as $flab_j ) {
+			wp_enqueue_script( 'flab-' . $flab_j, FLAB_URL . 'assets/lab-' . $flab_j . '.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
+	}
 } );
 
 /**
