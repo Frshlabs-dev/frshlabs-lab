@@ -2089,3 +2089,5 @@ html.th-lt #vp .fln2{border-bottom-color:#0A0C00!important}
 /* v4.82 (decision 303): the menu no longer locks scrolling with overflow:hidden (that unstuck the nav when opened mid-page, leaving a blank bar); scrolling is blocked in JS instead */
 html.mg-lock,html.mg-lock body{overflow:visible!important}
 html.mg-lock{overflow-y:scroll!important}
+/* v4.83 (decision 304): case-file track bleeds into the page gutters so the first tilted folder's edge isn't clipped; outgoing headline words travel far enough to fully hide inside their masks */
+#vp #services.hz .hzpin{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut)}
