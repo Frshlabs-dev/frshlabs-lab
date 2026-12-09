@@ -9,7 +9,7 @@
 	c.innerHTML = '<div class="fc-r">' + src.outerHTML + '</div>' +
 		'<svg class="fc-t" viewBox="-50 -50 100 100"><circle r="46" class="t1"/><circle r="31" class="t2"/><circle r="16" class="t3"/><circle r="5" class="t4"/><path d="M0 -50V-38M0 38V50M-50 0H-38M38 0H50"/></svg>' +
 		'<span class="fc-ax fc-x"></span><span class="fc-ax fc-y"></span>' +
-		'<svg class="fc-p" viewBox="-30 -15 34 30"><g class="fc-pg"><path class="p1" d="M0 0 L-26 -11 L-18 0 Z"/><path class="p2" d="M0 0 L-18 0 L-26 11 Z"/><path class="p3" d="M-18 0 L-21 6 L-14 2 Z"/></g></svg>';
+		'<svg class="fc-p" viewBox="-2 -2 26 26"><path class="p1" d="M0 0 L22 9 L10 11 Z"/><path class="p2" d="M0 0 L10 11 L9 22 Z"/><path class="p3" d="M10 11 L13 16 L9 22 Z"/></svg>';
 	document.body.appendChild(c); document.documentElement.classList.add('flcur-on');
 	var pg = c.querySelector('.fc-pg'), ang = -135, tgt = -135, px = 0, py = 0, ax = c.querySelector('.fc-x'), ay = c.querySelector('.fc-y'), lastT = null, pad = function (n) { return ('000' + Math.max(0, Math.round(n))).slice(-4); }, dev = document.getElementById('dev'), x = -200, y = -200, cx = x, cy = y, raf = 0, shown = false;
 	var HOT = 'a,button,label,select,summary,[role="button"],[role="switch"],.pt-el,.mg-t,.wcallb,.nt,.mrow,.sfd,canvas.wwave';
@@ -26,18 +26,14 @@
 		return 'dark';
 	}
 	function tick() {
-		cx += (x - cx) * (reduce ? 1 : .35); cy += (y - cy) * (reduce ? 1 : .35);
+		var k = c.classList.contains('big') && !reduce ? .5 : 1; cx += (x - cx) * k; cy += (y - cy) * k;
 		c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
 		/* the paper plane banks toward where it is flying, then settles back to a pointer angle */
-		var d = ((tgt - ang + 540) % 360) - 180; ang += d * (reduce ? 1 : .18);
-		pg.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ')');
-		raf = Math.abs(x - cx) + Math.abs(y - cy) > .2 || Math.abs(d) > .5 ? requestAnimationFrame(tick) : 0;
+		raf = Math.abs(x - cx) + Math.abs(y - cy) > .2 ? requestAnimationFrame(tick) : 0;
 	}
 	var settle = 0;
 	addEventListener('pointermove', function (e) {
 		if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-		var vx = e.clientX - px, vy = e.clientY - py; px = e.clientX; py = e.clientY;
-		if (vx * vx + vy * vy > 9) tgt = Math.atan2(vy, vx) * 180 / Math.PI; clearTimeout(settle); settle = setTimeout(function () { tgt = -135; if (!raf) raf = requestAnimationFrame(tick); }, 260);
 		x = e.clientX; y = e.clientY; ax.textContent = 'X ' + pad(x); ay.textContent = 'Y ' + pad(y + (scrollY || 0));
 		if (!shown) { shown = true; cx = x; cy = y; c.classList.add('on'); }
 		var t = e.target, big = false;
