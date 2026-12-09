@@ -1264,12 +1264,12 @@ body.flab-page{margin:0;background:#0A0C00}
 
 /* ===== v4.18 page flow (lab-flow.js) ===== */
 /* one canvas colour for the whole page that fades between light and dark sections */
-#vp.flow{transition:background-color .8s cubic-bezier(.4,0,.2,1)}
+#vp.flow{transition:none}
 #vp.flow.th-lt{background-color:#F4F3EE}
 #vp.flow.th-dk{background-color:#0A0C00}
 #vp.flow section.lt:not(#dev),#vp.flow section.dk:not(#dev){background-color:transparent;transition:color .6s}
 /* top bar follows the theme */
-html .flnav{transition:background-color .6s,border-color .6s}
+html .flnav{transition:border-color .3s}
 html.th-lt .flnav{background:rgba(244,243,238,.94)!important;border-bottom-color:rgba(10,12,0,.1)!important}
 html.th-lt .flnav a:not(.lr),html.th-lt .flnav .fllogo,html.th-lt .flnav .mono,html.th-lt .flnav .flph{color:#0A0C00!important}
 /* headlines resolve out of a blur */
@@ -1313,3 +1313,14 @@ footer#ft .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spac
 footer#ft .row{display:flex;align-items:center;gap:12px}
 footer#ft a{color:inherit}
 footer#ft #wm{font-family:Unbounded,sans-serif;color:#F4F3EE;font-size:clamp(64px,14vw,180px)!important;font-weight:600!important}
+
+/* v4.19 services: folders travel sideways while the page scrolls (pinned to the viewport, desktop) */
+#vp #services.hz{position:relative;padding-bottom:0}
+#vp #services.hz .hzpin{position:sticky;top:56px;height:calc(100vh - 56px);min-height:600px;display:flex;flex-direction:column;overflow:hidden;padding-bottom:28px;box-sizing:border-box}
+#vp #services.hz .hzpin>p,#vp #services.hz .hzpin>.m{max-width:760px}
+#vp #services.hz #fold{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#vp #services.hz .cgrid{display:flex;flex-wrap:nowrap;gap:18px;padding-top:18px;will-change:transform;overflow:visible}
+#vp #services.hz .sfd{flex:0 0 clamp(300px,27vw,380px);height:min(50vh,400px);opacity:calc(.3 + var(--hze,1) * .7);transform:translateY(calc((1 - var(--hze,1)) * 46px)) scale(calc(.93 + var(--hze,1) * .07));transform-origin:left bottom}
+#vp #services.hz .sfd .fr2{height:100%;min-height:0;box-sizing:border-box}
+#vp #services.hz .sfd .sfp{overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+#vp #services.hz .sfd .sfp.end{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}

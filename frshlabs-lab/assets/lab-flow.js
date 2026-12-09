@@ -14,13 +14,25 @@
 	vp.classList.add('flow');
 	var secs = $$('#vp > section, #vp section.sp, #vp #dev, #vp footer#ft').filter(function (s, i, a) { return a.indexOf(s) === i; });
 
-	/* ---------- theme follows the section in the middle of the screen ---------- */
+	/* ---------- page colour is tied to scroll position (no timed fades) ----------
+	   between two sections of different tone the colour blends while the next one travels up the screen */
+	var C = { lt: [244, 243, 238], dk: [10, 12, 0] }, navEl = document.querySelector('.flnav');
+	function tone(s) { return s.classList.contains('lt') ? 'lt' : 'dk'; }
 	function theme() {
-		var probe = innerHeight * .55, cur = null;
-		for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) { cur = secs[i]; break; } }
-		if (!cur) return;
-		var lt = cur.classList.contains('lt');
-		if (vp.classList.contains('th-lt') !== lt) { [vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt); el.classList.toggle('th-dk', !lt); }); }
+		var H = innerHeight, col = null, mixT = 0, from = null, to = null;
+		for (var i = 0; i < secs.length; i++) {
+			var r = secs[i].getBoundingClientRect();
+			if (r.top <= H * .5 && r.bottom > H * .5) { from = tone(secs[i]); var nx = secs[i + 1];
+				if (nx) { var q = nx.getBoundingClientRect(); to = tone(nx); mixT = cl((H * .95 - q.top) / (H * .55), 0, 1); }
+				break; }
+		}
+		if (!from) return;
+		if (!to || to === from) mixT = 0;
+		var a = C[from], b = C[to || from], c = [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * mixT); });
+		vp.style.backgroundColor = 'rgb(' + c + ')';
+		var lt = (mixT > .5 ? (to || from) : from) === 'lt';
+		if (vp.classList.contains('th-lt') !== lt || !vp.classList.contains('th-' + (lt ? 'lt' : 'dk'))) { [vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt); el.classList.toggle('th-dk', !lt); }); }
+		if (navEl) navEl.style.setProperty('background-color', 'rgba(' + c + ',.94)', 'important');
 	}
 
 	if (reduce) { theme(); addEventListener('scroll', theme, { passive: true }); return; }
@@ -60,9 +72,34 @@
 	}
 	var hello = $('#vp #hello'), ft = $('#ft'), story = $('#vp #story'), wm = $('#wm'), cards = story ? $$('.bc', story) : [];
 
+	/* ---------- services: the folders travel sideways while the page scrolls down (desktop) ---------- */
+	var svc = $('#vp #services'), grid = $('#vp #cgrid'), pin = null, hzOn = false;
+	function hzSetup() {
+		if (!svc || !grid) return;
+		var want = innerWidth >= 900 && !grid.hidden;
+		if (want && !pin) {
+			pin = document.createElement('div'); pin.className = 'hzpin';
+			while (svc.firstChild) pin.appendChild(svc.firstChild);
+			svc.appendChild(pin); svc.classList.add('hz');
+		}
+		if (!want && pin) { while (pin.firstChild) svc.insertBefore(pin.firstChild, pin); pin.remove(); pin = null; svc.classList.remove('hz'); svc.style.height = ''; grid.style.transform = ''; }
+		hzOn = !!pin;
+		if (hzOn) { var extra = Math.max(0, grid.scrollWidth - grid.clientWidth); svc.style.height = (pin.offsetHeight + extra) + 'px'; svc.dataset.hzx = extra; }
+	}
+	if (grid && 'MutationObserver' in window) new MutationObserver(function () { hzSetup(); onScroll(); }).observe(grid, { attributes: true, attributeFilter: ['hidden'] });
+	hzSetup(); addEventListener('resize', function () { hzSetup(); });
+	var hzCards = grid ? $$('.sfd', grid) : [];
+	function hzFrame() {
+		if (!hzOn) return;
+		var r = svc.getBoundingClientRect(), span = svc.offsetHeight - pin.offsetHeight, k = span > 0 ? cl(-r.top / span, 0, 1) : 0, x = k * (+svc.dataset.hzx || 0);
+		grid.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+		var W = innerWidth;
+		hzCards.forEach(function (c) { var q = c.getBoundingClientRect(), e = cl((W - q.left) / (W * .35), 0, 1); c.style.setProperty('--hze', e.toFixed(3)); });
+	}
+
 	var ticking = false;
 	function frame() {
-		ticking = false; theme();
+		ticking = false; theme(); hzFrame();
 		var H = innerHeight;
 		if (words.length) {
 			var r = stmt.getBoundingClientRect(), k = cl((H * .88 - r.top) / (H * .55), 0, 1), n = Math.round(k * words.length);
@@ -71,6 +108,7 @@
 		if (mon) {
 			var hb = hero.getBoundingClientRect().bottom, near = false;
 			[hello, ft].forEach(function (s) { if (s) { var q = s.getBoundingClientRect(); if (q.top < H * .9 && q.bottom > 0) near = true; } });
+			if (hzOn) { var sq = svc.getBoundingClientRect(); if (sq.top < H * .5 && sq.bottom > H * .5) near = true; } /* keep the folder track clear */
 			mon.classList.toggle('on', hb < H * .2 && !near && innerWidth >= 760);
 		}
 		if (wm && ft) { var f = ft.getBoundingClientRect(), p = cl((H - f.top) / Math.max(1, f.height), 0, 1); wm.style.transform = 'translateY(' + (60 - p * 45) + '%)'; }
