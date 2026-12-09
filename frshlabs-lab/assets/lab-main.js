@@ -759,3 +759,23 @@
 		up();
 	});
 })();
+
+/* case file text: drop the bottom fade once the reader reaches the end (or when it all fits) */
+(function () {
+	var ps = [].slice.call(document.querySelectorAll('#vp .sfd .sfp'));
+	function chk(p) {
+		p.classList.toggle('end', p.scrollHeight - p.clientHeight - p.scrollTop < 4);
+	}
+	ps.forEach(function (p) {
+		p.addEventListener('scroll', function () {
+			chk(p);
+		}, { passive: true });
+		chk(p);
+	});
+	addEventListener('resize', function () {
+		ps.forEach(chk);
+	});
+	setTimeout(function () {
+		ps.forEach(chk);
+	}, 1200);
+})();

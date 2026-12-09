@@ -1804,5 +1804,22 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 #vp #flstage #services.hz.gv .hzpin,#vp #services.hz.gv .hzpin{height:auto;min-height:0;overflow:visible}
 #vp #services.hz.gv #fold{flex:none;display:block}
 #vp #services.hz.gv .cgrid{padding-top:30px}
-#vp #services.hz.gv .cgrid{align-items:start}#vp #services.hz.gv .sfd.red{height:auto;min-height:300px}
 #vp #services .svtg button:not([aria-pressed="true"]):hover{color:#FF0000}
+/* v4.96.2 case file text: always readable in full */
+/* Scroll view: the folder body scrolls with a visible scrollbar; the fade only shows while there is more to read */
+#vp #services.hz .sfd .sfp{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(10,12,0,.35) transparent;padding-right:8px}
+#vp #services.hz .sfd .sfp::-webkit-scrollbar{display:block;width:4px}
+#vp #services.hz .sfd .sfp::-webkit-scrollbar-thumb{background:rgba(10,12,0,.35);border-radius:4px}
+#vp #services.hz .sfd .sfp.end{-webkit-mask-image:none;mask-image:none}
+/* Grid view: folders grow to fit their full text, rows line up, nothing hidden */
+#vp #services.hz.gv .cgrid{align-items:stretch}
+#vp #services.hz.gv .sfd{height:auto!important;transform:none!important}
+#vp #services.hz.gv .sfd .fr2{position:relative;height:100%}
+#vp #services.hz.gv .sfd .sfp{flex:none;overflow:visible;max-height:none;-webkit-mask-image:none!important;mask-image:none!important;padding-right:0}
+#vp #services.hz.gv .sfd .sfp,#vp #services.hz.gv .sfd .sfp p:first-child{font-size:12.5px;line-height:1.6}
+#vp .sfd .redgo{display:none}
+#vp #services.hz.gv .sfd.red .bform{display:none}
+#vp #services.hz.gv .sfd.red .redgo{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:12px 20px;border-radius:999px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:inset 0 0 0 1.5px #fff!important;color:#fff!important}
+#vp #services.hz.gv .sfd.red .redgo i{background:#fff!important}
+@media (max-width:1279px){#vp #services.hz.gv .sfd.red{grid-column:span 3}}
+#vp #services.hz.gv .sfd.red .fr2>span{display:flex;flex-direction:column;align-items:flex-start}
