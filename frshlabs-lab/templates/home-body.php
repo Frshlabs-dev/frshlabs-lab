@@ -14,8 +14,8 @@
 
 <section data-l="FL-02 · Active case files" id="svcintro" class="dk sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<h2 class="h svh">Digital Marketing Agency Services</h2>
-<p class="m svp">As a top best digital marketing agency, we take the initiative to empower your brand through our digital marketing services. Our team implements digital marketing services and strategies that align with your brand's current goals and needs. We help solve digital marketing problems through innovative solutions from idea to launch. We consult you every step of the way in order to help you execute your marketing strategy.</p>
+<h2 class="h svh">We design digital experiences people feel.</h2>
+<p class="m svp">As a top best digital marketing agency, we don't make ads people scroll past. We build the moments they stop for: sites that respond as you move through them, campaigns that unfold like a story, and brands with a point of view. Emotion is what people remember, and what they remember is what they choose.</p>
 </section>
 
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">
@@ -29,8 +29,8 @@
 <section data-l="FL-04 · Field report" id="s3" class="dk sp">
 <div class="dclwrap" id="dcl">
 <div class="mono rd dclk">FL-04 · Field report</div>
-<h2 class="h dclh">Empowering Your Business in the Digital Realm</h2>
-<p class="m dclp">As a leading top best digital marketing agency we take pride in the services and expertise we bring to the table. If you ask our clients what it's like working with frshlabs, they'll talk about how much we care about their success. For us, real relationships fuel real success.</p>
+<h2 class="h dclh">Built like a lab. Run like a partner.</h2>
+<p class="m dclp">What makes a top best digital marketing agency isn't the pitch, it's what happens after. Every idea starts as an experiment: we test it, measure it and keep what works. Then we stay, the same small team from the first call to the hundredth campaign, reporting in clear numbers you can act on.</p>
 <div class="dclst">
 <div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('years'); ?>"><?php echo (int)flab_opt('years'); ?>+</div><div class="mono">Years of experience</div></div>
 <div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('projects'); ?>"><?php echo (int)flab_opt('projects'); ?>+</div><div class="mono">Successful Projects</div></div>
