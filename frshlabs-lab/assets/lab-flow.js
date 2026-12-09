@@ -165,10 +165,12 @@
 			h.classList.add('fx-tw'); tHeads.push({ h: h, sec: sec, ws: ws });
 		});
 	});
-	/* morph: each section sticks on its last screen while the next one travels up over it. During that
-	   travel the old section dissolves in place, the new one's colour fades in over it and its headline
-	   and blocks rise into the same screen. */
-	var TONE = { lt: '244,243,238', dk: '10,12,0' }, tBlk = new Map(), tX = new Map();
+	/* hand-over, built like Field report -> Declassified cases, for every pair of sections:
+	   the old section holds its last screen; its blocks dissolve upward one by one (last first) and its
+	   headline breaks up word by word; the screen colour turns if the tone changes; then the new section
+	   assembles in the same screen: headline rises word by word, blocks glide up one after another and
+	   cards/tabs/notes slide in from the left. Scroll-tied both ways; nothing is locked while you use it. */
+	var tBlk = new Map(), tItm = new Map(), tGap = 0, tMix = false;
 	function tCache() {
 		tSecs.forEach(function (sec) {
 			var bl;
@@ -176,51 +178,63 @@
 			else { var root = sec.classList.contains('hz') ? $('.hzpin', sec) : sec;
 				bl = [].slice.call(root.children).filter(function (el) { return !/^(SCRIPT|STYLE)$/.test(el.tagName) && getComputedStyle(el).position !== 'absolute'; }); }
 			tBlk.set(sec, bl);
+			tItm.set(sec, sec.id === 's3' || sec.id === 'services' ? [] : $$('.bc, .ftab, .nbd .nt, .tq, .wq, .fst, .flform', sec));
 		});
 	}
 	function tStick() {
-		var H = innerHeight;
+		var H = innerHeight; tGap = Math.round(H * .55);
 		tSecs.forEach(function (sec, i) {
 			sec.classList.add('fx-mo'); sec.style.zIndex = 2 + i;
 			if (i < tSecs.length - 1) { sec.style.position = 'sticky'; sec.style.top = Math.min(56, H - sec.offsetHeight) + 'px'; }
+			sec.style.marginTop = i && sec.id !== 's3' ? tGap + 'px' : '';
 		});
 		tCache();
 	}
 	if ('ResizeObserver' in window) { var tro = new ResizeObserver(function () { tStick(); onScroll(); }); tSecs.forEach(function (sec) { tro.observe(sec); }); }
-	var tMix = false;
+	function tPair(i, H) { /* 0 = old section still on its own, 1 = new section has landed */
+		var B = tSecs[i + 1]; if (!B) return 0;
+		var g = B.id === 's3' ? 0 : tGap, bt = B.getBoundingClientRect().top;
+		return { x: cl((H + g - bt) / Math.max(1, H + g - 56), 0, 1), bt: bt, B: B };
+	}
 	function tFrame(H) {
 		var had = tMix; tMix = false;
+		var P = tSecs.map(function (sec, i) { return tPair(i, H); });
 		tSecs.forEach(function (sec, i) {
-			var nx = tSecs[i + 1], x = 0;
-			if (nx) { var bt = nx.getBoundingClientRect().top; x = ease(cl((H - bt) / Math.max(1, H - 56), 0, 1)); }
-			tX.set(sec, x);
-			var sr = sec.getBoundingClientRect(), prevX = i ? tX.get(tSecs[i - 1]) || 0 : 1;
-			/* one colour for the whole screen: the stuck section, the page behind and the top bar all morph
-			   from the old tone to the new one together, and the incoming section stays clear until it lands */
-			sec.style.backgroundColor = i && prevX < 1 ? 'transparent' : '';
-			if (nx && x > 0 && x < 1) {
-				var a = C[tone(sec)], c2 = C[tone(nx)], m = [0, 1, 2].map(function (k2) { return Math.round(a[k2] + (c2[k2] - a[k2]) * x); });
+			var out = P[i] || 0, inn = i ? P[i - 1] : null, ox = out ? out.x : 0, ix = inn ? inn.x : 1,
+				own = sec.id === 's3' || !inn, /* s3 runs its own pinned sequence */
+				o = ease(cl(ox / .45, 0, 1)), ip = own ? 1 : cl((ix - .42) / .58, 0, 1),
+				comp = !own && inn && inn.bt > 56 ? inn.bt - 56 : 0;
+			sec.style.visibility = ox >= 1 ? 'hidden' : '';
+			sec.style.backgroundColor = !own && ix < 1 ? 'transparent' : '';
+			/* one colour across the screen while the tone turns */
+			if (out && ox > 0 && ox < 1) {
+				var c = ease(cl((ox - .3) / .3, 0, 1)), a = C[tone(sec)], c2 = C[tone(out.B)], m = [0, 1, 2].map(function (k2) { return Math.round(a[k2] + (c2[k2] - a[k2]) * c); });
 				sec.style.backgroundColor = 'rgb(' + m + ')'; vp.style.backgroundColor = 'rgb(' + m + ')';
 				if (navEl) navEl.style.setProperty('background-color', 'rgba(' + m + ',.96)', 'important');
+				var lt2 = (c > .5 ? tone(out.B) : tone(sec)) === 'lt'; [vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt2); el.classList.toggle('th-dk', !lt2); });
 				tMix = true;
 			}
-			sec.style.visibility = x >= 1 ? 'hidden' : '';
-			if (sr.bottom < -10 && x >= 1) return;
-			var enter = sec.id !== 's3' && i > 0;
-			(tBlk.get(sec) || []).forEach(function (b) {
-				var ty0 = +b.dataset.ty || 0, q = b.getBoundingClientRect(), top = q.top - ty0,
-					e = enter ? eOut(cl((H * 1.02 - top) / (H * .45), 0, 1)) : 1, ty = (1 - e) * 90 - x * 70, sc = 1 - x * .04;
-				b.dataset.ty = ty.toFixed(1);
-				b.style.transform = (ty || x) ? 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')' : '';
-				b.style.opacity = (e * (1 - x)) < 1 ? (e * (1 - x)).toFixed(3) : '';
-				b.style.filter = x > .01 ? 'blur(' + (x * 8).toFixed(1) + 'px)' : '';
+			var bl = tBlk.get(sec) || [], n = bl.length;
+			if (sec.getBoundingClientRect().bottom < -50 && ox >= 1) return;
+			bl.forEach(function (b, j) {
+				var r = n - 1 - j, d = cl((o * (n + 1.5) - r) / 1.5, 0, 1),     /* leaving: last block first */
+					e = eOut(cl((ip * (n + 1.5) - j) / 1.5, 0, 1)),               /* arriving: first block first */
+					ty = -comp + (1 - e) * 70 - d * 60, op = e * (1 - d);
+				b.style.transform = ty ? 'translate3d(0,' + ty.toFixed(1) + 'px,0)' : '';
+				b.style.opacity = op < 1 ? op.toFixed(3) : '';
 			});
+			(tItm.get(sec) || []).forEach(function (it, k) {
+				var e = own ? 1 : eOut(cl((ip * 1.4 - .35 - k * .045) / .3, 0, 1));
+				it.style.translate = e < 1 ? ((1 - e) * -70).toFixed(1) + 'px 0' : '';
+				it.style.opacity = e < 1 ? e.toFixed(3) : '';
+			});
+			sec._tx = { o: o, ip: ip, own: own };
 		});
 		if (had && !tMix) vp.style.backgroundColor = '';
 		tHeads.forEach(function (t) {
-			var x = tX.get(t.sec) || 0, q = t.h.getBoundingClientRect(), n = t.ws.length, win = 3;
+			var st = t.sec._tx || { o: 0, ip: 1 }, n = t.ws.length, win = 3;
 			t.ws.forEach(function (w, i) {
-				var e = eOut(cl((H * 1.0 - q.top) / (H * .3) - i * .06, 0, 1)), d = cl((x * 1.6 * (n + win) - (n - 1 - i)) / win, 0, 1);
+				var e = eOut(cl((st.ip * 1.6 - .25 - i * .05) / .3, 0, 1)), d = cl((st.o * 1.4 * (n + win) - (n - 1 - i)) / win, 0, 1);
 				w.style.transform = 'translate3d(0,' + ((1 - e) * 110 - d * 110).toFixed(1) + '%,0)';
 			});
 		});
