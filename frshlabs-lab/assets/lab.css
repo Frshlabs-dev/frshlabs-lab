@@ -1815,3 +1815,7 @@ html.mg-lock,html.mg-lock body{overflow:hidden!important;overscroll-behavior:non
 #vp .mg-test .mg-go i{background:#fff}
 #vp .mg-test .mg-go::before{background:#0A0C00}
 #vp .mg-test:hover .mg-go i{background:#FF0000}
+/* v4.59 menu flush to the nav: no label row; Close lives in the nav while the menu is open */
+#vp .mega{padding-top:10px}
+#vp .flnav .mg-x{padding:6px 11px;font-size:10px}
+#vp .flnav .mg-x[hidden]{display:none}

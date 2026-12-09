@@ -14,7 +14,6 @@ $flab_mg = array(
 $flab_sp = flab_specimens();
 ?>
 <div class="mega" id="mega" role="region" aria-label="Services" hidden>
-<div class="mg-bar"><span class="mono mg-lbl">Services · The FrshLabs Table</span><button type="button" class="mg-x" id="mgx" aria-label="Close the services menu"><span>Close</span><i aria-hidden="true"></i></button></div>
 <div class="mg-grid">
 <?php foreach ( $flab_mg as $i => $m ) : ?>
 <a class="mg-t mg-<?php echo esc_attr( $m[0] ); ?>" data-k="<?php echo esc_attr( $m[0] ); ?>" href="<?php echo esc_url( home_url( $m[3] ) ); ?>">

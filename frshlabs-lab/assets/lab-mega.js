@@ -7,8 +7,8 @@
 	trig.classList.add('mg-trig'); trig.setAttribute('aria-haspopup', 'true'); trig.setAttribute('aria-expanded', 'false'); trig.setAttribute('aria-controls', 'mega');
 	mega.removeAttribute('hidden');
 	function fit() { var nb = document.querySelector('.flnav'); mega.style.setProperty('--mgt', Math.round(nb ? nb.getBoundingClientRect().bottom : 56) + 'px'); }
-	function show() { clearTimeout(t); if (open) return; open = true; at = Date.now(); fit(); document.documentElement.classList.add('mg-lock'); mega.classList.add('on'); trig.classList.add('mg-on'); trig.setAttribute('aria-expanded', 'true'); }
-	function hide() { clearTimeout(t); if (!open) return; open = false; document.documentElement.classList.remove('mg-lock'); mega.classList.remove('on'); trig.classList.remove('mg-on'); trig.setAttribute('aria-expanded', 'false'); }
+	function show() { clearTimeout(t); if (open) return; open = true; at = Date.now(); fit(); document.documentElement.classList.add('mg-lock'); var xb = document.getElementById('mgx'); if (xb) xb.hidden = false; mega.classList.add('on'); trig.classList.add('mg-on'); trig.setAttribute('aria-expanded', 'true'); }
+	function hide() { clearTimeout(t); if (!open) return; open = false; document.documentElement.classList.remove('mg-lock'); var xb = document.getElementById('mgx'); if (xb) xb.hidden = true; mega.classList.remove('on'); trig.classList.remove('mg-on'); trig.setAttribute('aria-expanded', 'false'); }
 	function later() { clearTimeout(t); t = setTimeout(hide, 220); }
 	var mouse = function (e) { return !e.pointerType || e.pointerType === 'mouse' || e.pointerType === 'pen'; };
 	trig.addEventListener('pointerenter', function (e) { if (mouse(e)) show(); }); trig.addEventListener('pointerleave', function (e) { if (mouse(e)) later(); });
@@ -18,6 +18,6 @@
 	mega.addEventListener('focusout', function (e) { if (!mega.contains(e.relatedTarget) && e.relatedTarget !== trig) later(); });
 	mega.addEventListener('click', function (e) { if (e.target === mega) hide(); else if (e.target.closest('a')) setTimeout(hide, 60); }, true);
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { hide(); trig.focus(); } });
-	var x = document.getElementById('mgx'); if (x) x.addEventListener('click', function (e) { e.stopPropagation(); hide(); trig.focus(); });
+	var x = document.getElementById('mgx'); if (x) { x.addEventListener('click', function (e) { e.stopPropagation(); hide(); trig.focus(); }); x.addEventListener('pointerenter', function () { clearTimeout(t); }); x.addEventListener('pointerleave', function (e) { if (mouse(e)) later(); }); }
 	addEventListener('resize', function () { if (open) fit(); });
 })();
