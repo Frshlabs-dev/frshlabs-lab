@@ -1,6 +1,6 @@
 /* FrshLabs · glove cursor (decisions 292-295).
    Movement: a native cursor image, so the glove moves exactly like the OS pointer (mouse and trackpad only).
-   Click: the native glove hides for half a second and a real-time 3D glove (three.js, latex material on a sculpted mesh) takes its
+   Click: the native glove hides for half a second and a real-time 3D glove (three.js: an anatomical hand mesh, MIT, posed as the pointing glove, in a latex material) takes its
    place with the fingertip on the click point: it turns from side-on to face the screen with a fist, the finger
    presses in with a red ping, and it turns back. Until it has loaded, or without WebGL, the 2D glove taps instead. */
 (function () {
@@ -11,13 +11,13 @@
 		return matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('fl-rm');
 	};
 
-	var SZ = 150, /* css px of the 3D canvas */
+	var SZ = 140, /* css px of the 3D canvas */
 		DUR = 560,
-		QS = [0, 0, -0.358368, 0.93358], /* side-on, as the cursor points */
-		QF = [-0.557208, 0.557208, 0.435338, 0.435338], /* back of the fist facing the screen, finger at you */
-		TIP = [-2.285, 0.39, 0],
+		QS = [0.593858, 0.245984, 0.707733, -0.293153], /* as the 2D cursor points */
+		QF = [0.475227, -0.476286, 0.543543, -0.501868], /* fist facing you, finger pointing at you */
+		TIP = [-0.627, -2.476, -0.515] /* index fingertip of the posed glove */,
 		CAM = 13,
-		FOC = 2.6;
+		FOC = 1.9;
 
 	function q2m(q) {
 		var x = q[0], y = q[1], z = q[2], w = q[3];
@@ -62,7 +62,7 @@
 		for (var i = 0; i < nv; i++) {
 			for (var k = 0; k < 3; k++) pos[i * 3 + k] = f[k] + q[i * 3 + k] * f[3 + k];
 			var a = ao[i] / 255;
-			col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = 0.12 + 0.88 * a * a;
+			col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = 0.35 + 0.65 * a;
 		}
 		var geo = new T.BufferGeometry();
 		geo.setAttribute('position', new T.BufferAttribute(pos, 3));
@@ -81,42 +81,43 @@
 		R3.setPixelRatio(dpr);
 		R3.setSize(SZ, SZ, false);
 		R3.toneMapping = T.ACESFilmicToneMapping;
-		R3.toneMappingExposure = 0.82;
+		R3.toneMappingExposure = 0.85;
 		R3.outputColorSpace = T.SRGBColorSpace;
 		R3.shadowMap.enabled = true;
 		R3.shadowMap.type = T.PCFSoftShadowMap;
 		SC = new T.Scene();
 		var pm = new T.PMREMGenerator(R3);
 		SC.environment = pm.fromScene(new T.RoomEnvironment(), 0.04).texture;
-		SC.environmentIntensity = 0.3;
+		SC.environmentIntensity = 0.35;
 		CA = new T.PerspectiveCamera((2 * Math.atan(0.5 / FOC) * 180) / Math.PI, 1, 1, 40);
 		CA.position.set(0, 0, CAM);
-		var key = new T.DirectionalLight(0xffffff, 3.2);
-		key.position.set(-5, 6.5, 6);
+		var key = new T.DirectionalLight(0xffffff, 3);
+		key.position.set(-4, 6, 6);
 		key.castShadow = true;
 		key.shadow.mapSize.set(1024, 1024);
-		key.shadow.camera.left = key.shadow.camera.bottom = -3;
-		key.shadow.camera.right = key.shadow.camera.top = 3;
+		key.shadow.camera.left = key.shadow.camera.bottom = -4;
+		key.shadow.camera.right = key.shadow.camera.top = 4;
 		key.shadow.camera.near = 1;
 		key.shadow.camera.far = 20;
 		key.shadow.bias = -0.0004;
-		key.shadow.normalBias = 0.02;
+		key.shadow.normalBias = 0.035;
 		key.shadow.radius = 4;
 		SC.add(key);
-		var rim = new T.DirectionalLight(0xdfe6ff, 0.9);
+		var rim = new T.DirectionalLight(0xdfe6ff, 1.1);
 		rim.position.set(5, -2, -4);
 		SC.add(rim);
-		SC.add(new T.HemisphereLight(0xffffff, 0x5c6068, 0.25));
+		SC.add(new T.HemisphereLight(0xffffff, 0x555a60, 0.3));
 		/* white latex: satin base, a thin glossy coat and a soft cloth-like sheen at grazing angles */
 		var mat = new T.MeshPhysicalMaterial({
-			color: 0xeceef1,
+			color: 0xf1f2f4,
 			vertexColors: true,
-			roughness: 0.36,
+			roughness: 0.38,
 			metalness: 0,
 			clearcoat: 0.55,
-			clearcoatRoughness: 0.22,
-			sheen: 0.35,
-			sheenRoughness: 0.45,
+			clearcoatRoughness: 0.2,
+			sheen: 0.4,
+			sheenRoughness: 0.4,
+			side: T.DoubleSide,
 			sheenColor: 0xffffff,
 		});
 		ME = new T.Mesh(meshFrom(buf), mat);
