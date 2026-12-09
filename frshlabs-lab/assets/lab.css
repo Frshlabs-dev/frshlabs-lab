@@ -2103,3 +2103,10 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 /* v4.85 (decision 306): only one specimen shows at a time; the live canvas hides (instead of freezing on its last frame) once hover ends */
 #vp .mg-t:not(.spl) .pt-live,#vp #audits .pt-el:not(.spl) .pt-live{opacity:0!important}
 #vp #services .svb p.m{font-size:clamp(14px,1.1vw,18px);line-height:1.65;color:rgba(244,243,238,.8)}
+/* v4.86 (decision 307): H1 lead-in "We are recognized as a" sits above the keyword in the same colour, smaller */
+#vp #svcintro .svh .svpre{display:block;font-size:.42em;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin-bottom:.35em}
+#vp .svpre{display:block}
+/* v4.86.1 (decision 307): lead-in "Frshlabs is recognized as a" sits outside the H1, just above it; the H1 stays the exact keyword */
+#vp #svcintro .svhx{transform-origin:0 0;will-change:transform;margin:clamp(12px,2vh,24px) 0 0}
+#vp #svcintro .svhx .svh{margin:0}
+#vp #svcintro .svhx .svpre{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;color:#F4F3EE;font-size:calc(clamp(40px,7.2vw,128px) * .4);letter-spacing:-.03em;line-height:1.2;margin:0 0 .3em}

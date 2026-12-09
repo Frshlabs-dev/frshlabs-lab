@@ -159,10 +159,14 @@
 	tSecs.forEach(function (sec) {
 		if (sec.id === 's3') return;
 		$$('h1, h2', sec).forEach(function (h) {
-			if (h.closest('.sfd,.fp,.bc,.nt,.dclnext') || h.querySelector('*')) return;
+			if (h.closest('.sfd,.fp,.bc,.nt,.dclnext') || h.querySelector('*:not(.svpre)')) return;
 			h.classList.remove('fx-h', 'fx-in');
-			var tx = h.textContent, ws = []; h.textContent = '';
-			tx.split(/\s+/).forEach(function (w, i) { if (i) h.appendChild(document.createTextNode(' ')); var o = document.createElement('span'), n = document.createElement('span'); o.className = 'dw'; n.className = 'dwi'; n.textContent = w; o.appendChild(n); h.appendChild(o); ws.push(n); });
+			var ws = [], parts = [].slice.call(h.childNodes).map(function (nd) { return nd.nodeType === 1 ? { cls: nd.className, tx: nd.textContent } : { tx: nd.textContent }; }); h.textContent = '';
+			/* v4.86: a lead-in span (e.g. "We are recognized as a") keeps its own wrapper and its words reveal with the rest */
+			parts.forEach(function (pt) { var box = h; if (pt.cls) { box = document.createElement('span'); box.className = pt.cls; h.appendChild(box); } else if (pt.tx.trim()) h.appendChild(document.createTextNode(' '));
+				pt.tx.trim().split(/\s+/).filter(Boolean).forEach(function (w, i) { if (i) box.appendChild(document.createTextNode(' ')); var o = document.createElement('span'), n = document.createElement('span'); o.className = 'dw'; n.className = 'dwi'; n.textContent = w; o.appendChild(n); box.appendChild(o); ws.push(n); }); });
+			/* v4.86.1: a lead-in span placed just before the heading (outside the H1) reveals with it */
+			var pre = h.previousElementSibling; if (pre && pre.classList.contains('svpre') && !pre.querySelector('.dw')) { var pw = []; pre.textContent.trim().split(/\s+/).forEach(function (w, i) { if (i) pre.appendChild(document.createTextNode(' ')); }); var tx = pre.textContent.trim().split(/\s+/); pre.textContent = ''; tx.forEach(function (w, i) { if (i) pre.appendChild(document.createTextNode(' ')); var o = document.createElement('span'), n = document.createElement('span'); o.className = 'dw'; n.className = 'dwi'; n.textContent = w; o.appendChild(n); pre.appendChild(o); pw.push(n); }); ws = pw.concat(ws); pre.classList.add('fx-tw'); }
 			h.classList.add('fx-tw'); tHeads.push({ h: h, sec: sec, ws: ws });
 		});
 	});
@@ -339,7 +343,7 @@
 				if (sec.id === 'hello') { o.widget = w; o.head = []; } /* intake: the whole layout is the piece */
 				o.items = $$('.bc, .ftab, .nbd .nt, .wq, .wcall, .tq, .fst, .flform, .stn, .station, .pt-el', o.widget);
 			}
-			if (sec.id === 'svcintro' && o.widget) { o.svp = o.widget; o.fill = splitWords(o.widget); o.widget = null; o.hh = $('.svh', sec); } /* big-type statement: words fill in with scroll */
+			if (sec.id === 'svcintro' && o.widget) { o.svp = o.widget; o.fill = splitWords(o.widget); o.widget = null; o.hh = $('.svhx', sec) || $('.svh', sec); } /* big-type statement: words fill in with scroll */
 			o.head.forEach(function (h) { $$('p', h).concat(h.tagName === 'P' ? [h] : []).forEach(function (pp) { if (!pp.querySelector('*')) o.words = o.words.concat(splitWords(pp)); }); });
 			scn.push(o);
 		});
