@@ -283,8 +283,8 @@ body.flab-page{margin:0;background:#0A0C00}
 }
 #vp .nbd{position:relative;margin-top:22px;background:#15160E;border-radius:18px;padding:40px 26px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;box-shadow:inset 0 0 80px rgba(0,0,0,.5),0 24px 50px -28px rgba(10,12,0,.7)}
 #vp .nbd::before{content:"";position:absolute;inset:0;border-radius:18px;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
-#vp .nt{position:relative;display:block;color:#141410;background:#ECE8DD;padding:24px 18px 16px;min-height:250px;box-shadow:0 14px 24px -12px rgba(0,0,0,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform:rotate(var(--r));cursor:pointer}
-#vp .nt.alt{background:#F4F1E8}
+#vp .nt{position:relative;display:block;color:#141410;background:#FFFFFF;padding:24px 18px 16px;min-height:250px;box-shadow:0 14px 24px -12px rgba(0,0,0,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform:rotate(var(--r));cursor:pointer}
+#vp .nt.alt{background:#FFFFFF}
 #vp .nt.red{background:#FF0000;color:#fff}
 #vp .nt::before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,#ff6a6a,#b00000);box-shadow:0 3px 5px rgba(0,0,0,.5);z-index:2}
 #vp .nt::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;background:linear-gradient(135deg,rgba(0,0,0,.18) 50%,#15160E 50%);transition:width .35s,height .35s}
@@ -730,7 +730,7 @@ body.flab-page{margin:0;background:#0A0C00}
 #vp .ftab.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:#fff}
 #vp .fp{border-top-left-radius:0}
 @keyframes hintb{50%{transform:translateY(3px)}}
-#vp .mfst{margin-top:30px;background:#ECE8DD;color:#0A0C00;border-radius:4px;padding:22px 24px 16px;position:relative;box-shadow:0 26px 50px -30px rgba(0,0,0,.9);background-image:repeating-linear-gradient(transparent 0 33px,rgba(10,12,0,.06) 33px 34px)}
+#vp .mfst{margin-top:30px;background:#FFFFFF;color:#0A0C00;border-radius:4px;padding:22px 24px 16px;position:relative;box-shadow:0 26px 50px -30px rgba(0,0,0,.9);background-image:repeating-linear-gradient(transparent 0 33px,rgba(10,12,0,.06) 33px 34px)}
 #vp .mhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 #vp .mhd .mono{color:rgba(10,12,0,.6)}
 #vp .mstamp{font-family:'IBM Plex Mono';font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#E00000;border:2px solid #E00000;padding:4px 10px;transform:rotate(-6deg) scale(1.6);opacity:0;transition:all .4s cubic-bezier(.3,1.6,.5,1) 1.7s}
