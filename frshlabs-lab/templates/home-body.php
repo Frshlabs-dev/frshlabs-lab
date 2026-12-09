@@ -5,8 +5,17 @@
 
 <div style="position:sticky;top:0;z-index:30;height:0">
 <header class="row flnav" style="justify-content:space-between;background:#0A0C00;border-bottom:1px solid rgba(255,255,255,.08)"><a href="<?php echo esc_url(home_url('/')); ?>" class="fllogo" aria-label="frshlabs home"><?php echo flab_logo_svg( '', '' ); // phpcs:ignore ?></a><nav class="row" aria-label="Primary" style="gap:14px;font-size:12px"><?php flab_nav(); ?><a class="mono flph" href="tel:<?php echo esc_attr(flab_tel()); ?>"><?php echo esc_html(flab_opt('phone')); ?></a><a class="lr go" href="<?php echo esc_url(home_url('/contact/')); ?>" style="padding:7px 12px;font-size:10px"><i></i>Let's Talk</a></nav></header>
-<div class="row mono secl" style="position:absolute;top:58px;gap:8px"><span class="live"><i></i></span><span id="secl">FL-01 · Chamber</span></div>
+<div class="row mono secl" style="position:absolute;top:58px;gap:8px"><span class="live"><i></i></span><span id="secl">FL-00 · Chamber</span></div>
 <div style="position:absolute;left:0;top:0;height:2px;background:#FF0000;width:0" id="bar"></div></div>
+
+<section data-l="FL-00 · Chamber" id="chamber" class="dk sp">
+<div class="chpin">
+<div class="row chkk"><span class="mono rd">Bench 03 · 7 open experiments</span><span class="mono chT" id="chT" aria-hidden="true">T-00:03</span></div>
+<h1 class="chh">Top Best Digital Marketing Agency</h1>
+<p class="chp">As a top best digital marketing agency we're leading in innovation through our team of marketing experts and digital marketing agency services. We work with startups, businesses, and corporations in different industries to develop unique digital marketing experiences.</p>
+<div class="row chgo"><a class="lr go" href="<?php echo esc_url(home_url('/contact/')); ?>"><i></i>Let's Talk</a><a class="chmore" href="<?php echo esc_url(home_url('/about-us/')); ?>">Learn More</a></div>
+</div>
+</section>
 
 <?php include FLAB_DIR . 'templates/hero-video.php'; ?>
 

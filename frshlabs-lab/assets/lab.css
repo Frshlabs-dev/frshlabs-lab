@@ -1616,3 +1616,28 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #flstage .stpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:6;pointer-events:none;color:#F4F3EE;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 8px),repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 40px);background-size:6px 100%,14px 100%;background-repeat:no-repeat;opacity:.35}
 #vp #flstage section.pc::before{display:none}
 @media (max-width:899px){#vp section.sp:not(.pc){position:relative}#vp section.sp:not(.pc)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:1;pointer-events:none;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 8px),repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 40px);background-size:6px 100%,14px 100%;background-repeat:no-repeat;opacity:.35}}
+/* v4.44 FL-00 chamber: the H1 scene before the film */
+#vp #chamber{position:relative;color:#F4F3EE;padding-top:clamp(28px,5vh,60px);padding-bottom:clamp(40px,8vh,90px)}
+#vp #chamber .chkk{justify-content:space-between;align-items:center}
+#vp #chamber .chT{color:rgba(244,243,238,.45)}
+#vp #chamber .chh{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(44px,9.4vw,190px);line-height:.92;letter-spacing:-.07em;margin:clamp(14px,2.4vh,26px) 0 0;color:#F4F3EE;max-width:none;transform-origin:0 0}
+#vp #chamber .chp{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(17px,2.2vw,38px);line-height:1.2;letter-spacing:-.05em;margin:clamp(18px,3vh,32px) 0 0;color:#F4F3EE;max-width:none}
+#vp #chamber .chgo{gap:16px;margin-top:clamp(20px,3.5vh,36px);flex-wrap:wrap}
+#vp #chamber .chmore{display:inline-flex;align-items:center;padding:12px 20px;border:1px solid rgba(244,243,238,.32);border-radius:999px;color:#F4F3EE;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,background .2s}
+#vp #chamber .chmore:hover{border-color:#FF0000;background:rgba(255,0,0,.1)}
+#vp #chamber::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;pointer-events:none;color:#F4F3EE;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 8px),repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 40px);background-size:6px 100%,14px 100%;background-repeat:no-repeat;opacity:.35;z-index:1}
+@media (min-width:900px){
+#vp #chamber.chon{height:330vh;padding:0}
+#vp #chamber.chon .chpin{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden;padding:clamp(28px,5vh,56px) var(--gut) 0;box-sizing:border-box}
+#vp #chamber.chon .chh{position:relative;will-change:transform}
+#vp #chamber.chon .chp,#vp #chamber.chon .chgo{position:absolute;left:var(--gut);right:var(--gut);margin:0}
+#vp #chamber.chon .chgo{right:auto}
+#vp #chamber.chon .chw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+#vp #chamber.chon .chw>span{display:inline-block;will-change:transform}
+#vp #chamber.chon .chf{display:inline}
+#vp #chamber.chon .chf>span{display:inline-block;color:rgba(244,243,238,.2);transition:color .25s}
+#vp #chamber.chon .chf>span.on{color:#F4F3EE}
+}
+@keyframes chrise{from{transform:translate3d(0,110%,0)}to{transform:none}}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){#vp #chamber.chon .chw>span{animation:chrise .9s cubic-bezier(.2,.7,.2,1) both}#vp #chamber.chon .chw:nth-child(3)>span{animation-delay:.08s}#vp #chamber.chon .chw:nth-child(5)>span{animation-delay:.16s}#vp #chamber.chon .chw:nth-child(7)>span{animation-delay:.24s}#vp #chamber.chon .chw:nth-child(9)>span{animation-delay:.32s}}
+#vp #chamber{opacity:1!important;visibility:visible!important;translate:none!important}
