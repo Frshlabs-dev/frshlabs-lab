@@ -14,7 +14,7 @@ function flab_defaults() {
 		'hero_video'    => '',
 		'hero_video_mobile' => '',
 		'hero_poster'   => '',
-		'hero_cuts'     => '0,9,20.2,32.2,44.2,54.7',
+		'hero_cuts'     => '',
 	);
 }
 
@@ -63,7 +63,7 @@ function flab_settings_page() {
 		'hero_video'    => array( 'Hero video (desktop, 16:9 MP4 URL). Leave empty to use the built-in lab footage.', 'url' ),
 		'hero_video_mobile' => array( 'Hero video (mobile, 9:16 MP4 URL, optional)', 'url' ),
 		'hero_poster'   => array( 'Hero poster image URL (first frame)', 'url' ),
-		'hero_cuts'     => array( 'Hero beat times in seconds: start, Disrupt, Develop, Launch, Grow, end', 'text' ),
+		'hero_cuts'     => array( 'Custom hero video only: segment start times in seconds (Develop, Launch, Grow, Disrupt, lab finale, end)', 'text' ),
 	);
 	echo '<div class="wrap"><h1>FrshLabs Lab settings</h1><p>To use the homepage, edit a page and choose <strong>Template → FrshLabs Lab (full page)</strong>, then set it as the homepage in Settings → Reading.</p><form method="post" action="options.php">';
 	settings_fields( 'flab' );

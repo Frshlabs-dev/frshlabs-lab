@@ -1256,3 +1256,8 @@ body.flab-page{margin:0;background:#0A0C00}
 #vp .vxsec.vxscroll .gxpin{position:sticky;top:0;height:100vh;min-height:560px}
 @media (max-width:760px){#vp .vxsec.vxscroll{height:620vh}}
 @media (prefers-reduced-motion:reduce){#vp .vxsec.vxscroll{height:100vh}}
+
+/* v4.16 lab finale (H1): clear the camera readout and film controls so the H1 block stands alone */
+#vp .vxsec.gx0 .vxrc,#vp .vxsec.gx0 .vxskip{opacity:0;pointer-events:none;transition:opacity .4s}
+#vp .vxsec .vxrc,#vp .vxsec .vxskip{transition:opacity .4s}
+#vp .vxsec .gxcue{display:none}

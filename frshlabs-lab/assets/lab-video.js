@@ -10,18 +10,21 @@
 		panels = [].slice.call(sec.querySelectorAll('.gxp')), marks = [].slice.call(sec.querySelectorAll('.gxs')),
 		T = document.getElementById('mcT'), FILL = document.getElementById('mcFill'), PTR = document.getElementById('msPtr'),
 		BS = document.getElementById('vxSkip'),
-		CUTS = (sec.dataset.cuts || '0,9,20.2,32.2,44.2,54.7').split(',').map(parseFloat), TOT = CUTS[CUTS.length - 1],
+		CUTS = (sec.dataset.cuts || '0,12,24,34.5,44.9,53.9').split(',').map(parseFloat), TOT = CUTS[CUTS.length - 1],
+		ORDER = (sec.dataset.order || '1,2,3,4,0').split(',').map(Number), NSEG = CUTS.length - 1, NST = marks.length,
 		mob = innerWidth < 760, cur = -1, t = 0;
-	function stageOf(x) { var k = 0; for (var q = 1; q < CUTS.length - 1; q++) if (x >= CUTS[q]) k = q; return k; }
+	function stageOf(x) { var k = 0; for (var q = 1; q < NSEG; q++) if (x >= CUTS[q]) k = q; return k; }
 	function tc(s) { var f = Math.floor((s % 1) * 24), x = Math.floor(s); return '00:' + ('0' + Math.floor(x / 60)).slice(-2) + ':' + ('0' + x % 60).slice(-2) + ':' + ('0' + f).slice(-2); }
+	/* film segments: 0..3 are the four stages (scale fills across them), the last one is the lab finale with the H1 */
 	function paint(x) {
-		var i = stageOf(x), P = i === 0 ? 0 : cl(((i - 1) + (x - CUTS[i]) / (CUTS[i + 1] - CUTS[i])) / 4);
-		if (i !== cur) { cur = i; panels.forEach(function (p, k) { p.classList.toggle('on', k === i); }); sec.classList.toggle('gx0', i === 0); }
-		marks.forEach(function (m, k) { m.classList.toggle('done', k < i - 1); m.classList.toggle('on', k === i - 1); });
+		var i = stageOf(x), pi = ORDER[i] !== undefined ? ORDER[i] : i, fin = i >= NST,
+			P = fin ? 1 : cl((i + (x - CUTS[i]) / (CUTS[i + 1] - CUTS[i])) / NST);
+		if (i !== cur) { cur = i; panels.forEach(function (p, k) { p.classList.toggle('on', k === pi); }); sec.classList.toggle('gx0', pi === 0); }
+		marks.forEach(function (m, k) { m.classList.toggle('done', k < i); m.classList.toggle('on', k === i); });
 		FILL.style.width = (P * 100) + '%'; if (PTR) PTR.style.left = (P * 100) + '%';
 	}
 	function skipTo(e) { var to = document.getElementById('services'); if (!to) return; if (e) e.preventDefault(); vp.scrollTo({ top: to.offsetTop - 10, behavior: 'smooth' }); }
-	if (BS) BS.addEventListener('click', skipTo);
+
 
 	/* ---------- scroll-scrubbed film from frame sheets ---------- */
 	if (cv) {
@@ -60,9 +63,13 @@
 		/* stage marks jump the scroll to that stage */
 		marks.forEach(function (m, i) {
 			m.addEventListener('click', function () {
-				var r = sec.getBoundingClientRect(), span = r.height - innerHeight, top = vp.scrollTop + r.top + span * ((CUTS[i + 1] + .1) / TOT);
+				var r = sec.getBoundingClientRect(), span = r.height - innerHeight, top = vp.scrollTop + r.top + span * ((CUTS[i] + .1) / TOT);
 				vp.scrollTo({ top: top, behavior: 'smooth' });
 			});
+		});
+		if (BS) BS.addEventListener('click', function (e) { /* skip the film: land on the lab finale with the H1 */
+			e.preventDefault(); var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+			vp.scrollTo({ top: vp.scrollTop + r.top + span * ((CUTS[NSEG - 1] + 1.2) / TOT), behavior: 'smooth' });
 		});
 		pump();
 		var shown = -1, exact = false;
@@ -90,6 +97,7 @@
 	function start() { if (reduce) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 	v.addEventListener('loadeddata', start); start();
 	addEventListener('pointerdown', function g() { removeEventListener('pointerdown', g); start(); });
-	marks.forEach(function (m, i) { m.addEventListener('click', function () { try { v.currentTime = CUTS[i + 1] + .05; } catch (e) {} }); });
+	if (BS) BS.addEventListener('click', skipTo);
+	marks.forEach(function (m, i) { m.addEventListener('click', function () { try { v.currentTime = CUTS[i] + .05; } catch (e) {} }); });
 	(function L() { t = v.currentTime || 0; T.textContent = v.readyState >= 2 ? tc(t) : 'Loading…'; paint(t); requestAnimationFrame(L); })();
 })();
