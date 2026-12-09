@@ -1760,3 +1760,18 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 #vp .inln{margin:10px 0 0;max-width:62ch;font-size:14px;line-height:1.55}
 #vp .mrow a.mlink{color:inherit;text-decoration:none}#vp .mrow a.mlink:hover,#vp .mrow a.mlink:focus-visible{text-decoration:underline;text-underline-offset:3px}
 #vp #audits h2.pt-kick::before{content:"FL-03 · "}
+#vp #s3 .mkick .fx-w{display:inline-block;will-change:transform}
+#vp #s3 .mkick .fx-fill .fx-w{color:rgba(255,255,255,.13)}
+#vp #s3 .mkick .fx-fill .fx-w.on{color:rgba(244,243,238,.72)}
+/* while the scroll drives the bars, hover and tap don't pull them early (rows stayed uncovered under a resting cursor) */
+#vp #files[data-ext] .mrow:not(.mcols):hover::before,#vp #files[data-ext] .mrow.on::before{transform:scaleX(calc(1 - var(--p,0)));transition:transform .12s linear}
+/* v4.95.1 stations: live local time + open status, no repeated labels */
+#vp .sta .clk{display:flex;align-items:baseline;gap:6px;margin-top:6px;font-family:'IBM Plex Mono',monospace}
+#vp .sta .clk .hm{font-size:34px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+#vp .sta .clk .ap{font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.55)}
+#vp .sta:hover .clk .ap{color:#fff}
+#vp .sta .ct{margin-top:18px}
+#vp .sta:not(.open) .pulse{background:rgba(255,255,255,.35);animation:none;box-shadow:none}
+#vp .sta.open .ssl{color:#FF0000}
+#vp .sta.open:hover .ssl{color:#fff}
+#vp #hello .inln{margin-bottom:22px}

@@ -55,8 +55,7 @@
 <section data-l="FL-08 · Intake" id="hello" class="lt sp pc">
 <div class="mono rd">FL-08 · Intake</div>
 <div style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;margin-top:10px">
-<div><h2 class="h" style="font-size:38px">A Frsh Hello,</h2><p class="m inln">Working with a digital marketing agency should start with a conversation. Tell us about your brand and what you want it to do. We reply within one business day, in English or Spanish.</p><p class="m"><a href="tel:<?php echo esc_attr(flab_tel()); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html(flab_opt('phone')); ?></a></p><div class="mono" style="margin-top:14px;line-height:1.9">Response time · 1 business day<br>Languages · EN / ES</div>
-<div class="mono" style="margin-top:26px">Lab locations · Field stations</div>
+<div><h2 class="h" style="font-size:38px">A Frsh Hello,</h2><p class="m inln">Working with a digital marketing agency should start with a conversation. Tell us about your brand and what you want it to do. We reply within one business day, in English or Spanish.</p>
 <?php flab_stations(); ?>
 </div>
 <?php $flab_cf = flab_cf7_form_id(); if ( $flab_cf ) : ?>

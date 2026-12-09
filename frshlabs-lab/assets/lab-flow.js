@@ -116,7 +116,8 @@
 		dclNext = null,
 		dclMf = null,
 		dclRows = [],
-		dclKw = [];
+		dclKw = [],
+		dclMw = [];
 	var stOn = false,
 		hzKo = null,
 		dclKo = null;
@@ -186,6 +187,25 @@
 			dclMf = mf;
 			dclRows = $$('.mrow:not(.mcols)', mf);
 			dclKw = [];
+			dclMw = [];
+			/* the line under the headline fills word by word, same as the field report statement */
+			var mp = $('p', mk);
+			if (mp) {
+				var mt = mp.textContent;
+				mp.textContent = '';
+				mt.split(/(\s+)/).forEach(function (w) {
+					if (!w || /^\s+$/.test(w)) {
+						mp.appendChild(document.createTextNode(w));
+						return;
+					}
+					var s2 = document.createElement('span');
+					s2.className = 'fx-w';
+					s2.textContent = w;
+					mp.appendChild(s2);
+					dclMw.push(s2);
+				});
+				mp.classList.add('fx-fill');
+			}
 			var kh = $('h2', mk);
 			if (kh) {
 				kh.classList.remove('fx-h');
@@ -206,7 +226,7 @@
 		}
 	}
 	function dclClear() {
-		[dclH, dclBody, dclTrack, dclNext, dclMf].concat(dclW, words, dclSt, dclRows, dclKw).forEach(function (el) {
+		[dclH, dclBody, dclTrack, dclNext, dclMf].concat(dclW, words, dclSt, dclRows, dclKw, dclMw).forEach(function (el) {
 			if (el) {
 				el.style.transform = '';
 				el.style.opacity = '';
@@ -308,6 +328,13 @@
 		dclKw.forEach(function (wd, i) {
 			var e = eOut(cl((K - 0.73 - i * 0.008) / 0.06, 0, 1));
 			wd.style.transform = 'translate3d(0,' + ((1 - e) * 150).toFixed(1) + '%,0)';
+		});
+		var mwp = cl((K - 0.745) / 0.07, 0, 1),
+			mwn = dclMw.length;
+		dclMw.forEach(function (el, j) {
+			var e = eOut(cl((mwp * (mwn + 5) - j) / 5, 0, 1));
+			el.style.transform = 'translate3d(0,' + ((1 - e) * 0.55).toFixed(3) + 'em,0)';
+			el.classList.toggle('on', e > 0.5);
 		});
 		var pe = eOut(cl((K - 0.76) / 0.08, 0, 1));
 		dclMf.style.transform =
@@ -785,7 +812,8 @@
 					o.len = H * 3.2;
 					return;
 				}
-				var h = o.inner.scrollHeight,
+				/* measure from the top of the scene (section padding + heading included) so nothing at the bottom is cut */
+				var h = o.inner.offsetTop + o.inner.scrollHeight + 24,
 					room = pinH - 8;
 				o.fit = 1; /* scenes keep full size; any overflow moves up during the hold */
 				o.over = Math.max(0, h * o.fit - room); /* whatever still doesn't fit moves up inside the frame */

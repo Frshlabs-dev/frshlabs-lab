@@ -700,3 +700,30 @@
 	addEventListener('resize', u);
 	u();
 })();
+
+/* field stations: each card shows its city's live local time and whether the office is open (Mon–Fri 9:00–18:00 local) */
+(function () {
+	var cards = [].slice.call(document.querySelectorAll('#vp .sta[data-tz]'));
+	if (!cards.length || !window.Intl) return;
+	var fmt = {};
+	function tick() {
+		var now = new Date();
+		cards.forEach(function (c) {
+			var tz = c.getAttribute('data-tz'),
+				f = fmt[tz] || (fmt[tz] = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'short', timeZoneName: 'short' })),
+				p = {};
+			f.formatToParts(now).forEach(function (x) {
+				p[x.type] = x.value;
+			});
+			var h24 = +new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(now),
+				open = h24 >= 9 && h24 < 18 && p.weekday !== 'Sat' && p.weekday !== 'Sun';
+			c.querySelector('.hm').textContent = p.hour + ':' + p.minute;
+			c.querySelector('.ap').textContent = (p.dayPeriod || '').toUpperCase();
+			c.querySelector('.stz').textContent = p.weekday + ' · ' + p.timeZoneName;
+			c.querySelector('.ssl').textContent = open ? 'Open now' : 'After hours';
+			c.classList.toggle('open', open);
+		});
+	}
+	tick();
+	setInterval(tick, 15000);
+})();
