@@ -1838,3 +1838,26 @@ html.mg-lock,html.mg-lock body{overflow:hidden!important;overscroll-behavior:non
 #vp .mg-t .pt-img,#vp .mg-t .pt-live{width:42%;max-height:70%}
 #vp .mg-dm .mg-sy{font-size:44px}
 }
+/* v4.61 scope reticle cursor (decision 282) */
+html.flcur-on,html.flcur-on *{cursor:none!important}
+html.flcur-on input:not([type=checkbox]):not([type=radio]):not([type=submit]),html.flcur-on textarea{cursor:text!important}
+html.flcur-on #vp .vxret{display:none}
+#flcur{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s}
+#flcur.on{opacity:1}
+#flcur .fc-r{position:absolute;left:-17px;top:-17px;width:34px;height:34px;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),transform .3s}
+#flcur svg{width:100%;height:100%;overflow:visible;display:block}
+#flcur path{stroke:#F4F3EE;stroke-opacity:.75;stroke-width:1;fill:none;vector-effect:non-scaling-stroke;transition:stroke .2s,stroke-opacity .2s}
+#flcur circle{fill:#FF0000;transition:r .2s}
+#flcur path:not(:first-of-type){opacity:0;transition:opacity .3s}
+#flcur .fc-m{position:absolute;left:18px;top:-30px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#FF0000;opacity:0;transition:opacity .25s;white-space:nowrap}
+#flcur.big .fc-r{left:-75px;top:-75px;width:150px;height:150px}
+#flcur.big path:not(:first-of-type){opacity:1}
+#flcur.big path{stroke-opacity:.6}
+#flcur.big .fc-m{opacity:1}
+#flcur.hot .fc-r{transform:rotate(45deg) scale(.85)}
+#flcur.hot path{stroke:#FF0000;stroke-opacity:1}
+#flcur.hot circle{r:3.2}
+#flcur.txt{opacity:0}
+#flcur.down .fc-r{transform:scale(.7)}
+#flcur.hot.down .fc-r{transform:rotate(45deg) scale(.6)}
+@media (prefers-reduced-motion:reduce){#flcur .fc-r{transition:none}}
