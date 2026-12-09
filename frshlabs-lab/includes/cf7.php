@@ -18,7 +18,7 @@ function flab_cf7_markup() {
 		. '<div><label class="mono" for="fph">Phone</label>[tel your-phone id:fph class:in autocomplete:tel]</div></div>' . "\n"
 		. '<fieldset class="fsv"><legend class="mono">Services Needed</legend>[checkbox services id:svn use_label_element "Consultancy" "Digital Marketing" "Web/App Dev." "UI/UX Design" "SEO" "Ecommerce" "Advertising" "Videography"]</fieldset>' . "\n"
 		. flab_budget_markup( '[hidden budget id:fbudv "$5k – $10k"]' ) . "\n"
-		. '[hidden city id:fcityv][hidden location id:flocv]' . "\n"
+		. '[hidden city id:fcityv][hidden location id:flocv][hidden brief id:fbriefv]' . "\n"
 		. '[hidden ref id:fref]' . "\n"
 		. '<button class="lr flsend" type="submit"><i></i>Let\'s Talk</button>' . "\n"
 		. '<p class="m fpriv">By submitting, you agree to our <a href="' . esc_url( $privacy ) . '">Privacy Policy</a>.</p>';
@@ -49,6 +49,10 @@ function flab_cf7_form_id() {
 					$mail['body'] = str_replace( "City: [city]\n", "City: [city]\nLocation: [location]\n", $mail['body'] );
 					$props['mail'] = $mail;
 				}
+				if ( is_array( $mail ) && isset( $mail['body'] ) && false === strpos( $mail['body'], '[brief]' ) ) {
+					$mail['body'] = str_replace( "Budget: [budget]\n", "Budget: [budget]\nBrief: [brief]\n", $mail['body'] );
+					$props['mail'] = $mail;
+				}
 				$cf->set_properties( $props );
 				$cf->save();
 				update_option( 'flab_cf7_ver', $ver, false );
@@ -65,7 +69,7 @@ function flab_cf7_form_id() {
 			'subject'            => 'New Lab Request: [your-name] · [city] · [ref]',
 			'sender'             => '[_site_title] <wordpress@' . wp_parse_url( home_url(), PHP_URL_HOST ) . '>',
 			'recipient'          => $to,
-			'body'               => "Name: [your-name]\nEmail: [your-email]\nPhone: [your-phone]\nCity: [city]\nLocation: [location]\nServices: [services]\nBudget: [budget]\nRef: [ref]\nPage: [_url]\nTime: [_date] [_time]",
+			'body'               => "Name: [your-name]\nEmail: [your-email]\nPhone: [your-phone]\nCity: [city]\nLocation: [location]\nServices: [services]\nBudget: [budget]\nBrief: [brief]\nRef: [ref]\nPage: [_url]\nTime: [_date] [_time]",
 			'additional_headers' => 'Reply-To: [your-name] <[your-email]>',
 			'attachments'        => '',
 			'use_html'           => false,
@@ -114,11 +118,12 @@ add_action( 'wpcf7_mail_sent', function ( $cf ) {
 		'services' => array_map( 'sanitize_text_field', (array) ( $p['services'] ?? array() ) ),
 		'budget'   => sanitize_text_field( (string) ( $p['budget'] ?? '' ) ),
 		'location' => sanitize_text_field( (string) ( $p['location'] ?? '' ) ),
+		'brief'    => sanitize_textarea_field( (string) ( $p['brief'] ?? '' ) ),
 		'ref'      => sanitize_text_field( $p['ref'] ?? '' ),
 		'page'     => esc_url_raw( $sub->get_meta( 'url' ) ),
 		'time'     => current_time( 'mysql' ),
 	);
-	$id = wp_insert_post( array( 'post_type' => 'flab_request', 'post_status' => 'private', 'post_title' => sprintf( '%s · %s · %s', $data['name'], $data['city'], $data['ref'] ?: 'Intake' ) ) );
+	$id = wp_insert_post( array( 'post_type' => 'flab_request', 'post_status' => 'private', 'post_title' => ( $data['brief'] ? 'No website · ' : '' ) . sprintf( '%s · %s · %s', $data['name'], $data['city'], $data['ref'] ?: 'Intake' ) ) );
 	if ( $id && ! is_wp_error( $id ) ) {
 		foreach ( $data as $k => $v ) {
 			update_post_meta( $id, '_flab_' . $k, $v );

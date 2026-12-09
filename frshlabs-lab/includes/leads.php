@@ -54,6 +54,7 @@ function flab_handle_request() {
 		'platform' => sanitize_text_field( wp_unslash( $_POST['platform'] ?? '' ) ),
 		'estimate' => sanitize_text_field( wp_unslash( $_POST['estimate'] ?? '' ) ),
 		'idea'     => sanitize_textarea_field( wp_unslash( $_POST['idea'] ?? '' ) ),
+		'brief'    => sanitize_textarea_field( wp_unslash( $_POST['brief'] ?? '' ) ),
 		'page'     => esc_url_raw( wp_unslash( $_POST['page'] ?? '' ) ),
 		'time'     => current_time( 'mysql' ),
 	);
@@ -70,7 +71,7 @@ function flab_handle_request() {
 	}
 
 	$title = 'build' === $kind ? sprintf( 'Unlisted experiment · %s · %s', $data['name'], $email ) : ( 'intake' === $kind
-		? sprintf( '%s · %s · %s', $data['name'], $data['city'], $data['ref'] ?: 'Intake' )
+		? ( $data['brief'] ? 'No website · ' : '' ) . sprintf( '%s · %s · %s', $data['name'], $data['city'], $data['ref'] ?: 'Intake' )
 		: ( 'estimate' === $kind ? sprintf( 'App estimate · %s · %s', $email, $data['estimate'] ) : sprintf( 'Calculator · %s · %s/mo', $email, $data['lift'] ) ) );
 	$id = wp_insert_post( array( 'post_type' => 'flab_request', 'post_status' => 'private', 'post_title' => $title ) );
 	if ( $id && ! is_wp_error( $id ) ) {

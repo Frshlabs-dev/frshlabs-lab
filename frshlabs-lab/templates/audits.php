@@ -18,12 +18,20 @@ $flab_n   = 0;
 <div class="pt-err" id="pte" role="alert"></div>
 <button class="pt-run" id="ptgo" type="submit">Run the lab</button>
 </form>
+<button type="button" class="pt-ns" id="ptns">No website yet? <b>Start here</b></button>
 <p class="pt-fine">Use the report on your own, or have us handle the fixes.</p>
+<div class="pt-bp" id="ptbp" hidden>
+<div class="pt-bpk"><span>No website yet · <span id="ptbpn">1</span>/6</span><button type="button" class="pt-bpx" id="ptbpx">I have a website</button></div>
+<p class="pt-bpq" id="ptbpq">What's your brand called?</p>
+<div id="ptbpa"></div>
+<div class="pt-bpr"><i id="ptbpb"></i></div>
+<p class="pt-bpt">Tap an answer. Takes about a minute.</p>
+</div>
 </div>
 <div class="pt-table" id="ptt"><div class="pt-poster"><i class="pt-c1"></i><i class="pt-c2"></i>
 <div class="pt-title"><span><b>The FrshLabs Table</b> of growth elements</span><span id="ptstat">8 elements · 46 checks</span></div>
 <div class="pt-grid fl-ink" id="ptg"><div class="pt-beam" id="ptbeam"></div>
-<div class="pt-brand" id="ptb" aria-live="polite"><div class="pt-row"><span>00</span><span id="ptbsc">Your score</span></div><div class="pt-bsy" id="ptbsy">?</div><div><div class="pt-bnm" id="ptbnm">Your brand</div><div class="pt-bst" id="ptbst">Add your website to join the table</div></div><div class="pt-log" id="ptlog" aria-hidden="true"></div></div>
+<div class="pt-brand" id="ptb" aria-live="polite"><div class="pt-row"><span>00</span><span id="ptbsc">Your score</span></div><div class="pt-bsy" id="ptbsy"></div><div><div class="pt-bnm" id="ptbnm">Your brand</div><div class="pt-bst" id="ptbst">Add your website to join the table</div></div><div class="pt-log" id="ptlog" aria-hidden="true"></div><div class="pt-xr" id="ptxr" aria-hidden="true"><canvas id="ptxc"></canvas><div class="pt-xh"><span id="ptxs">X-ray · sample site</span><span id="ptxp"></span></div></div></div>
 <?php foreach ( $flab_els as $k => $e ) : $flab_n++; list( $c, $r ) = explode( '/', $flab_pos[ $k ] ); ?>
 <?php $flab_sp = flab_specimens()[ $k ] ?? null; ?>
 <a class="pt-el" id="pt-<?php echo esc_attr( $k ); ?>" data-k="<?php echo esc_attr( $k ); ?>" href="<?php echo esc_url( home_url( $e[2] ) ); ?>" style="grid-column:<?php echo (int) $c; ?>;grid-row:<?php echo (int) $r; ?>"><?php if ( $flab_sp ) : ?><img class="pt-img" src="<?php echo esc_url( FLAB_URL . 'assets/img/specimens/' . $flab_sp[0] . '.svg' ); ?>" alt="<?php echo esc_attr( $flab_sp[1] ); ?>" width="300" height="324" loading="lazy" decoding="async"><?php endif; ?><span class="pt-row"><span><?php echo esc_html( sprintf( '%02d', $flab_n ) ); ?></span><span class="pt-sc"></span></span><span class="pt-sy"><?php echo esc_html( $e[0] ); ?></span><span><span class="pt-nm"><?php echo esc_html( $e[1] ); ?></span><span class="pt-dots" aria-hidden="true"></span></span></a>
