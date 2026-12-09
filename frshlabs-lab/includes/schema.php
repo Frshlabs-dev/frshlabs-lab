@@ -24,7 +24,7 @@ add_action( 'wp_head', function () {
 		'name'               => 'Frshlabs',
 		'alternateName'      => 'frshlabs',
 		'description'        => flab_seo_meta()['desc'],
-		'slogan'             => 'Top Best Digital Marketing Agency',
+		'slogan'             => 'Digital Marketing Agency',
 		'image'              => flab_seo_meta()['image'],
 		'url'                => $home,
 		'telephone'          => flab_tel(),
@@ -44,10 +44,13 @@ add_action( 'wp_head', function () {
 		'@context'    => 'https://schema.org',
 		'@graph'      => array(
 			array( '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => 'Frshlabs', 'publisher' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
-			array( '@type' => 'WebPage', '@id' => $home . '#webpage', 'url' => $home, 'name' => flab_seo_meta()['title'], 'headline' => 'Top Best Digital Marketing Agency', 'description' => flab_seo_meta()['desc'], 'isPartOf' => array( '@id' => $home . '#website' ), 'about' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
+			array( '@type' => 'WebPage', '@id' => $home . '#webpage', 'url' => $home, 'name' => flab_seo_meta()['title'], 'headline' => 'Digital Marketing Agency', 'description' => flab_seo_meta()['desc'], 'isPartOf' => array( '@id' => $home . '#website' ), 'about' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
 		),
 	);
-	echo '<script type="application/ld+json">' . wp_json_encode( $page, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	// Rank Math already prints WebSite and WebPage nodes: skip ours so the page never carries two of each.
+	if ( ! class_exists( 'RankMath' ) ) {
+		echo '<script type="application/ld+json">' . wp_json_encode( $page, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	}
 	echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	echo '<script type="application/ld+json">' . wp_json_encode( $faq, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }, 20 );

@@ -2,7 +2,7 @@
 /**
  * On-page SEO for the lab home page (decision 270).
  * Title, meta description, Open Graph and Twitter tags for the target keyword
- * "top best digital marketing agency". Skipped when a dedicated SEO plugin is active,
+ * "digital marketing agency". Skipped when a dedicated SEO plugin is active,
  * so the site never ships two sets of tags. All values are filterable.
  */
 defined( 'ABSPATH' ) || exit;
@@ -14,8 +14,8 @@ function flab_seo_plugin_active() {
 function flab_seo_meta() {
 	$years = (int) flab_opt( 'years' );
 	return apply_filters( 'flab_seo_meta', array(
-		'title' => 'Top Best Digital Marketing Agency - #1 - Frshlabs',
-		'desc'  => 'Frshlabs is a top best digital marketing agency with ' . ( $years ? $years . '+ years' : 'years' ) . ' in SEO, ads, video, lead generation, web design, branding, apps and ecommerce.',
+		'title' => 'Award-Winning Digital Marketing Agency',
+		'desc'  => 'Digital marketing agency for startups, businesses and corporations. SEO, ads, lead generation, web design, branding, apps and video.' . ( $years ? ' ' . $years . '+ years.' : '' ),
 		'image' => flab_opt( 'hero_poster' ) ?: flab_media_url( 'video/hero-lab-poster.jpg' ),
 	) );
 }
@@ -48,7 +48,7 @@ add_action( 'wp_head', function () {
 	);
 	if ( $m['image'] ) {
 		$out[] = '<meta property="og:image" content="' . esc_url( $m['image'] ) . '">';
-		$out[] = '<meta property="og:image:alt" content="Top best digital marketing agency Frshlabs: the lab bench film">';
+		$out[] = '<meta property="og:image:alt" content="Frshlabs digital marketing agency: the lab bench film">';
 		$out[] = '<meta name="twitter:image" content="' . esc_url( $m['image'] ) . '">';
 	}
 	echo implode( "\n", $out ) . "\n";

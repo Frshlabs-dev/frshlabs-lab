@@ -2,7 +2,7 @@
 $arrow = '<svg viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.4"/></svg>'; ?>
 <section data-l="FL-06 · Research findings" id="story" class="lt pc sp">
 <div class="row" style="justify-content:space-between;align-items:baseline"><span class="mono rd">FL-06 · Research findings</span><span class="mono">Lab studies · 06 published</span></div>
-<h2 class="h h2">Research findings</h2>
+<h2 class="h h2">How We Think About Digital Marketing</h2><p class="m inln">The ideas behind the work.</p>
 <div class="x" id="root">
 <div class="stage" id="stage">
 <?php foreach ( flab_findings() as $i => $c ) : $sv = flab_service_link( $c[5] ); ?>

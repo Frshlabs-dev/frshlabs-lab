@@ -4,12 +4,12 @@ defined( 'ABSPATH' ) || exit;
 /** Research findings (FL-04). [title, file id, experiment name, observation, invitation, service key] */
 function flab_findings() {
 	return apply_filters( 'flab_findings', array(
-		array( 'Reimagining industries', 'FL-R01', 'Industry grid', "We'll work with you to refine your vision, identify innovative strategies, and develop a launch plan that makes a lasting impact.", "Let's rethink your industry.", 'Marketing' ),
-		array( 'Creating emotive brand experiences', 'FL-R02', 'Emotion monitor', 'We help implement and define your online digital marketing strategy by targeting your audience through emotive instances and experiences that generate brand engagement.', "Let's make people feel your brand.", 'Branding' ),
-		array( 'Bridging the gap between users & products', 'FL-R03', 'User path', 'A great website has visual composition and architecture. It needs to be built with a clear view of its necessary features and overall functionality, keeping in mind how the website will support users on their journey.', "Let's clear the path to checkout.", 'Web Design' ),
-		array( 'Multicultural Marketing Initiatives', 'FL-R04', 'Overlap', flab_opt( 'multicultural' ), "Let's speak to every market.", 'Marketing' ),
-		array( 'Pushing Boundaries Beyond Advertising', 'FL-R05', 'Containment breach', 'We believe in pushing boundaries and challenging the status quo to bring your ideas to life in a way that truly disrupts the market.', "Let's break out of the ad box.", 'Lead Generation' ),
-		array( 'Leveraging AI in the modern age.', 'FL-R06', 'Neural net', "Using data insights, we'll refine your strategy, optimize campaigns for even better results, and identify new growth opportunities.", "Let's put your marketing on autopilot.", 'SEO' ),
+		array( 'Reimagining industries', 'FL-R01', 'Industry grid', 'We look for the habits your customers dislike and build your brand around doing it better.', 'Every industry has habits nobody questions.', 'Marketing' ),
+		array( 'Creating emotive brand experiences', 'FL-R02', 'Emotion monitor', 'We decide how your brand should feel first, then shape every message and touchpoint around that feeling.', 'Emotion is what moves people to engage.', 'Branding' ),
+		array( 'Bridging the gap between users & products', 'FL-R03', 'User path', 'We map each step a customer takes and remove what makes them leave.', 'Most sales are lost between interest and checkout.', 'Web Design' ),
+		array( 'Multicultural Marketing Initiatives', 'FL-R04', 'Overlap', 'We create campaigns in English and Spanish from the start, so each one sounds native, not translated.', 'Reach every audience in its own language.', 'Marketing' ),
+		array( 'Pushing Boundaries Beyond Advertising', 'FL-R05', 'Containment breach', 'Content, events and experiences people choose to share, so your brand travels further than its media budget.', "The best work doesn't feel like an ad.", 'Advertising' ),
+		array( 'Leveraging AI in the modern age.', 'FL-R06', 'Neural net', 'We use it to test more creative, respond to leads sooner and find patterns in the data earlier.', 'AI makes the work faster. People still make the calls.', 'SEO' ),
 	) );
 }
 
@@ -27,6 +27,13 @@ function flab_faqs() {
 }
 
 /** Case files (FL-03): "Name | Industry | Logo URL" per line in settings. Logo is optional. */
+/** Official sites for the client table (external links). */
+function flab_client_url( $name ) {
+	$m = apply_filters( 'flab_client_urls', array( 'taco bell' => 'https://www.tacobell.com/', 'adidas' => 'https://www.adidas.com/', 'tupperware' => 'https://www.tupperware.com/', 'temple university' => 'https://www.temple.edu/', "st. luke's" => 'https://www.slhn.org/', 'sands' => 'https://www.sands.com/' ) );
+	$k = strtolower( trim( $name ) );
+	return isset( $m[ $k ] ) ? $m[ $k ] : '';
+}
+
 function flab_clients() {
 	$out = array();
 	foreach ( preg_split( '/\r\n|\n/', (string) flab_opt( 'clients' ) ) as $line ) {
@@ -63,6 +70,7 @@ function flab_service_link( $key ) {
 		'Branding'        => array( 'Brand Creation', '/brand-creation/' ),
 		'App Development' => array( 'App Development', '/app-development/' ),
 		'Ecommerce'       => array( 'Ecommerce', '/ecommerce/' ),
+		'Advertising'     => array( 'Advertising', '/contact/' ),
 	);
 	return isset( $map[ $key ] ) ? $map[ $key ] : array( $key, '/' );
 }

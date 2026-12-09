@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /** Specimen artwork for each element (decision 272): the original bento specimens, saved as SVG images so Google Images can index them. */
 function flab_specimens() {
 	return array(
-		'dm' => array( 'digital-marketing-specimen', 'Digital marketing specimen: a brand signal reaching its audience in waves' ),
+		'dm' => array( 'digital-marketing-specimen', 'Digital marketing agency specimen: a brand signal reaching its audience in waves' ),
 		'se' => array( 'seo-specimen', 'SEO specimen: search rankings climbing to number one on Google' ),
 		'lg' => array( 'lead-generation-specimen', 'Lead generation specimen: prospects flowing through a sales funnel' ),
 		'wd' => array( 'web-design-specimen', 'Web design specimen: a website wireframe being laid out' ),

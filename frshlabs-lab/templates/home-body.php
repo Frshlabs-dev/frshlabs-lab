@@ -15,13 +15,13 @@
 
 <section data-l="FL-02 · Active case files" id="svcintro" class="dk sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<div class="svhx"><span class="svpre">Frshlabs is recognized as a leading</span><h1 class="h svh">Top Best Digital Marketing Agency</h1></div>
-<p class="m svp">As a top best digital marketing agency, we design digital experiences people feel. We don't make ads people scroll past. We build the moments they stop for: sites that respond as you move through them, campaigns that unfold like a story, and brands with a point of view. Emotion is what people are moved by to engage and experiences are what they remember.</p>
+<div class="svhx"><span class="svpre">Frshlabs is an innovation-led</span><h1 class="h svh">Digital Marketing Agency</h1></div>
+<p class="m svp">As a digital marketing agency, we design digital experiences people feel. We don't make ads people scroll past. We build the moments they stop for: sites that respond as you move through them, campaigns that unfold like a story, and brands with a point of view. Emotion is what people are moved by to engage and experiences are what they remember.</p>
 </section>
 
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<div class="svhd"><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="m">As a top best digital marketing agency, we take the initiative to empower your brand through our digital marketing services. Our team implements digital marketing services and strategies that align with your brand's current goals and needs. We help solve digital marketing problems through innovative solutions from idea to launch. We consult you every step of the way in order to help you execute your marketing strategy.</p></div></div>
+<div class="svhd"><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="m">We're a digital marketing agency leading in innovation, working with startups, businesses and corporations in different industries to develop unique digital marketing experiences. We build digital marketing services around your brand's goals, plan them with you, and consult you at every step from idea to launch.</p></div></div>
 <?php include FLAB_DIR . 'templates/services-folders.php'; ?>
 </section>
 
@@ -31,7 +31,7 @@
 <div class="dclwrap" id="dcl">
 <div class="mono rd dclk">FL-04 · Field report</div>
 <h2 class="h dclh">Empowering Your Business in the Digital Realm</h2>
-<p class="m dclp">As a leading top best digital marketing agency we take pride in the services and expertise we bring to the table. If you ask our clients what it's like working with frshlabs, they'll talk about how much we care about their success. For us, real relationships fuel real success.</p>
+<p class="m dclp">As a leading digital marketing agency, we take pride in the services and expertise we bring to the table. If you ask our clients what it's like working with frshlabs, they'll talk about how much we care about their success. For us, real relationships fuel real success.</p>
 <div class="dclst">
 <div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('years'); ?>"><?php echo (int)flab_opt('years'); ?>+</div><div class="mono">Years of experience</div></div>
 <div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('projects'); ?>"><?php echo (int)flab_opt('projects'); ?>+</div><div class="mono">Successful Projects</div></div>
@@ -47,7 +47,7 @@
 
 
 <section data-l="FL-07 · Lab notes" id="board" class="lt sp">
-<div class="mono rd">FL-07 · Lab notes</div><div class="hd"><h2 class="h h2">FRSH INSIGHTS</h2><a class="mono incta" href="<?php echo esc_url(get_option('page_for_posts')?get_permalink(get_option('page_for_posts')):home_url('/blog/')); ?>">Read more insights <span aria-hidden="true">→</span></a></div><p class="mono inhint">Hover a note to read the excerpt</p>
+<div class="mono rd">FL-07 · Lab notes</div><div class="hd"><h2 class="h h2">Digital Marketing Insights</h2><a class="mono incta" href="<?php echo esc_url(get_option('page_for_posts')?get_permalink(get_option('page_for_posts')):home_url('/blog/')); ?>">Read more insights <span aria-hidden="true">→</span></a></div><p class="m inln">What we're learning about search, ads and ecommerce, written up for you.</p><p class="mono inhint">Hover a note to read the excerpt</p>
 <?php flab_board(); ?>
 </section>
 
@@ -55,7 +55,7 @@
 <section data-l="FL-08 · Intake" id="hello" class="lt sp pc">
 <div class="mono rd">FL-08 · Intake</div>
 <div style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;margin-top:10px">
-<div><h2 class="h" style="font-size:38px">A Frsh Hello,</h2><p class="m"><a href="tel:<?php echo esc_attr(flab_tel()); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html(flab_opt('phone')); ?></a></p><div class="mono" style="margin-top:14px;line-height:1.9">Response time · 1 business day<br>Languages · EN / ES</div>
+<div><h2 class="h" style="font-size:38px">A Frsh Hello,</h2><p class="m inln">Working with a digital marketing agency should start with a conversation. Tell us about your brand and what you want it to do. We reply within one business day, in English or Spanish.</p><p class="m"><a href="tel:<?php echo esc_attr(flab_tel()); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html(flab_opt('phone')); ?></a></p><div class="mono" style="margin-top:14px;line-height:1.9">Response time · 1 business day<br>Languages · EN / ES</div>
 <div class="mono" style="margin-top:26px">Lab locations · Field stations</div>
 <?php flab_stations(); ?>
 </div>

@@ -9,16 +9,16 @@ $flab_n   = 0;
 <section data-l="FL-03 · Free lab tests" id="audits" class="dk sp ptx">
 <div class="pt" id="pt">
 <div class="pt-copy">
-<div class="pt-kick">FL-03 · Free digital marketing audit</div>
-<h2 class="pt-h">Find your brand's missing elements.</h2>
-<p class="pt-lede">Eight elements make a brand grow online. Add your website and our lab tests every one you use, live, then shows you what to fix.</p>
+<h2 class="pt-kick">Free Digital Marketing Audit</h2>
+<p class="pt-h">Find your brand's missing elements.</p>
+<p class="pt-lede">Eight elements make a brand grow online. Add your website and our lab tests every one you use, live, then shows you what to fix first.</p>
 <form class="pt-form" id="ptf" novalidate>
 <label for="ptu">Your website</label>
 <div class="pt-field"><span aria-hidden="true">https://</span><input id="ptu" name="url" placeholder="yourbrand.com" autocomplete="url" inputmode="url"></div>
 <div class="pt-err" id="pte" role="alert"></div>
 <button class="pt-run" id="ptgo" type="submit">Run the lab</button>
 </form>
-<p class="pt-fine">Free, and it takes about 30 seconds.<br>We look fancy. We're easy to work with.</p>
+<p class="pt-fine">Use the report on your own, or have us handle the fixes.</p>
 </div>
 <div class="pt-table" id="ptt"><div class="pt-poster"><i class="pt-c1"></i><i class="pt-c2"></i>
 <div class="pt-title"><span><b>The FrshLabs Table</b> of growth elements</span><span id="ptstat">8 elements · 46 checks</span></div>
