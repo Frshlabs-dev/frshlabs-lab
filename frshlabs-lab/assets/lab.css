@@ -1261,3 +1261,55 @@ body.flab-page{margin:0;background:#0A0C00}
 #vp .vxsec.gx0 .vxrc,#vp .vxsec.gx0 .vxskip{opacity:0;pointer-events:none;transition:opacity .4s}
 #vp .vxsec .vxrc,#vp .vxsec .vxskip{transition:opacity .4s}
 #vp .vxsec .gxcue{display:none}
+
+/* ===== v4.18 page flow (lab-flow.js) ===== */
+/* one canvas colour for the whole page that fades between light and dark sections */
+#vp.flow{transition:background-color .8s cubic-bezier(.4,0,.2,1)}
+#vp.flow.th-lt{background-color:#F4F3EE}
+#vp.flow.th-dk{background-color:#0A0C00}
+#vp.flow section.lt:not(#dev),#vp.flow section.dk:not(#dev){background-color:transparent;transition:color .6s}
+/* top bar follows the theme */
+html .flnav{transition:background-color .6s,border-color .6s}
+html.th-lt .flnav{background:rgba(244,243,238,.94)!important;border-bottom-color:rgba(10,12,0,.1)!important}
+html.th-lt .flnav a:not(.lr),html.th-lt .flnav .fllogo,html.th-lt .flnav .mono,html.th-lt .flnav .flph{color:#0A0C00!important}
+/* headlines resolve out of a blur */
+#vp .fx-h{opacity:0;filter:blur(14px);transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+#vp .fx-h.fx-in{opacity:1;filter:none;transform:none}
+/* statement lights up word by word */
+#vp .fx-paint .fx-w{color:rgba(255,255,255,.16);transition:color .25s}
+#vp.th-lt .fx-paint .fx-w{color:rgba(10,12,0,.16)}
+#vp .fx-paint .fx-w.on{color:#fff}
+#vp.th-lt .fx-paint .fx-w.on{color:#0A0C00}
+#vp .fx-paint .fx-w.on.hot{color:#FF0000}
+#vp #s3 p.fx-paint{font-family:Unbounded;font-weight:500;font-size:clamp(20px,2.3vw,30px);line-height:1.3;letter-spacing:-.01em;max-width:none}
+/* lab notes drop onto the board */
+#vp .fx-drop{opacity:0;transform:translateY(-40px) rotate(var(--r,0deg)) scale(1.04);transition:opacity .6s var(--fxd,0s),transform .8s cubic-bezier(.2,1.4,.4,1) var(--fxd,0s)}
+#vp .fx-drop.fx-in{opacity:1;transform:rotate(var(--r,0deg))}
+/* the call deck powers on */
+#vp .fx-pwr{opacity:.15;filter:brightness(.4) saturate(0)}
+#vp .fx-pwr.fx-in{animation:fxpwr 1.1s steps(1) forwards}
+@keyframes fxpwr{0%{opacity:.15;filter:brightness(.4) saturate(0)}12%{opacity:.9;filter:brightness(1.6) saturate(0)}20%{opacity:.25;filter:brightness(.5)}34%{opacity:1;filter:brightness(1.3)}46%{opacity:.6;filter:brightness(.8)}60%,100%{opacity:1;filter:none}}
+/* intake card rises */
+#vp .fx-rise{opacity:0;transform:translateY(60px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+#vp .fx-rise.fx-in{opacity:1;transform:none}
+/* footer wordmark lifts with scroll */
+#vp #wm{transition:transform .1s linear;will-change:transform}
+/* docked lab monitor */
+.fxmon{all:unset;box-sizing:border-box;position:fixed;right:18px;bottom:18px;z-index:60;width:200px;height:116px;border-radius:14px;overflow:hidden;cursor:pointer;background:#0A0C00;border:1px solid rgba(255,255,255,.28);box-shadow:0 24px 48px -18px rgba(0,0,0,.7);opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.fxmon.on{opacity:1;transform:none;pointer-events:auto}
+.fxmon:hover{border-color:#FF0000}
+.fxmon:focus-visible{outline:2px solid #FF0000;outline-offset:3px}
+.fxmv{position:absolute;inset:0;background:#15160E center/cover no-repeat;filter:saturate(.8) brightness(.75)}
+.fxmscan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);animation:fxscan 6s linear infinite}
+@keyframes fxscan{to{background-position:0 120px}}
+.fxmt,.fxmb{position:absolute;left:10px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#F4F3EE}
+.fxmt{top:9px}.fxmb{bottom:9px;color:rgba(244,243,238,.8)}
+.fxmt i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF0000;margin-right:6px;animation:bl 1s steps(2) infinite}
+.fxmon:hover .fxmb{color:#FF0000}
+@media (prefers-reduced-motion:reduce){#vp .fx-h,#vp .fx-drop,#vp .fx-pwr,#vp .fx-rise{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}}
+/* the footer sits outside #vp: style it directly so it matches the page */
+footer#ft{background-color:#0A0C00!important;color:#F4F3EE!important;font-family:Poppins,sans-serif}
+footer#ft .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,243,238,.6)}
+footer#ft .row{display:flex;align-items:center;gap:12px}
+footer#ft a{color:inherit}
+footer#ft #wm{font-family:Unbounded,sans-serif;color:#F4F3EE;font-size:clamp(64px,14vw,180px)!important;font-weight:600!important}
