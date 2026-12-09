@@ -3,11 +3,14 @@ const $ = (s) => document.querySelector(s),
 	PI = Math.PI,
 	DPR = Math.min(devicePixelRatio, 2),
 	W = 'rgba(255,255,255,',
-	FG = function () {
-		return document.documentElement.classList.contains('fl-light') ? '#0A0C00' : '#fff';
+	LT = function (c) {
+		return document.documentElement.classList.contains('fl-light') && !(c && c.canvas && c.canvas.closest && c.canvas.closest('.fl-ink'));
 	},
-	WW = function () {
-		return document.documentElement.classList.contains('fl-light') ? 'rgba(10,12,0,' : W;
+	FG = function (c) {
+		return LT(c) ? '#0A0C00' : '#fff';
+	},
+	WW = function (c) {
+		return LT(c) ? 'rgba(10,12,0,' : W;
 	},
 	RD = 'rgba(255,0,0,';
 
@@ -360,7 +363,7 @@ const F = {
 		const top = 4,
 			bot = h - 4,
 			hw = (y) => Math.min(w, h * 1.6) * (0.36 - 0.28 * Math.max(0, Math.min(1, (y - top) / (bot - top))));
-		x.strokeStyle = WW() + '.25)';
+		x.strokeStyle = WW(x) + '.25)';
 		x.beginPath();
 		x.moveTo(w / 2 - hw(top), top);
 		x.lineTo(w / 2 - hw(bot), bot);
@@ -373,7 +376,7 @@ const F = {
 			p.y += p.v * (h / 150);
 			const a = hw(p.y),
 				px = w / 2 + p.o * 2 * (a - 2);
-			x.fillStyle = p.y > bot - 12 ? '#FF0000' : WW() + '.85)';
+			x.fillStyle = p.y > bot - 12 ? '#FF0000' : WW(x) + '.85)';
 			x.fillRect(px, p.y, 2, 2);
 			if (p.y > bot) {
 				p.y = top - R() * 20;
@@ -389,11 +392,11 @@ const F = {
 			const g = (i + 1) / n,
 				v = h * 0.1 + h * 0.6 * g * (0.8 + 0.2 * Math.sin(t * 1.4 + i * 0.7)),
 				X = w * 0.12 + i * ((w * 0.76) / (n - 1));
-			x.fillStyle = i === n - 1 ? '#FF0000' : WW() + (0.12 + g * 0.4) + ')';
+			x.fillStyle = i === n - 1 ? '#FF0000' : WW(x) + (0.12 + g * 0.4) + ')';
 			x.fillRect(X - bw / 2, h - 6 - v, bw, v);
 			L = [X, h - 6 - v];
 		}
-		x.fillStyle = FG();
+		x.fillStyle = FG(x);
 		x.font = '600 12px IBM Plex Mono';
 		x.textAlign = 'center';
 		x.fillText('#1', L[0], L[1] - 6);
@@ -419,8 +422,8 @@ const F = {
 				H = b[3] * h,
 				hv = m.in && m.x > X && m.x < X + Wd && m.y > Y && m.y < Y + H;
 			x.globalAlpha = k;
-			x.fillStyle = hv ? '#FF0000' : i === 1 ? RD + '.25)' : WW() + '.06)';
-			x.strokeStyle = WW() + '.35)';
+			x.fillStyle = hv ? '#FF0000' : i === 1 ? RD + '.25)' : WW(x) + '.06)';
+			x.strokeStyle = WW(x) + '.35)';
 			x.setLineDash(i === 1 ? [] : [3, 3]);
 			rr(x, X, Y, Wd, H, 3);
 			x.fill();
@@ -458,12 +461,12 @@ const F = {
 		x.clip();
 		for (let i = 0; i < 7; i++) {
 			const y = Y + ((((i * rh * 1.25 - t * 28) % P) + P) % P) - rh / 2;
-			x.fillStyle = i % 3 ? WW() + '.15)' : RD + '.6)';
+			x.fillStyle = i % 3 ? WW(x) + '.15)' : RD + '.6)';
 			rr(x, X + 5, y, pw - 10, rh, 4);
 			x.fill();
 		}
 		x.restore();
-		x.strokeStyle = FG();
+		x.strokeStyle = FG(x);
 		x.lineWidth = 1.3;
 		rr(x, X, Y, pw, ph, 10);
 		x.stroke();
@@ -552,7 +555,7 @@ const F = {
 			mv = S.st !== 'fill';
 		S.wr += mv ? (dt * (0.25 + S.tm * 2.4) * w) / wr : 0;
 		/* floor */
-		x.strokeStyle = WW() + '.18)';
+		x.strokeStyle = WW(x) + '.18)';
 		x.setLineDash([2, 6]);
 		x.beginPath();
 		x.moveTo(0, floor + 0.5);
@@ -650,7 +653,7 @@ const F = {
 		x.fillStyle = 'rgba(18,19,9,.35)';
 		x.fill();
 		x.clip();
-		x.strokeStyle = WW() + '.22)';
+		x.strokeStyle = WW(x) + '.22)';
 		x.lineWidth = 1;
 		for (let i = 1; i < 9; i++) {
 			const X = bx0 + (cw * i) / 9;
@@ -667,7 +670,7 @@ const F = {
 			x.stroke();
 		}
 		x.restore();
-		x.strokeStyle = FG();
+		x.strokeStyle = FG(x);
 		x.lineWidth = 1.6 * k;
 		x.lineJoin = 'round';
 		x.beginPath();
@@ -696,7 +699,7 @@ const F = {
 		x.stroke();
 		x.lineCap = 'butt';
 		/* chassis + wheels */
-		x.strokeStyle = FG();
+		x.strokeStyle = FG(x);
 		x.lineWidth = 1.6 * k;
 		const w1 = bx0 + 18 * k,
 			w2 = bx1 - 20 * k,
@@ -714,7 +717,7 @@ const F = {
 			x.beginPath();
 			x.arc(cx, wy, wr, 0, 7);
 			x.fill();
-			x.strokeStyle = FG();
+			x.strokeStyle = FG(x);
 			x.lineWidth = 1.6 * k;
 			x.stroke();
 			x.strokeStyle = RD + '.9)';
@@ -726,7 +729,7 @@ const F = {
 				x.lineTo(cx + Math.cos(an) * wr * 0.75, wy + Math.sin(an) * wr * 0.75);
 				x.stroke();
 			}
-			x.fillStyle = FG();
+			x.fillStyle = FG(x);
 			x.beginPath();
 			x.arc(cx, wy, 1.6 * k, 0, 7);
 			x.fill();
@@ -738,7 +741,7 @@ const F = {
 			p.y -= 20 * dt;
 			p.a -= 0.7 * dt;
 			x.globalAlpha = Math.max(0, p.a);
-			x.fillStyle = FG();
+			x.fillStyle = FG(x);
 			x.font = '500 ' + Math.round(10 * Math.min(1.3, k)) + 'px "IBM Plex Mono"';
 			x.textAlign = 'center';
 			x.fillText('+$' + p.v, p.x, p.y);
@@ -765,8 +768,8 @@ const F = {
 					lift = Math.sin(sh * PI) * 8,
 					hot = (i === 14 || i === 21) && k > 0.5,
 					hov = em.in && em.x > X && em.x < X + g - 6 && em.y > Y - lift && em.y < Y - lift + g - 6;
-				x.fillStyle = hot || hov ? '#FF0000' : WW() + (0.05 + sh * 0.08) + ')';
-				x.strokeStyle = WW() + '.35)';
+				x.fillStyle = hot || hov ? '#FF0000' : WW(x) + (0.05 + sh * 0.08) + ')';
+				x.strokeStyle = WW(x) + '.35)';
 				x.setLineDash(sh > 0.95 ? [] : [3, 3]);
 				rr(x, X, Y - lift, g - 6, g - 6, 3);
 				x.fill();
@@ -777,7 +780,7 @@ const F = {
 		},
 		(x, w, h, k, t, em) => {
 			((cy = h / 2), (bpm = 60 + k * 60), (sp = bpm / 60));
-			x.strokeStyle = WW() + '.08)';
+			x.strokeStyle = WW(x) + '.08)';
 			for (let i = 1; i < 8; i++) {
 				x.beginPath();
 				x.moveTo(0, (h * i) / 8);
@@ -798,11 +801,11 @@ const F = {
 			x.strokeStyle = '#FF0000';
 			x.stroke();
 			x.lineWidth = 1;
-			x.fillStyle = FG();
+			x.fillStyle = FG(x);
 			x.font = '600 22px IBM Plex Mono';
 			x.fillText(Math.round(bpm), 20, 44);
 			x.font = '10px "IBM Plex Mono"';
-			x.fillStyle = WW() + '.5)';
+			x.fillStyle = WW(x) + '.5)';
 			x.fillText('BPM · EMOTIONAL RESPONSE', 20, 60);
 			return k < 0.4 ? 'Neutral' : k < 0.8 ? 'Engaged' : 'Attached';
 		},
@@ -818,7 +821,7 @@ const F = {
 					P,
 				]));
 			x.setLineDash([4, 5]);
-			x.strokeStyle = WW() + '.25)';
+			x.strokeStyle = WW(x) + '.25)';
 			x.beginPath();
 			pts.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)));
 			x.stroke();
@@ -841,11 +844,11 @@ const F = {
 			}
 			x.stroke();
 			x.lineWidth = 1;
-			x.fillStyle = FG();
+			x.fillStyle = FG(x);
 			x.beginPath();
 			x.arc(U.x, U.y, 8, 0, 7);
 			x.fill();
-			x.fillStyle = k > 0.97 ? '#FF0000' : WW() + '.2)';
+			x.fillStyle = k > 0.97 ? '#FF0000' : WW(x) + '.2)';
 			x.strokeStyle = '#FF0000';
 			rr(x, P.x - 12, P.y - 12, 24, 24, 5);
 			x.fill();
@@ -854,7 +857,7 @@ const F = {
 			x.beginPath();
 			x.arc(hd.x, hd.y, 4 + Math.sin(t * 6) * 1.5, 0, 7);
 			x.fill();
-			x.fillStyle = WW() + '.6)';
+			x.fillStyle = WW(x) + '.6)';
 			x.font = '9px "IBM Plex Mono"';
 			x.fillText('USER', U.x - 12, U.y + 22);
 			x.fillText('PRODUCT', P.x - 22, P.y - 20);
@@ -866,7 +869,7 @@ const F = {
 				(A = { x: w / 2 - d / 2, y: h / 2 }),
 				(B = { x: w / 2 + d / 2, y: h / 2 }));
 			x.lineWidth = 1.4;
-			x.strokeStyle = FG();
+			x.strokeStyle = FG(x);
 			x.beginPath();
 			x.arc(A.x, A.y, r, 0, 7);
 			x.stroke();
@@ -884,13 +887,13 @@ const F = {
 			x.fill();
 			x.restore();
 			x.font = '600 12px IBM Plex Mono';
-			x.fillStyle = FG();
+			x.fillStyle = FG(x);
 			x.textAlign = 'center';
 			x.fillText('HELLO', A.x - r * 0.45, A.y + 4);
 			x.fillStyle = '#FF0000';
 			x.fillText('HOLA', B.x + r * 0.45, B.y + 4);
 			if (k > 0.6) {
-				x.fillStyle = FG();
+				x.fillStyle = FG(x);
 				x.font = '10px "IBM Plex Mono"';
 				x.fillText('ONE AUDIENCE', w / 2, h / 2 + r + 22);
 			}
@@ -906,10 +909,10 @@ const F = {
 				(push = cl(k / 0.6)),
 				(out = ease(cl((k - 0.6) / 0.4))));
 			x.setLineDash([5, 4]);
-			x.strokeStyle = WW() + (0.5 - out * 0.3) + ')';
+			x.strokeStyle = WW(x) + (0.5 - out * 0.3) + ')';
 			x.strokeRect(bx, by, bw, bh);
 			x.setLineDash([]);
-			x.fillStyle = WW() + '.4)';
+			x.fillStyle = WW(x) + '.4)';
 			x.font = '9px "IBM Plex Mono"';
 			x.fillText('AD · 300×250', bx + 8, by + 14);
 			const ox = w / 2 + out * w * 0.26,
@@ -938,7 +941,7 @@ const F = {
 				N[l].forEach((a, i) =>
 					N[l + 1].forEach((b, j) => {
 						const on = l < act;
-						x.strokeStyle = on ? WW() + '.25)' : WW() + '.07)';
+						x.strokeStyle = on ? WW(x) + '.25)' : WW(x) + '.07)';
 						x.beginPath();
 						x.moveTo(...a);
 						x.lineTo(...b);
@@ -952,7 +955,7 @@ const F = {
 				);
 			N.forEach((ly, l) =>
 				ly.forEach((p) => {
-					x.fillStyle = l <= act ? (l === 3 ? '#FF0000' : FG()) : WW() + '.2)';
+					x.fillStyle = l <= act ? (l === 3 ? '#FF0000' : FG(x)) : WW(x) + '.2)';
 					x.beginPath();
 					x.arc(p[0], p[1], l === 3 ? 6 : 4.5, 0, 7);
 					x.fill();
@@ -969,7 +972,7 @@ const F = {
 			const lab = fn(x, w, h, k, t, m || { in: 0 });
 			x.restore();
 			if (lab && h > 120) {
-				x.fillStyle = WW() + '.55)';
+				x.fillStyle = WW(x) + '.55)';
 				x.font = '10px "IBM Plex Mono"';
 				x.textAlign = 'left';
 				x.fillText(String(lab).toUpperCase(), 12, h - 12);
