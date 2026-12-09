@@ -236,7 +236,7 @@
 		});
 	}
 })();
-/* EXP-08 · unlisted experiment: the same Lab intake as the bottom of the page, on the red case file (decision 274) */
+/* EXP-10 · unlisted experiment: the same Lab intake as the bottom of the page, on the red case file (decision 274) */
 (function () {
 	var f = document.getElementById('bform');
 	if (!f) return;
@@ -273,7 +273,7 @@
 		var fd = new FormData(f);
 		fd.append('action', 'flab_request');
 		fd.append('kind', 'intake');
-		fd.append('ref', 'EXP-08');
+		fd.append('ref', 'EXP-10');
 		fd.append('nonce', (window.FLAB || {}).nonce || '');
 		fd.append('page', location.href);
 		var b = f.querySelector('button');

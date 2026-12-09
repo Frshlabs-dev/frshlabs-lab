@@ -15,7 +15,7 @@ function flab_seo_meta() {
 	$years = (int) flab_opt( 'years' );
 	return apply_filters( 'flab_seo_meta', array(
 		'title' => 'Top Best Digital Marketing Agency - #1 - Frshlabs',
-		'desc'  => 'Frshlabs is a top best digital marketing agency with ' . ( $years ? $years . '+ years' : 'years' ) . ' in SEO, lead generation, web design, branding, apps and ecommerce. Let\'s grow your brand.',
+		'desc'  => 'Frshlabs is a top best digital marketing agency with ' . ( $years ? $years . '+ years' : 'years' ) . ' in SEO, ads, video, lead generation, web design, branding, apps and ecommerce.',
 		'image' => flab_opt( 'hero_poster' ) ?: flab_media_url( 'video/hero-lab-poster.jpg' ),
 	) );
 }

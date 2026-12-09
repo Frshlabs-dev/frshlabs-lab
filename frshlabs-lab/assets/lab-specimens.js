@@ -105,6 +105,73 @@
 				x.globalAlpha = 1;
 			});
 		},
+		billboard(x, w, h, t, s) {
+			/* advertising: a billboard; impressions rise toward it and the headline bar fills as they land */
+			const bw = Math.min(w * 0.8, h * 1.4),
+				bh = bw * 0.52,
+				X = w / 2 - bw / 2,
+				Y = h * 0.42 - bh / 2;
+			x.strokeStyle = W + '.85)';
+			x.lineWidth = 1.5;
+			x.strokeRect(X, Y, bw, bh);
+			x.beginPath();
+			x.moveTo(w / 2, Y + bh);
+			x.lineTo(w / 2, Math.min(h - 4, Y + bh + bh * 0.6));
+			x.stroke();
+			const fill = (t * 0.35) % 1;
+			x.fillStyle = RD + '1)';
+			x.fillRect(X + bw * 0.08, Y + bh * 0.16, bw * 0.5 * (0.2 + 0.8 * fill), bh * 0.16);
+			x.fillStyle = W + '.5)';
+			x.fillRect(X + bw * 0.08, Y + bh * 0.44, bw * 0.76, bh * 0.07);
+			x.fillRect(X + bw * 0.08, Y + bh * 0.6, bw * 0.58, bh * 0.07);
+			s.p = s.p || [];
+			if (s.p.length < 26) s.p.push({ x: X + R() * bw, y: h + R() * 30, v: 0.4 + R() * 0.8 });
+			for (const p of s.p) {
+				p.y -= p.v;
+				if (p.y < Y + bh) {
+					p.y = h + R() * 20;
+					p.x = X + R() * bw;
+				}
+				x.fillStyle = p.v > 1 ? RD + '.9)' : W + '.7)';
+				x.beginPath();
+				x.arc(p.x, p.y, 1.8, 0, 7);
+				x.fill();
+			}
+		},
+		reel(x, w, h, t) {
+			/* videography: a reel turning beside a recording frame with a blinking rec light and a scrubbing playhead */
+			const r = Math.min(w * 0.24, h * 0.36),
+				cx = w * 0.34,
+				cy = h / 2;
+			x.strokeStyle = W + '.85)';
+			x.lineWidth = 1.5;
+			x.beginPath();
+			x.arc(cx, cy, r, 0, 7);
+			x.stroke();
+			x.fillStyle = W + '.75)';
+			for (let i = 0; i < 4; i++) {
+				const a = t * 1.6 + (i * PI) / 2;
+				x.beginPath();
+				x.arc(cx + Math.cos(a) * r * 0.6, cy + Math.sin(a) * r * 0.6, r * 0.2, 0, 7);
+				x.fill();
+			}
+			x.fillStyle = '#FF0000';
+			x.beginPath();
+			x.arc(cx, cy, r * 0.1, 0, 7);
+			x.fill();
+			const fw = r * 1.3,
+				fh = r * 1.15,
+				fx = cx + r * 1.35,
+				fy = cy - fh / 2;
+			x.strokeRect(fx, fy, fw, fh);
+			if (Math.sin(t * 5) > 0) {
+				x.beginPath();
+				x.arc(fx + fw - 4, fy - 7, 3, 0, 7);
+				x.fill();
+			}
+			x.fillStyle = RD + '1)';
+			x.fillRect(fx + 6, fy + fh - 10, (fw - 12) * ((t * 0.25) % 1), 3);
+		},
 		blob(x, w, h, t) {
 			const cx = w / 2,
 				cy = h / 2,
@@ -420,7 +487,7 @@
 			x.restore();
 		},
 	};
-	var MAP = { dm: 'voice', se: 'seo', lg: 'funnel', wd: 'web', br: 'blob', ec: 'cart', ad: 'app' },
+	var MAP = { dm: 'voice', se: 'seo', lg: 'funnel', wd: 'web', br: 'blob', ec: 'cart', ad: 'app', av: 'billboard', vd: 'reel' },
 		DPR = Math.min(devicePixelRatio || 1, 2);
 	tiles.forEach(function (el) {
 		var k = MAP[el.dataset.k],

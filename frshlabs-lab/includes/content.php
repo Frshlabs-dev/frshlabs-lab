@@ -48,6 +48,8 @@ function flab_services() {
 		array( 'Branding', '/brand-creation/' ),
 		array( 'App Development', '/app-development/' ),
 		array( 'Ecommerce', '/ecommerce/' ),
+		array( 'Advertising', '' ),
+		array( 'Videography', '' ),
 	);
 }
 

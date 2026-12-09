@@ -10,7 +10,7 @@ add_action( 'wp_head', function () {
 	foreach ( flab_services() as $s ) {
 		$offer[] = array(
 			'@type'       => 'Offer',
-			'itemOffered' => array( '@type' => 'Service', 'name' => $s[0], 'url' => home_url( $s[1] ) ),
+			'itemOffered' => $s[1] ? array( '@type' => 'Service', 'name' => $s[0], 'url' => home_url( $s[1] ) ) : array( '@type' => 'Service', 'name' => $s[0] ),
 		);
 	}
 	$areas = array();

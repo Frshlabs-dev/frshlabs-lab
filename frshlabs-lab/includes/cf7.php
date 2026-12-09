@@ -16,7 +16,7 @@ function flab_cf7_markup() {
 	return '<div class="fgrid"><div><label class="mono" for="fnm">Name</label>[text* your-name id:fnm class:in autocomplete:name]</div>'
 		. '<div><label class="mono" for="fe">Email</label>[email* your-email id:fe class:in autocomplete:email]</div></div>' . "\n"
 		. '<div class="fcity"><label class="mono" for="city">Select City</label>[select* city id:city first_as_label "—" "Miami" "NYC" "Philly" "Los Angeles" "Lehigh Valley"]</div>' . "\n"
-		. '<fieldset class="fsv"><legend class="mono">Services Needed</legend>[checkbox services id:svn use_label_element "Consultancy" "Digital Marketing" "Web/App Dev." "UI/UX Design" "SEO" "Ecommerce"]</fieldset>' . "\n"
+		. '<fieldset class="fsv"><legend class="mono">Services Needed</legend>[checkbox services id:svn use_label_element "Consultancy" "Digital Marketing" "Web/App Dev." "UI/UX Design" "SEO" "Ecommerce" "Advertising" "Videography"]</fieldset>' . "\n"
 		. '[hidden ref id:fref]' . "\n"
 		. '<button class="lr flsend" type="submit"><i></i>Let\'s Talk</button>' . "\n"
 		. '<p class="m fpriv">By submitting, you agree to our <a href="' . esc_url( $privacy ) . '">Privacy Policy</a>.</p>';

@@ -17,6 +17,8 @@ function flab_specimens() {
 		'br' => array( 'branding-specimen', 'Branding specimen: a brand mark taking shape' ),
 		'ec' => array( 'ecommerce-specimen', 'Ecommerce specimen: a shopping cart filling with orders' ),
 		'ad' => array( 'app-development-specimen', 'App development specimen: mobile app screens loading' ),
+		'av' => array( 'advertising-specimen', 'Advertising specimen: a billboard collecting impressions' ),
+		'vd' => array( 'videography-specimen', 'Videography specimen: a film reel turning beside a recording frame' ),
 	);
 }
 
