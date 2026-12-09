@@ -74,24 +74,42 @@
 
 	/* ---------- services: the folders travel sideways while the page scrolls down (desktop) ---------- */
 	var svc = $('#vp #services'), grid = $('#vp #cgrid'), pin = null, hzOn = false;
+	var hzLoop = 0; /* width of one full set of folders: the track loops after this */
+	function hzClones(on) {
+		$$('.hzclone', grid).forEach(function (c) { c.remove(); });
+		if (!on) return;
+		$$('.sfd', grid).forEach(function (o) { /* a second set follows the first so the track wraps around seamlessly */
+			var c = o.cloneNode(true); c.classList.add('hzclone'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
+			$$('[id]', c).forEach(function (n) { n.removeAttribute('id'); }); c.removeAttribute('id');
+			$$('.fx-h', c).forEach(function (n) { n.classList.remove('fx-h'); }); /* clones show their titles straight away */
+			$$('h2', c).forEach(function (h) { var d = document.createElement('div'); d.className = h.className; d.innerHTML = h.innerHTML; h.replaceWith(d); }); /* no duplicate H2s for search engines */
+			c.addEventListener('click', function (e) { if (e.target.closest('a')) return; e.preventDefault(); o.click(); });
+			grid.appendChild(c);
+		});
+	}
 	function hzSetup() {
 		if (!svc || !grid) return;
 		var want = innerWidth >= 900 && !grid.hidden;
 		if (want && !pin) {
 			pin = document.createElement('div'); pin.className = 'hzpin';
 			while (svc.firstChild) pin.appendChild(svc.firstChild);
-			svc.appendChild(pin); svc.classList.add('hz');
+			svc.appendChild(pin); svc.classList.add('hz'); hzClones(true);
 		}
-		if (!want && pin) { while (pin.firstChild) svc.insertBefore(pin.firstChild, pin); pin.remove(); pin = null; svc.classList.remove('hz'); svc.style.height = ''; grid.style.transform = ''; }
-		hzOn = !!pin;
-		if (hzOn) { var extra = Math.max(0, grid.scrollWidth - grid.clientWidth); svc.style.height = (pin.offsetHeight + extra) + 'px'; svc.dataset.hzx = extra; }
+		if (!want && pin) { hzClones(false); while (pin.firstChild) svc.insertBefore(pin.firstChild, pin); pin.remove(); pin = null; svc.classList.remove('hz'); svc.style.height = ''; grid.style.transform = ''; }
+		hzOn = !!pin; hzCards = grid ? $$('.sfd', grid) : [];
+		if (hzOn) {
+			var first = $('.sfd:not(.hzclone)', grid), twin = $('.hzclone', grid);
+			hzLoop = twin && first ? twin.offsetLeft - first.offsetLeft : 0;
+			svc.style.height = (pin.offsetHeight + hzLoop * 1.15) + 'px'; /* one full loop of scrolling, then the page moves on */
+		}
 	}
+	var hzCards = [];
 	if (grid && 'MutationObserver' in window) new MutationObserver(function () { hzSetup(); onScroll(); }).observe(grid, { attributes: true, attributeFilter: ['hidden'] });
-	hzSetup(); addEventListener('resize', function () { hzSetup(); });
-	var hzCards = grid ? $$('.sfd', grid) : [];
+	hzSetup(); addEventListener('resize', function () { if (pin) { hzClones(false); pin && hzClones(true); } hzSetup(); });
 	function hzFrame() {
 		if (!hzOn) return;
-		var r = svc.getBoundingClientRect(), span = svc.offsetHeight - pin.offsetHeight, k = span > 0 ? cl(-r.top / span, 0, 1) : 0, x = k * (+svc.dataset.hzx || 0);
+		var r = svc.getBoundingClientRect(), span = svc.offsetHeight - pin.offsetHeight, k = span > 0 ? cl(-r.top / span, 0, 1) : 0,
+			x = hzLoop ? (k * hzLoop * 1.15) % hzLoop : 0; /* wraps: after the last folder the first one comes round again */
 		grid.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
 		var W = innerWidth;
 		hzCards.forEach(function (c) { var q = c.getBoundingClientRect(), e = cl((W - q.left) / (W * .35), 0, 1); c.style.setProperty('--hze', e.toFixed(3)); });

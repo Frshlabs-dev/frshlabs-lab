@@ -1324,3 +1324,9 @@ footer#ft #wm{font-family:Unbounded,sans-serif;color:#F4F3EE;font-size:clamp(64p
 #vp #services.hz .sfd .fr2{height:100%;min-height:0;box-sizing:border-box}
 #vp #services.hz .sfd .sfp{overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 #vp #services.hz .sfd .sfp.end{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+/* v4.20 wider case folders on the looping track */
+#vp #services.hz .sfd{flex:0 0 clamp(520px,44vw,720px);height:min(56vh,460px)}
+#vp #services.hz .sfd h2.q{font-size:clamp(20px,1.7vw,26px)}
+#vp #services.hz .sfd .sfp{font-size:14.5px;line-height:1.7;max-width:62ch}
+#vp #services.hz .sfd .fr2{padding:26px 26px 20px}
+#vp #services.hz .cgrid{gap:22px}
