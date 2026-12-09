@@ -305,7 +305,7 @@
 	     main piece lifts away; the new headline rises word by word, the intro glides in, the main piece slides
 	     up into place and its cards/tabs/notes/calls come in from the left one after another.
 	   Scroll-tied both ways. All text stays in the page for search engines. */
-	var flst = null, stPin = null, scn = [], stTotal = 0, stT = 0;
+	var flst = null, stPin = null, scn = [], stTotal = 0, stT = 0, stLead = 0, stHero = null;
 	function splitWords(el) {
 		var out = [], tx = el.textContent; el.textContent = '';
 		tx.split(/(\s+)/).forEach(function (w) { if (!w) return; if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(w)); return; }
@@ -363,7 +363,9 @@
 				o.len = o.id === 'svcintro' ? H * 1.5 : H * .55 + o.over * 1.3;
 			}
 		});
-		var pos = 0; scn.forEach(function (o, i) { o.start = pos; pos += o.len + (i < scn.length - 1 ? stT : 0); });
+		/* lead-in: the stage pins while the hero is still on screen; the hero dissolves over it as the first headline rises */
+		stHero = $('#vp #dev'); stLead = stHero ? pinH : 0; flst.style.marginTop = stLead ? -stLead + 'px' : '';
+		var pos = stLead; scn.forEach(function (o, i) { o.start = pos; pos += o.len + (i < scn.length - 1 ? stT : 0); });
 		stTotal = pos; flst.style.height = (stTotal + pinH) + 'px';
 	}
 	function stGo(id) {
@@ -379,7 +381,8 @@
 		if (o.inner) { var ty = mode === 'hold' ? -x * (o.over || 0) : mode === 'out' ? -(o.over || 0) : 0; o.inner.style.transform = (ty ? 'translate3d(0,' + ty.toFixed(1) + 'px,0) ' : '') + (o.fit < 1 ? 'scale(' + o.fit.toFixed(4) + ')' : ''); }
 		if (o.fill) {
 			var NF = o.fill.length, fo = mode === 'out' ? cl(x / .55, 0, 1) : 0, fk = mode === 'hold' ? Math.round(cl(x / .85, 0, 1) * NF) : mode === 'out' ? NF : 0;
-			o.fill.forEach(function (w, j) { w.classList.toggle('on', j < fk); var q = cl((fo * (NF + 7) - (NF - 1 - j)) / 7, 0, 1); sty(w, q ? '0 ' + (-q * .9).toFixed(3) + 'em' : '', 1 - q); });
+			var fv = mode === 'in' ? cl((cl((x - .3) / .7, 0, 1) - .2) / .6, 0, 1) : 1;
+			o.fill.forEach(function (w, j) { w.classList.toggle('on', j < fk); if (mode === 'in') { var e = eOut(cl((fv * (NF + 9) - j) / 9, 0, 1)); sty(w, e < 1 ? '0 ' + ((1 - e) * .55).toFixed(3) + 'em' : '', e); return; } var q = cl((fo * (NF + 7) - (NF - 1 - j)) / 7, 0, 1); sty(w, q ? '0 ' + (-q * .9).toFixed(3) + 'em' : '', 1 - q); });
 		}
 		if (o.id === 's3') {
 			var d = mode === 'out' ? x : 0;
@@ -418,15 +421,17 @@
 	}
 	function stFrame(H) {
 		if (!stOn) return;
-		var sr = flst.getBoundingClientRect(), y = cl(56 - sr.top, 0, stTotal), cur = 0, x = 0, p = 0, trans = false;
-		for (var i = 0; i < scn.length; i++) {
+		var sr = flst.getBoundingClientRect(), y = cl(56 - sr.top, 0, stTotal), cur = 0, x = 0, p = 0, trans = false, lead = false;
+		if (stHero) { var hb = stHero.getBoundingClientRect().bottom, hf = cl((H - hb) / (H * .36), 0, 1), hu = $('.gxhud', stHero); stHero.style.opacity = hf ? (1 - ease(hf)).toFixed(3) : ''; if (hu) hu.style.translate = hf ? '0 ' + (-ease(hf) * 70).toFixed(1) + 'px' : ''; stHero.style.visibility = hf >= 1 ? 'hidden' : ''; }
+		if (y < stLead) { lead = true; x = y / stLead; }
+		else for (var i = 0; i < scn.length; i++) {
 			var o = scn[i], he = o.start + o.len;
 			if (y <= he || i === scn.length - 1) { cur = i; p = cl((y - o.start) / Math.max(1, o.len), 0, 1); break; }
 			if (y < he + stT) { cur = i; trans = true; x = (y - he) / stT; p = 1; break; }
 		}
-		var A = scn[cur], B = trans ? scn[cur + 1] : null, ids = scn.map(function (q) { return q.id; }), s3i = ids.indexOf('s3');
-		hzKo = A.id === 'services' ? p : (ids.indexOf('services') < cur ? 1 : 0);
-		dclKo = A.id === 's3' ? .1 + p * .9 : (B && B.id === 's3' ? cl((x - .3) / .7, 0, 1) * .1 : (s3i > -1 && cur > s3i ? 1 : 0));
+		var A = lead ? null : scn[cur], B = lead ? scn[0] : (trans ? scn[cur + 1] : null), ids = scn.map(function (q) { return q.id; }), s3i = ids.indexOf('s3');
+		hzKo = A && A.id === 'services' ? p : (ids.indexOf('services') < cur ? 1 : 0);
+		dclKo = A && A.id === 's3' ? .1 + p * .9 : (B && B.id === 's3' ? cl((x - .3) / .7, 0, 1) * .1 : (s3i > -1 && cur > s3i ? 1 : 0));
 		scn.forEach(function (o) {
 			var on = o === A || o === B;
 			o.el.classList.toggle('cur', on);
@@ -434,7 +439,7 @@
 			if (mode !== 'off' || o._m !== 'off') stScene(o, mode, mode === 'hold' ? p : x, H);
 			o._m = mode;
 		});
-		window.FLSTAGE_CUR = sr.top <= 60 && sr.bottom > 60 ? ((B && x > .5) ? B.el : A.el) : null; /* tells the top-bar label which scene is on screen */
+		window.FLSTAGE_CUR = sr.top <= 60 && sr.bottom > 60 ? ((B && (x > .5 || !A)) ? B.el : A.el) : null; /* tells the top-bar label which scene is on screen */
 		if (sr.top <= 57 && sr.bottom > 57) {
 			if (navEl) navEl.style.setProperty('background-color', 'rgba(10,12,0,.96)', 'important');
 			[vp, document.documentElement].forEach(function (el) { el.classList.remove('th-lt'); el.classList.add('th-dk'); });
