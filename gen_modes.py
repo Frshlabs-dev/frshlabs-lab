@@ -131,7 +131,6 @@ html.fl-light #vp .nt .st.st{background:none!important;border:1.5px solid curren
 html.fl-light #vp .nt.red .st.st{color:#fff!important}
 html.fl-light #vp .nt.red h3,html.fl-light #vp .nt.red h3 a,html.fl-light #vp .nt.red .ex.ex{color:#fff!important}
 html.fl-light #vp .nt.red .dt.dt{color:rgba(255,255,255,.8)!important}
-html.fl-light #vp .fl-ink.sta,html.fl-light #vp .x .bc.fl-ink{box-shadow:none!important}
 /* light mode: manifest as a black file with red redaction bars */
 html.fl-light #vp .mfst .mhd.mhd{background:transparent!important;border-bottom-color:rgba(244,243,238,.14)!important}
 html.fl-light #vp .mfst.mfst{background:#0A0C00!important;background-image:none!important;color:#F4F3EE!important;border:0!important}
@@ -142,29 +141,22 @@ html.fl-light #vp .mfst .mrow{border-top-color:rgba(244,243,238,.14)!important}
 html.fl-light #vp .mfst .mrow:not(.mcols)::before{background:#FF0000!important;color:rgba(255,255,255,.85)!important}
 html.fl-light #vp .mfst .mlogo{filter:grayscale(1) invert(1) contrast(1.1)!important}
 html.fl-light #vp .mfst .mrow:hover .mlogo{filter:invert(1)!important}
-/* light mode: red accents */
-html.fl-light #vp #s3 .st.fl-ink+.st.fl-ink{background:#FF0000!important;color:#fff!important}
-html.fl-light #vp #s3 .st.fl-ink+.st.fl-ink .mono,html.fl-light #vp #s3 .st.fl-ink+.st.fl-ink .h{color:#fff!important}
 html.fl-light #vp .wyou.wyou{background:#FF0000!important;border:0!important;color:#fff!important}
 html.fl-light #vp .wyou.wyou *{color:#fff!important}
 html.fl-light #vp .wyou.wyou .lr{border-color:#fff!important;background:transparent!important}
 html.fl-light #vp .wyou.wyou .lr i{background:#fff!important}
 html.fl-light #vp .wyou.wyou .lr:hover{background:#fff!important;color:#FF0000!important}
-html.fl-light #vp #audits .pt-brand.fl-ink{border-color:#FF0000!important;box-shadow:none!important}
 html.fl-light #vp #audits .pt-run.pt-run{background:#FF0000!important;color:#fff!important;box-shadow:none!important;border-color:#FF0000!important}
 html.fl-light #vp #audits .pt-run.pt-run:hover{background:#0A0C00!important;border-color:#0A0C00!important}
 /* light mode pass 3 */
 html.fl-light #vp .x .bc:not(.fl-ink) .bgo:not(:hover) .ar path{stroke:#0A0C00}
-html.fl-light #vp #s3 .st.fl-ink{padding:22px 26px!important;border-radius:0!important}
 html.fl-light #vp .wyou.wyou .lr{border:1px solid #fff!important;padding:10px 16px!important;border-radius:999px!important}
-/* light mode: the call that's open goes black */
-html.fl-light #vp .wlog li.open .wcallb.wcallb,html.fl-light #vp .wlog li.open .wans.wans,html.fl-light #vp .wlog li.open .wcap.wcap{background:#0A0C00!important;border-color:#0A0C00!important}
-html.fl-light #vp .wlog li.open .wcallb.wcallb .wqt{color:#F4F3EE!important}
-html.fl-light #vp .wlog li.open .wcallb.wcallb .mono{color:rgba(244,243,238,.55)!important}
-html.fl-light #vp .wlog li.open .wans.wans,html.fl-light #vp .wlog li.open .wcap.wcap,html.fl-light #vp .wlog li.open .wcap.wcap *{color:#F4F3EE!important}
-html.fl-light #vp .wlog li.open .wans.wans .wrest{color:rgba(244,243,238,.3)!important}
-html.fl-light #vp .wlog li.open .wcap.wcap .mono{color:rgba(244,243,238,.55)!important}
-html.fl-light #vp .x .bc{transition:background .3s,border-color .3s!important}
+/* light mode: black surfaces on the white page */
+html.fl-light #vp .wlog li.fl-ink{background:transparent!important;box-shadow:none!important;border:0!important}
+html.fl-light #vp .wlog li.fl-ink .wcallb,html.fl-light #vp .wlog li.fl-ink .wans,html.fl-light #vp .wlog li.fl-ink .wcap{background-color:#0A0C00!important}
+html.fl-light #vp #audits .pt-grid.fl-ink{border-radius:14px;padding:10px;box-shadow:none!important}
+html.fl-light #vp .fl-ink.sta,html.fl-light #vp .x .bc.fl-ink{box-shadow:0 24px 44px -30px rgba(10,12,0,.6)!important}
+html.fl-light #vp #s3 .dclst .st.st{background:none!important;border-top:0!important;border-right:0!important;border-bottom:0!important}
 html.fl-light #flvr{color:#0A0C00}
 html.fl-light #flvr::before{opacity:.16}
 html.fl-light #vp #dev.fl-ink{box-shadow:none!important;border:0!important}

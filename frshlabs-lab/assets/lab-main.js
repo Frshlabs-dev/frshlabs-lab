@@ -366,7 +366,7 @@
 				const X = it.x,
 					Y = it.y,
 					z = it.s,
-					fill = it.red ? '#FF0000' : '#ECE8DD',
+					fill = it.red ? '#FF0000' : '#F2F2F2',
 					ink = it.red ? 'rgba(255,255,255,.85)' : 'rgba(20,20,16,.55)';
 				x.lineWidth = 1;
 				if (it.kind === 'box') {
@@ -716,7 +716,6 @@
 			c.querySelector('.stz').textContent = p.weekday + ' · ' + p.timeZoneName;
 			c.querySelector('.ssl').textContent = open ? 'Open now' : 'After hours';
 			c.classList.toggle('open', open);
-			c.classList.toggle('fl-ink', open);
 		});
 	}
 	tick();
@@ -889,16 +888,3 @@
 	});
 	apply();
 })();
-
-/* light mode: a findings card turns black while you're on it */
-(function () {
-	[].forEach.call(document.querySelectorAll('#vp .x .bc'), function (b) {
-		function on() { b.classList.add('fl-ink'); }
-		function off() { if (!b.contains(document.activeElement)) b.classList.remove('fl-ink'); }
-		b.addEventListener('mouseenter', on);
-		b.addEventListener('mouseleave', off);
-		b.addEventListener('focusin', on);
-		b.addEventListener('focusout', function () { setTimeout(off, 0); });
-	});
-})();
-
