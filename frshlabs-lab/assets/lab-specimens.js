@@ -333,7 +333,7 @@
 				const X = it.x,
 					Y = it.y,
 					z = it.s,
-					fill = it.red ? '#FF0000' : '#F2F2F2',
+					fill = it.red ? '#FF0000' : '#ECE8DD',
 					ink = it.red ? 'rgba(255,255,255,.85)' : 'rgba(20,20,16,.55)';
 				x.lineWidth = 1;
 				if (it.kind === 'box') {

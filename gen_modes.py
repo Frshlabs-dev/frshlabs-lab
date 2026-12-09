@@ -151,6 +151,9 @@ html.fl-light #vp #audits .pt-run.pt-run:hover{background:#0A0C00!important;bord
 /* light mode pass 3 */
 html.fl-light #vp .x .bc:not(.fl-ink) .bgo:not(:hover) .ar path{stroke:#0A0C00}
 html.fl-light #vp .wyou.wyou .lr{border:1px solid #fff!important;padding:10px 16px!important;border-radius:999px!important}
+/* light mode: no beige */
+html.fl-light #vp .nt.alt{background-color:#FFFFFF!important}
+html.fl-light #vp .fd .sh,html.fl-light #vp .sfd .sh,html.fl-light #vp .fd[data-i] .sh,html.fl-light #vp .sfd.red .sh{background-color:#E6E6E6!important}
 /* light mode: black surfaces on the white page */
 html.fl-light #vp .wlog li.fl-ink{background:transparent!important;box-shadow:none!important;border:0!important}
 html.fl-light #vp .wlog li.fl-ink .wcallb,html.fl-light #vp .wlog li.fl-ink .wans,html.fl-light #vp .wlog li.fl-ink .wcap{background-color:#0A0C00!important}
