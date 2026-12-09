@@ -39,16 +39,17 @@
 <?php include FLAB_DIR . 'templates/manifest.php'; ?>
 </section>
 
+<?php include FLAB_DIR . 'templates/wiretap.php'; ?>
+
 <?php include FLAB_DIR . 'templates/findings-bento.php'; ?>
 
 
 
-<section data-l="FL-06 · Lab notes" id="board" class="lt sp">
-<div class="mono rd">FL-06 · Lab notes</div><div class="hd"><h2 class="h h2">FRSH INSIGHTS</h2><a class="mono incta" href="<?php echo esc_url(get_option('page_for_posts')?get_permalink(get_option('page_for_posts')):home_url('/blog/')); ?>">Read more insights <span aria-hidden="true">→</span></a></div><p class="mono inhint">Hover a note to read the excerpt</p>
+<section data-l="FL-07 · Lab notes" id="board" class="lt sp">
+<div class="mono rd">FL-07 · Lab notes</div><div class="hd"><h2 class="h h2">FRSH INSIGHTS</h2><a class="mono incta" href="<?php echo esc_url(get_option('page_for_posts')?get_permalink(get_option('page_for_posts')):home_url('/blog/')); ?>">Read more insights <span aria-hidden="true">→</span></a></div><p class="mono inhint">Hover a note to read the excerpt</p>
 <?php flab_board(); ?>
 </section>
 
-<?php include FLAB_DIR . 'templates/wiretap.php'; ?>
 
 <section data-l="FL-08 · Intake" id="hello" class="lt sp pc">
 <div class="mono rd">FL-08 · Intake</div>
