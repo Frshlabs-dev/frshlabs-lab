@@ -58,6 +58,55 @@
 		else cut(go);
 	}
 	window.FLAUDIT = showAudit;
+	/* Let's Talk (anywhere on the page): same instant cut, straight to the intake form */
+	function showIntake(fx) {
+		var go = function () {
+			if (window.FLSTAGE) window.FLSTAGE.go('hello', true);
+			else {
+				var s = document.getElementById('hello');
+				if (s) scrollTo({ top: pageTop(s) - 56, behavior: 'auto' });
+			}
+			[350, 900, 1600, 2600].forEach(function (ms) {
+				setTimeout(function () {
+					var s = document.getElementById('hello');
+					if (!s || window.FLSTAGE) return;
+					var want = pageTop(s) - 56;
+					if (Math.abs(scrollY - want) > 12) scrollTo({ top: want, behavior: 'auto' });
+				}, ms);
+			});
+			setTimeout(function () {
+				var n = document.querySelector('#hello input[name=name], #hello #fnm, #hello input[name="your-name"]');
+				if (n) n.focus({ preventScroll: true });
+			}, 500);
+		};
+		if (fx === false || matchMedia('(prefers-reduced-motion: reduce)').matches) go();
+		else cut(go);
+	}
+	window.FLINTAKE = showIntake;
+	document.addEventListener(
+		'click',
+		function (e) {
+			var a = e.target.closest && e.target.closest('a');
+			if (!a || !document.getElementById('hello') || a.closest('#hello')) return;
+			var t = (a.textContent || '').replace(/\s+/g, ' ').trim();
+			if (!/^let.?s talk$/i.test(t) && !/#hello$/.test(a.getAttribute('href') || '')) return;
+			e.preventDefault();
+			e.stopPropagation();
+			if (document.documentElement.classList.contains('mg-lock')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+			showIntake();
+		},
+		true,
+	);
+	if (location.hash === '#hello') {
+		if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+		var landI = function () {
+			setTimeout(function () {
+				showIntake(false);
+			}, 350);
+		};
+		if (document.readyState === 'complete') landI();
+		else addEventListener('load', landI, { once: true });
+	}
 	document.addEventListener(
 		'click',
 		function (e) {
