@@ -1532,3 +1532,7 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #svcintro .svp{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(17px,2.25vw,38px);line-height:1.2;letter-spacing:-.05em;margin:clamp(20px,4vh,48px) 0 0;color:#F4F3EE;max-width:none}
 #vp #flstage #svcintro .sw{display:inline;color:rgba(244,243,238,.13);transition:color .35s ease}
 #vp #flstage #svcintro .sw.on{color:#F4F3EE}
+/* v4.36 · overview case file (EXP-00) opens the folder track */
+#vp .sfd0 .q{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:-.045em;color:#0A0C00;margin:6px 0 10px}
+#vp #services.hz .sfd0 .q{font-size:clamp(20px,1.7vw,26px)}
+#vp .sfd0 .sfp p{font-weight:500;color:#0A0C00}
