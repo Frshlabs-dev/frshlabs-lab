@@ -90,6 +90,7 @@
 			if (!a || !document.getElementById('hello') || a.closest('#hello')) return;
 			var t = (a.textContent || '').replace(/\s+/g, ' ').trim();
 			if (!/^let.?s talk$/i.test(t) && !/#hello$/.test(a.getAttribute('href') || '')) return;
+			/* every Let's Talk points at /#hello, a same-page link, so hosts that catch outside links leave it to this handler */
 			e.preventDefault();
 			e.stopPropagation();
 			if (document.documentElement.classList.contains('mg-lock')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
