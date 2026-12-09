@@ -1685,3 +1685,33 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp .sfd .bfp a{color:#fff}
 @media (max-width:899px){#vp .sfd .bform{grid-template-columns:1fr}}
 #vp .sfd .bfp{flex-basis:auto;max-width:28ch;line-height:1.4}
+/* v4.54 EXP-07 form polish + hover pass */
+#vp .sfd.red:hover{transform:none}
+#vp .sfd .bchks{gap:6px}
+#vp .sfd .bchk span{display:inline-flex;align-items:center;gap:7px;border-radius:4px;border:1px solid rgba(255,255,255,.45);padding:6px 10px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:transparent;transition:background .15s,border-color .15s,color .15s}
+#vp .sfd .bchk span::before{content:"";width:8px;height:8px;border:1px solid rgba(255,255,255,.8);flex:none;transition:background .15s}
+#vp .sfd .bchk:hover span{border-color:#fff;background:rgba(10,12,0,.14)}
+#vp .sfd .bchk input:checked+span{background:#0A0C00;border-color:#0A0C00;color:#fff}
+#vp .sfd .bchk input:checked+span::before{background:#fff;border-color:#fff}
+#vp .sfd .bfgo{align-items:center;gap:6px 18px;margin-top:6px}
+#vp .sfd .bfgo .lr{background:#0A0C00!important;color:#fff!important;transition:background .2s,color .2s,gap .2s}
+#vp .sfd .bfgo .lr i{background:#FF0000}
+#vp .sfd .bfgo .lr:hover,#vp .sfd .bfgo .lr:focus-visible{background:#F4F3EE!important;color:#0A0C00!important;outline:none}
+#vp .sfd .bfgo .lr:disabled{opacity:.6;cursor:default}
+#vp .sfd .bfp{color:rgba(255,255,255,.85)}
+#vp .sfd .bfp a{text-underline-offset:3px}
+#vp .sfd .bfp a:hover{color:#0A0C00}
+#vp .sfd .bf select:hover,#vp .sfd .bf input:hover,#vp .sfd .bf textarea:hover{border-bottom-color:#fff}
+/* hover pass: every control answers the pointer */
+#vp .chk{transition:border-color .15s,background .15s}
+#vp .chk:hover{border-color:rgba(255,255,255,.6)}
+#vp .lt .chk:hover{border-color:rgba(10,12,0,.5)}
+footer#ft a{transition:color .15s}
+footer#ft a:hover{color:#FF0000}
+#vp .lr{transition:gap .2s,background .2s,color .2s,box-shadow .2s}
+#vp .lr:hover{box-shadow:0 0 0 3px rgba(255,0,0,.25)}
+#vp .sfd .bfgo .lr:hover{box-shadow:none}
+#vp .flnav a:hover{color:#fff}
+#vp .wbtn{transition:transform .15s,background .15s}
+#vp .wbtn:hover{transform:scale(1.06)}
+#vp #audits .pt-again:hover,#vp #audits .pt-send button:hover{transform:translateY(-2px)}
