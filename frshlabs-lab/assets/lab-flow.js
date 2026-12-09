@@ -359,7 +359,7 @@
 				o.inner.style.transform = '';
 				if (o.id === 'svcintro') { o.fit = 1; o.over = 0; o.len = H * 2.6; return; }
 				var h = o.inner.scrollHeight, room = pinH - 8;
-				o.fit = h > room ? Math.max(.9, room / h) : 1; /* never shrink a scene past 90% */
+				o.fit = 1; /* scenes keep full size; any overflow moves up during the hold */
 				o.over = Math.max(0, h * o.fit - room);          /* whatever still doesn't fit moves up inside the frame */
 				o.len = o.id === 'svcintro' ? H * 1.5 : H * .55 + o.over * 1.3;
 			}
