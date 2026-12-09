@@ -55,5 +55,21 @@ $flab_n   = 0;
 <p class="pt-tip">Tap any element on the table to see what we found.</p>
 <button class="pt-again" id="ptagain" type="button">Test another website</button>
 </div>
+<div class="pt-send pt-bps" id="ptbps">
+<div class="pt-kick">Your blueprint is ready</div>
+<h3 class="pt-h">Let's build it.</h3>
+<p class="pt-lede" id="ptbpl">Tell us where to reach you. We reply within one business day with a plan for your brand, in English or Spanish.</p>
+<ul class="pt-inc" id="ptbpu"></ul>
+<form id="ptf3" novalidate>
+<div class="pt-field"><input id="ptbnm2" placeholder="Your name" autocomplete="name" aria-label="Your name"></div>
+<div class="pt-field"><input id="ptbem" type="email" placeholder="you@brand.com" autocomplete="email" aria-label="Email"></div>
+<div class="pt-field"><input id="ptbph" type="tel" placeholder="Phone (optional)" autocomplete="tel" aria-label="Phone"></div>
+<?php echo flab_budget_markup( '', 'pbud' ); // phpcs:ignore ?>
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<div class="pt-err" id="pte3" role="alert"></div>
+<button class="pt-run" id="ptbsend" type="submit">Send my blueprint</button>
+</form>
+<button class="pt-again" id="ptbback" type="button">Change my answers</button>
+</div>
 </div>
 </section>

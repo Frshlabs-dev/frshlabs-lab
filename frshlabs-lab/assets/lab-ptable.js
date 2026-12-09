@@ -906,6 +906,7 @@
 	}
 	function bpOpen() {
 		if (busy) return;
+		root.classList.remove('bpdone');
 		reset();
 		R = null;
 		root.classList.remove('done');
@@ -921,6 +922,7 @@
 	}
 	function bpClose() {
 		root.classList.remove('bpm');
+		root.classList.remove('bpdone');
 		$('ptbp').hidden = true;
 		bp = null;
 		reset();
@@ -938,36 +940,120 @@
 			u.focus({ preventScroll: true });
 		}, 30);
 	}
+	function bpBrief() {
+		var on = bpSet();
+		return [
+			'No website yet',
+			'Brand: ' + bp.a[0],
+			'Business: ' + (bp.a[1] || '-'),
+			'Customers find them: ' + (bp.a[2] || '-'),
+			'Needs most: ' + (bp.a[3] || '-'),
+			'Logo and brand: ' + (bp.a[4] || '-'),
+			'Launch: ' + (bp.a[5] || '-'),
+			'Build first: ' + on.map(function (k) { return NM[k]; }).join(', '),
+		].join('\n');
+	}
+	/* "Let's build it": the table slides over and the contact form takes the other side, like the audit report */
 	function bpGo() {
 		var on = bpSet(),
-			lines = [
-				'No website yet',
-				'Brand: ' + bp.a[0],
-				'Business: ' + (bp.a[1] || '-'),
-				'Customers find them: ' + (bp.a[2] || '-'),
-				'Needs most: ' + (bp.a[3] || '-'),
-				'Logo and brand: ' + (bp.a[4] || '-'),
-				'Launch: ' + (bp.a[5] || '-'),
-				'Build first: ' + on.map(function (k) { return NM[k]; }).join(', '),
-			].join('\n');
-		['fbrief', 'fbriefv'].forEach(function (id) {
-			var f = $(id) || document.querySelector('[name="brief"]');
-			if (f) f.value = lines;
+			ul = $('ptbpu');
+		$('ptbpl').textContent = 'Tell us where to reach you. We reply within one business day with a plan for ' + bp.a[0] + ', in English or Spanish.';
+		ul.innerHTML = '';
+		on.slice(0, 4).forEach(function (k) {
+			var li = document.createElement('li');
+			li.textContent = SYM[k] + ' · ' + NM[k];
+			ul.appendChild(li);
 		});
-		var want = {};
-		on.forEach(function (k) {
-			want[SVC[k]] = 1;
-		});
-		[].forEach.call(document.querySelectorAll('#hello input[type=checkbox]'), function (c) {
-			if (want[c.value] && !c.checked) {
-				c.checked = true;
-				c.dispatchEvent(new Event('change', { bubbles: true }));
+		$('pte3').textContent = '';
+		$('pte3').classList.remove('ok');
+		$('ptbsend').disabled = false;
+		$('ptbsend').textContent = 'Send my blueprint';
+		var a = tb.getBoundingClientRect();
+		root.classList.add('bpdone');
+		var b2 = tb.getBoundingClientRect();
+		if (!reduce && tb.animate) {
+			tb.animate([{ transform: 'translate(' + (a.left - b2.left) + 'px,' + (a.top - b2.top) + 'px)' }, { transform: 'none' }], { duration: 850, easing: 'cubic-bezier(.2,.7,.2,1)' });
+			$('ptbps').animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 300, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+		}
+		dispatchEvent(new Event('resize'));
+		if (window.dataLayer) dataLayer.push({ event: 'lab_blueprint', brand: bp.a[0] });
+		setTimeout(function () {
+			$('ptbnm2').focus({ preventScroll: true });
+		}, reduce ? 0 : 700);
+	}
+	$('ptbback').addEventListener('click', function () {
+		root.classList.remove('bpdone');
+		dispatchEvent(new Event('resize'));
+	});
+	$('ptf3').addEventListener('submit', function (ev) {
+		ev.preventDefault();
+		var nm = $('ptbnm2').value.trim(),
+			em = $('ptbem').value.trim(),
+			e3 = $('pte3'),
+			btn = $('ptbsend');
+		e3.classList.remove('ok');
+		if (!nm) {
+			e3.textContent = 'Add your name.';
+			$('ptbnm2').focus();
+			return;
+		}
+		if (!/^\S+@\S+\.\S+$/.test(em)) {
+			e3.textContent = 'Add a valid email.';
+			$('ptbem').focus();
+			return;
+		}
+		e3.textContent = '';
+		btn.disabled = true;
+		btn.textContent = 'Sending…';
+		var ref = 'FL-' + Math.floor(1000 + Math.random() * 8999),
+			ok = function () {
+				btn.textContent = 'Blueprint sent';
+				e3.classList.add('ok');
+				e3.textContent = 'Blueprint ' + ref + ' logged. A strategist replies within one business day.';
+				if (window.dataLayer) dataLayer.push({ event: 'lab_request', form: 'blueprint' });
+			},
+			bad = function (m) {
+				btn.disabled = false;
+				btn.textContent = 'Send my blueprint';
+				e3.classList.remove('ok');
+				e3.textContent = m || 'Something went wrong. Call us instead.';
+			};
+		if (F.demo || !F.ajax) {
+			setTimeout(ok, 600);
+			return;
+		}
+		var fd = new FormData();
+		fd.append('action', 'flab_request');
+		fd.append('kind', 'intake');
+		fd.append('nonce', F.nonce || '');
+		fd.append('name', nm);
+		fd.append('email', em);
+		fd.append('phone', $('ptbph').value.trim());
+		var bv = $('pbudv');
+		fd.append('budget', bv ? bv.value : '');
+		fd.append('brief', bpBrief());
+		fd.append('ref', ref);
+		fd.append('page', location.href);
+		fd.append('website', ($('ptf3').querySelector('.hp') || {}).value || '');
+		var seen = {};
+		bpSet().forEach(function (k) {
+			if (!seen[SVC[k]]) {
+				seen[SVC[k]] = 1;
+				fd.append('services[]', SVC[k]);
 			}
 		});
-		if (window.dataLayer) dataLayer.push({ event: 'lab_blueprint', brand: bp.a[0] });
-		if (window.FLINTAKE) window.FLINTAKE();
-		else location.hash = '#hello';
-	}
+		fetch(F.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
+			.then(function (r) {
+				return r.json();
+			})
+			.then(function (d) {
+				if (d && d.success) ok();
+				else bad(d && d.data && d.data.msg);
+			})
+			.catch(function () {
+				bad('Network error. Please try again.');
+			});
+	});
 	$('ptns').addEventListener('click', bpOpen);
 	$('ptbpx').addEventListener('click', bpClose);
 })();
