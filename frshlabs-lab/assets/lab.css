@@ -1861,3 +1861,22 @@ html.flcur-on #vp .vxret{display:none}
 #flcur.down .fc-r{transform:scale(.7)}
 #flcur.hot.down .fc-r{transform:rotate(45deg) scale(.6)}
 @media (prefers-reduced-motion:reduce){#flcur .fc-r{transition:none}}
+/* v4.62 live pixel readout + target lock-on */
+#flcur .fc-m{display:flex;flex-direction:column;gap:2px;left:14px;top:12px;font-size:9.5px;letter-spacing:.06em;color:rgba(244,243,238,.75);opacity:1}
+#flcur .fc-m b{display:none;font-weight:500;color:#FF0000;font-size:11px}
+#flcur.big .fc-m{left:20px;top:-34px}
+#flcur.big .fc-m b{display:block}
+#flcur.big .fc-xy{color:#FF0000}
+#flcur .fc-t{position:absolute;left:-26px;top:-26px;width:52px;height:52px;overflow:visible;opacity:0;transform:scale(.4) rotate(-90deg);transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.25,1.3)}
+#flcur .fc-t circle{fill:none;stroke:#FF0000;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#flcur .fc-t .t2{stroke:#F4F3EE;stroke-opacity:.9}
+#flcur .fc-t .t4{fill:#FF0000;stroke:none}
+#flcur .fc-t path{stroke:#FF0000;stroke-width:1.6;fill:none;vector-effect:non-scaling-stroke}
+#flcur.hot .fc-t{opacity:1;transform:none}
+#flcur.hot .fc-t .t1{animation:fcping 1.4s ease-out infinite;transform-origin:center}
+@keyframes fcping{0%{stroke-opacity:1}100%{stroke-opacity:.25}}
+#flcur.hot .fc-r{opacity:0;transform:scale(.4)}
+#flcur.hot .fc-m{left:30px;top:16px}
+#flcur.hot .fc-xy{color:#FF0000}
+#flcur.down .fc-t{transform:scale(.8)}
+#flcur.hot.down .fc-r{transform:scale(.4)}
