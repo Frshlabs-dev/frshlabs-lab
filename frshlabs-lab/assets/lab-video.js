@@ -80,7 +80,8 @@
 			});
 		});
 		if (BS) BS.addEventListener('click', function (e) { /* skip the film: land on the lab finale with the H1 */
-			e.preventDefault(); if (window.FLSTAGE) { window.FLSTAGE.go('svcintro'); return; } skipTo(); /* skip the film: straight to the services intro */
+			e.preventDefault(); var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+			vp.scrollTo({ top: vp.scrollTop + r.top + span * ((CUTS[NSEG - 1] + 1.2) / TOT), behavior: 'smooth' });
 		});
 		var shown = -1, exact = false, seekAt = 0;
 		(function L() {
