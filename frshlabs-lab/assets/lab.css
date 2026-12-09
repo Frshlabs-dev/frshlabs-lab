@@ -2086,3 +2086,6 @@ html.th-lt #vp .fln2{border-bottom-color:#0A0C00!important}
 /* v4.81: menu tiles appear without the staggered slide, so quick in-and-out hovers can't leave half-faded tiles (decision 302) */
 #vp .mega .mg-t,#vp .mega.on .mg-t{transition:background .2s!important;transform:none!important;opacity:1!important}
 #vp .mega{transition:opacity .15s!important}
+/* v4.82 (decision 303): the menu no longer locks scrolling with overflow:hidden (that unstuck the nav when opened mid-page, leaving a blank bar); scrolling is blocked in JS instead */
+html.mg-lock,html.mg-lock body{overflow:visible!important}
+html.mg-lock{overflow-y:scroll!important}

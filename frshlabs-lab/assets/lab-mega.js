@@ -26,5 +26,11 @@
 	if (burger && burger !== trig) burger.addEventListener('click', function (e) { e.preventDefault(); open ? hide() : show(); });
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { hide(); trig.focus(); } });
 	var x = document.getElementById('mgx'); if (x) { x.addEventListener('click', function (e) { e.stopPropagation(); hide(); trig.focus(); }); x.addEventListener('pointerenter', function () { clearTimeout(t); }); x.addEventListener('pointerleave', function (e) { if (mouse(e)) later(); }); }
+
+	/* v4.82: block page scroll while the menu is open without touching overflow, so the sticky nav stays put */
+	function scroller(el) { for (var n = el; n && n !== mega.parentNode; n = n.parentNode) { if (n === mega || (n.nodeType === 1 && mega.contains(n))) { var cs = getComputedStyle(n); if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 1) return n; } } return null; }
+	function block(e) { if (!open) return; var sc = scroller(e.target); if (!sc) { e.preventDefault(); return; } if (e.type === 'wheel') { var d = e.deltaY; if ((d < 0 && sc.scrollTop <= 0) || (d > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1)) e.preventDefault(); } }
+	addEventListener('wheel', block, { passive: false }); addEventListener('touchmove', block, { passive: false });
+	addEventListener('keydown', function (e) { if (open && /^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) e.preventDefault(); });
 	addEventListener('resize', function () { if (open) fit(); });
 })();
