@@ -1,7 +1,7 @@
 /* FrshLabs · page flow: makes the home page one continuous experience.
    - the page colour fades between light and dark sections, and the top bar follows
    - section headlines resolve out of a blur as they arrive
-   - the Case files statement lights up word by word with scroll
+   - FL-03 Declassified cases is a pinned declassification sequence
    - after the hero, the film docks into a small lab monitor (click to replay)
    - lab notes drop onto the board, the call deck powers on, the intake card rises, the footer wordmark lifts
    - on touch screens the studies open one by one as they pass the middle of the screen
@@ -48,17 +48,64 @@
 		heads.concat(drops, deck ? [deck] : [], card ? [card] : []).forEach(function (el) { io.observe(el); });
 	} else heads.concat(drops).forEach(function (el) { el.classList.add('fx-in'); });
 
-	/* ---------- Case files statement lights up word by word ---------- */
-	var stmt = $('#vp #s3 h2 + p.m'), words = [];
+	/* ---------- FL-03 Declassified cases: a pinned declassification sequence (desktop) ----------
+	   the headline lands big then settles, the statement is redacted and the bars wipe away word by word,
+	   the stats count up as they slide in, and a Declassified stamp lands. All driven by scroll position.
+	   Small screens get the same redaction wipe without the pin. The text is always in the page. */
+	var dcl = $('#vp #dcl'), stmt = dcl ? $('.dclp', dcl) : $('#vp #s3 h2 + p.m'), words = [], dclOn = false, dclH = null, dclSt = [], dclEnd = .55;
 	if (stmt) {
-		var t = stmt.textContent, hot = /relationships|success\.?$/i;
+		var t = stmt.textContent;
 		stmt.textContent = '';
 		t.split(/(\s+)/).forEach(function (w) {
 			if (/^\s+$/.test(w) || !w) { stmt.appendChild(document.createTextNode(w)); return; }
-			var s = document.createElement('span'); s.className = 'fx-w' + (hot.test(w) ? ' hot' : ''); s.textContent = w; stmt.appendChild(s); words.push(s);
+			var s = document.createElement('span'); s.className = 'fx-w'; s.textContent = w; stmt.appendChild(s); words.push(s);
 		});
-		stmt.classList.add('fx-paint');
+		stmt.classList.add(dcl ? 'fx-red' : 'fx-paint');
 	}
+	if (dcl) {
+		dclH = $('.dclh', dcl); dclH.classList.remove('fx-h');
+		dclSt = $$('.dclst .st', dcl);
+		dclSt.forEach(function (st) { var n = $('.cn', st); if (n) { n.classList.remove('cn'); n.classList.add('dcn'); } });
+	}
+	function dclSetup() {
+		if (!dcl) return;
+		var want = innerWidth >= 900;
+		dclOn = want; dcl.classList.toggle('on', want);
+		dcl.style.height = want ? (innerHeight * 3.4) + 'px' : '';
+		if (!want) { dclH.style.transform = ''; dclH.style.opacity = ''; dcl.style.removeProperty('--bt'); }
+	}
+	function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+	function dclFrame(H) {
+		if (!dcl) return;
+		if (!dclOn) { /* no pin: bars wipe as the paragraph travels up the screen */
+			var r0 = stmt.getBoundingClientRect(), k0 = cl((H * .9 - r0.top) / (H * .6), 0, 1), n0 = Math.round(k0 * words.length);
+			for (var j = 0; j < words.length; j++) words[j].classList.toggle('on', j < n0);
+			dclSt.forEach(function (st) { var n = $('.dcn', st); if (n) n.textContent = Math.round(+n.dataset.v * k0) + '+'; });
+			dcl.style.setProperty('--sk', k0 >= 1 ? 1 : 0);
+			return;
+		}
+		var r = dcl.getBoundingClientRect(), pinH = H - 56, k = cl((56 - r.top) / Math.max(1, r.height - pinH), 0, 1);
+		/* 1 · headline arrives big in the middle of the screen, then shrinks to its place */
+		var a = ease(cl(k / .2, 0, 1)), sh = ease(cl((k - .14) / .16, 0, 1));
+		var hh = dclH.offsetHeight, top0 = dclH.offsetTop, mid = (pinH - hh * 1.0) / 2 - top0, S = 1 - sh * .56;
+		dclH.style.transform = 'translate3d(0,' + ((1 - sh) * mid + (1 - a) * 60) + 'px,0) scale(' + S.toFixed(4) + ')';
+		dclH.style.opacity = (.15 + a * .85).toFixed(3);
+		dcl.style.setProperty('--bt', (top0 + hh * S + 30).toFixed(1) + 'px');
+		dcl.style.setProperty('--ba', sh.toFixed(3)); /* body fades in once the headline has settled */
+		/* 2 · redaction bars wipe away word by word */
+		var w = cl((k - .3) / (dclEnd - .3), 0, 1), n = Math.round(w * words.length);
+		for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+		/* 3 · stats slide in and count up */
+		dclSt.forEach(function (st, i2) {
+			var e = ease(cl((k - .5 - i2 * .06) / .16, 0, 1)), num = $('.dcn', st);
+			st.style.setProperty('--se', e.toFixed(3));
+			if (num) num.textContent = Math.round(+num.dataset.v * e) + '+';
+		});
+		/* 4 · the stamp lands */
+		dcl.style.setProperty('--sk', ease(cl((k - .8) / .07, 0, 1)).toFixed(3));
+		var pct = $('.dclpct', dcl); if (pct) pct.textContent = ' · ' + Math.round(cl((k - .3) / .5, 0, 1) * 100) + '% declassified';
+	}
+	dclSetup();
 
 	/* ---------- the film docks into a lab monitor ---------- */
 	var hero = $('#vp #dev'), mon = null;
@@ -105,7 +152,7 @@
 	}
 	var hzCards = [];
 	if (grid && 'MutationObserver' in window) new MutationObserver(function () { hzSetup(); onScroll(); }).observe(grid, { attributes: true, attributeFilter: ['hidden'] });
-	hzSetup(); addEventListener('resize', function () { if (pin) { hzClones(false); pin && hzClones(true); } hzSetup(); });
+	hzSetup(); addEventListener('resize', function () { dclSetup(); if (pin) { hzClones(false); pin && hzClones(true); } hzSetup(); });
 	function hzFrame() {
 		if (!hzOn) return;
 		var r = svc.getBoundingClientRect(), span = svc.offsetHeight - pin.offsetHeight, k = span > 0 ? cl(-r.top / span, 0, 1) : 0,
@@ -119,14 +166,13 @@
 	function frame() {
 		ticking = false; theme(); hzFrame();
 		var H = innerHeight;
-		if (words.length) {
-			var r = stmt.getBoundingClientRect(), k = cl((H * .88 - r.top) / (H * .55), 0, 1), n = Math.round(k * words.length);
-			for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
-		}
+		dclFrame(H);
 		if (mon) {
 			var hb = hero.getBoundingClientRect().bottom, near = false;
 			[hello, ft].forEach(function (s) { if (s) { var q = s.getBoundingClientRect(); if (q.top < H * .9 && q.bottom > 0) near = true; } });
 			if (hzOn) { var sq = svc.getBoundingClientRect(); if (sq.top < H * .5 && sq.bottom > H * .5) near = true; } /* keep the folder track clear */
+			if (dclOn) { var dq = dcl.getBoundingClientRect(); if (dq.top < H * .5 && dq.bottom > H * .5) near = true; }
+			var au = $('#vp #audits'); if (au) { var aq = au.getBoundingClientRect(); if (aq.top < H * .9 && aq.bottom > 0) near = true; } /* keep the tests clear */
 			mon.classList.toggle('on', hb < H * .2 && !near && innerWidth >= 760);
 		}
 		if (wm && ft) { var f = ft.getBoundingClientRect(), p = cl((H - f.top) / Math.max(1, f.height), 0, 1); wm.style.transform = 'translateY(' + (60 - p * 45) + '%)'; }

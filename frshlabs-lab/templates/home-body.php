@@ -12,22 +12,29 @@
 
 
 
-<section data-l="FL-02 · Active experiments" id="services" class="lt sp">
-<div class="mono rd">FL-02 · Active experiments</div>
+<section data-l="FL-02 · Active case files" id="services" class="lt sp">
+<div class="mono rd">FL-02 · Active case files</div>
 <h2 class="h h2">Digital Marketing Agency Services</h2>
 <p class="m" style="max-width:600px">As a top best digital marketing agency, we take the initiative to empower your brand through our digital marketing services. Our team implements digital marketing services and strategies that align with your brand's current goals and needs. We help solve digital marketing problems through innovative solutions from idea to launch. We consult you every step of the way in order to help you execute your marketing strategy.</p>
 <?php include FLAB_DIR . 'templates/services-folders.php'; ?>
 </section>
 
-<section data-l="FL-03 · Case files" id="s3" class="dk sp">
-<div class="mono rd">FL-03 · Case files</div>
-<div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start">
-<div><h2 class="h h2">Empowering Your Business in the Digital Realm</h2><p class="m">As a leading top best digital marketing agency we take pride in the services and expertise we bring to the table. If you ask our clients what it's like working with frshlabs, they'll talk about how much we care about their success. For us, real relationships fuel real success.</p></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('years'); ?>" style="font-size:28px;color:#FF0000"><?php echo (int)flab_opt('years'); ?>+</div><div class="mono" style="margin-top:6px">Years of experience</div></div><div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('projects'); ?>" style="font-size:28px;color:#FF0000"><?php echo (int)flab_opt('projects'); ?>+</div><div class="mono" style="margin-top:6px">Successful Projects</div></div></div></div>
+<section data-l="FL-03 · Declassified cases" id="s3" class="dk sp">
+<div class="dclwrap" id="dcl"><div class="dclpin">
+<div class="mono rd dclk">FL-03 · Declassified cases<span class="dclpct" aria-hidden="true"></span></div>
+<h2 class="h h2 dclh">Empowering Your Business in the Digital Realm</h2>
+<div class="dclbody">
+<p class="m dclp">As a leading top best digital marketing agency we take pride in the services and expertise we bring to the table. If you ask our clients what it's like working with frshlabs, they'll talk about how much we care about their success. For us, real relationships fuel real success.</p>
+<div class="dclst"><div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('years'); ?>"><?php echo (int)flab_opt('years'); ?>+</div><div class="mono">Years of experience</div></div><div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('projects'); ?>"><?php echo (int)flab_opt('projects'); ?>+</div><div class="mono">Successful Projects</div></div></div>
+</div>
+<span class="dclstamp" aria-hidden="true">Declassified</span>
+</div></div>
 <?php include FLAB_DIR . 'templates/manifest.php'; ?>
 </section>
 
 <?php include FLAB_DIR . 'templates/findings-bento.php'; ?>
+
+<?php include FLAB_DIR . 'templates/audits.php'; ?>
 
 
 
