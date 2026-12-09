@@ -126,12 +126,12 @@ function flab_budget_ranges() {
 }
 
 /** Stepped budget slider; $field is the input that carries the value (a hidden input, or a CF7 hidden tag). */
-function flab_budget_markup( $field = '' ) {
+function flab_budget_markup( $field = '', $id = 'fbud' ) {
 	$r = flab_budget_ranges();
 	if ( '' === $field ) {
-		$field = '<input type="hidden" name="budget" id="fbudv" value="' . esc_attr( $r[2] ) . '">';
+		$field = '<input type="hidden" name="budget" id="' . esc_attr( $id ) . 'v" value="' . esc_attr( $r[2] ) . '">';
 	}
-	return '<div class="bud" data-r="' . esc_attr( wp_json_encode( $r ) ) . '"><div class="budh"><label class="mono" for="fbud">Monthly budget</label><output class="budv" id="fbudo" for="fbud">' . esc_html( $r[2] ) . '<small> / month</small></output></div>'
-		. '<div class="budt"><span class="budr"></span><span class="budf"></span><span class="budk"></span><input type="range" id="fbud" min="0" max="' . ( count( $r ) - 1 ) . '" step="1" value="2" aria-valuetext="' . esc_attr( $r[2] ) . '"></div>'
+	return '<div class="bud" data-r="' . esc_attr( wp_json_encode( $r ) ) . '"><div class="budh"><label class="mono" for="' . esc_attr( $id ) . '">Monthly budget</label><output class="budv" id="' . esc_attr( $id ) . 'o" for="' . esc_attr( $id ) . '">' . esc_html( $r[2] ) . '<small> / month</small></output></div>'
+		. '<div class="budt"><span class="budr"></span><span class="budf"></span><span class="budk"></span><input type="range" id="' . esc_attr( $id ) . '" min="0" max="' . ( count( $r ) - 1 ) . '" step="1" value="2" aria-valuetext="' . esc_attr( $r[2] ) . '"></div>'
 		. '<div class="buds mono"><span>' . esc_html( $r[0] ) . '</span><span>' . esc_html( end( $r ) ) . '</span></div>' . $field . '</div>';
 }

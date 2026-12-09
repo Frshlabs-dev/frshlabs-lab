@@ -1823,3 +1823,27 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 #vp #services.hz.gv .sfd.red .redgo i{background:#fff!important}
 @media (max-width:1279px){#vp #services.hz.gv .sfd.red{grid-column:span 3}}
 #vp #services.hz.gv .sfd.red .fr2>span{display:flex;flex-direction:column;align-items:flex-start}
+/* v4.96.3 grid: 3 columns, the unlisted card runs full width under the nine folders */
+#vp #services.hz.gv .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:40px 18px}
+#vp #services.hz.gv .sfd.red{grid-column:1/-1!important}
+#vp #services.hz.gv .sfd .sfp,#vp #services.hz.gv .sfd .sfp p:first-child{font-size:13.5px;line-height:1.65}
+#vp #services.hz.gv .sfd .sq{font-size:19px}
+#vp #services.hz.gv .sfd.red .fr2>span{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+#vp #services.hz.gv .sfd.red .redgo{margin-top:0}
+#vp #services.hz.gv .sfd.red .fr2>span{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;row-gap:6px}
+#vp #services.hz.gv .sfd.red .fr2>span>.mono{grid-column:1;grid-row:1}
+#vp #services.hz.gv .sfd.red .fr2>span>h3{grid-column:1;grid-row:2;margin:0;font-size:24px}
+#vp #services.hz.gv .sfd.red .fr2>span>.redgo{grid-column:2;grid-row:1/3}
+/* budget slider on the red card: white on red */
+#vp .sfd.red .bud{margin-top:14px}
+#vp .sfd.red .bud .budv,#vp .sfd.red .bud label{color:#fff}
+#vp .sfd.red .bud .budv small,#vp .sfd.red .bud .buds{color:rgba(255,255,255,.8)}
+#vp .sfd.red .bud .budr{background:rgba(255,255,255,.45)}
+#vp .sfd.red .bud .budf{background:#fff}
+#vp .sfd.red .bud .budk{background:#fff;box-shadow:0 0 0 3px #FF0000}
+#vp .sfd.red .bud .budt i{background:rgba(255,255,255,.6)}
+#vp .sfd.red .bud .budt:focus-within .budk{box-shadow:0 0 0 3px #FF0000,0 0 0 5px #fff}
+#vp .sfd .bform .bud{grid-column:1/-1;margin-top:2px}
+#vp .sfd .bform .bud .budv{font-size:18px}
+#vp #services.hz:not(.gv) .sfd.red{height:auto;min-height:min(46vh,420px)}
+#vp #services.hz:not(.gv) .sfd.red .fr2{position:relative;min-height:inherit}
