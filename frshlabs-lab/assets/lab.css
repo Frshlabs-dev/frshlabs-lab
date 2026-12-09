@@ -1749,3 +1749,7 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 #vp .flmark{height:0;margin:0;padding:0;position:static}
 #vp .mg-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 #vp .mg-test .mg-go{white-space:nowrap;letter-spacing:.06em}
+/* v4.94 (decision 320): Advertising joins the FrshLabs Table - 6 columns */
+#vp #audits .pt-grid{grid-template-columns:repeat(6,1fr)}
+#vp #audits .pt-brand{grid-column:2/7}
+#vp #audits .pt-under{grid-template-columns:repeat(6,1fr)}

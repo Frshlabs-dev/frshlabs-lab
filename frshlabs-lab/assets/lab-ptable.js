@@ -16,7 +16,7 @@
 		u = $('ptu'),
 		go = $('ptgo'),
 		els = [].slice.call(root.querySelectorAll('.pt-el')),
-		COUNT = { dm: 6, se: 7, lg: 6, wd: 6, br: 6, ec: 6, ad: 3 },
+		COUNT = { dm: 6, se: 7, lg: 6, av: 6, wd: 6, br: 6, ec: 6, ad: 3 },
 		R = null,
 		token = '',
 		busy = false,
@@ -128,6 +128,7 @@
 			'Two or three fonts',
 			'Brand color on phones',
 		],
+		av: ['Google Ads tag', 'Meta Pixel', 'TikTok Pixel', 'Conversions tracked', 'Retargeting ready', 'Offer for ad traffic'],
 		ec: [
 			'Product details for Google',
 			'Express checkout',
@@ -414,7 +415,7 @@
 		token = '';
 		u.value = '';
 		u.dispatchEvent(new Event('input'));
-		$('ptstat').textContent = '7 elements · 40 checks';
+		$('ptstat').textContent = '8 elements · 46 checks';
 		$('pthint').textContent = 'Each dot is one check';
 		$('ptsend').textContent = 'Send my report';
 		dispatchEvent(new Event('resize'));

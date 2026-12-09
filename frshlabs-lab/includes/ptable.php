@@ -27,6 +27,7 @@ function flab_pt_elements() {
 		'dm' => array( 'Dm', 'Digital marketing', '/marketing/', 'Growth' ),
 		'se' => array( 'Se', 'SEO', '/search-engine-optimization/', 'Growth' ),
 		'lg' => array( 'Lg', 'Lead generation', '/lead-generation/', 'Growth' ),
+		'av' => array( 'Av', 'Advertising', '/contact/', 'Growth' ),
 		'wd' => array( 'Wd', 'Web design', '/web-design/', 'Brand and web' ),
 		'br' => array( 'Br', 'Branding', '/brand-creation/', 'Brand and web' ),
 		'ec' => array( 'Ec', 'Ecommerce', '/ecommerce/', 'Commerce' ),
@@ -40,6 +41,7 @@ function flab_pt_verdicts() {
 		'dm' => array( 'Your marketing basics are in place', 'Your marketing is missing key pieces' ),
 		'se' => array( 'Google understands your site well', 'Google is having trouble understanding your site' ),
 		'lg' => array( 'Visitors can easily become leads', 'Visitors leave without a way to follow up' ),
+		'av' => array( 'Your ads can see who buys and follow them up', 'Your ads cannot see who buys' ),
 		'wd' => array( 'Your site is fast and works well on phones', 'Your site is slowing visitors down' ),
 		'br' => array( 'Your brand looks consistent everywhere', 'Your brand looks different from place to place' ),
 		'ec' => array( 'Buying from you is quick and easy', 'Your store is losing sales at checkout' ),
@@ -176,6 +178,20 @@ function flab_pt_run( $url ) {
 		array( 'Offer for visitors not ready to buy', $has( '/(free (quote|consultation|guide|audit|estimate|trial|shipping|sample)|download (the|our|your)|get your free|\d+% off|discount)/i' ), 'A free offer or discount ' . ( $has( '/(free (quote|consultation|guide|audit|estimate|trial|shipping|sample)|download (the|our|your)|get your free|\d+% off|discount)/i' ) ? 'is on your page.' : 'is missing, so visitors who are not ready leave.' ), 'Offer something free (a guide, a quote, a discount) in exchange for an email.' ),
 		array( 'Reviews near your offer', $has( '/testimonial|reviews?|rating|"@type"\s*:\s*"(Review|AggregateRating)"|trustpilot|judge\.me|yotpo|stamped|okendo|loox/i' ), 'Reviews or testimonials ' . ( $has( '/testimonial|reviews?|rating|trustpilot|judge\.me|yotpo|stamped|okendo|loox/i' ) ? 'are on your page.' : 'are missing from your homepage.' ), 'Show three short reviews near your main offer.' ),
 		array( 'Chat or booking', $has( '/intercom|drift\.com|tawk\.to|livechat|tidio|crisp\.chat|zendesk|gorgias|manychat|calendly|acuity|cal\.com|hubspot\.com\/meetings|setmore/i' ), 'Live chat or online booking ' . ( $has( '/intercom|drift\.com|tawk\.to|livechat|tidio|crisp\.chat|zendesk|gorgias|manychat|calendly|acuity|cal\.com|hubspot\.com\/meetings|setmore/i' ) ? 'is available.' : 'is missing, so quick questions go unanswered.' ), 'Add live chat or a booking link so visitors can act right away.' ),
+	);
+	$gads  = $has( '/AW-\d{6,}|googleadservices|googleads\.g\.doubleclick/' );
+	$meta  = $has( '/fbq\(|connect\.facebook\.net/' );
+	$tt    = $has( '/ttq\.|analytics\.tiktok\.com/' );
+	$conv  = $has( '/fbq\(\s*[\'"]track[\'"]|gtag\(\s*[\'"]event[\'"]\s*,\s*[\'"]conversion|ttq\.track|send_to[\'"]?\s*:\s*[\'"]AW-/i' );
+	$gtm   = $has( '/googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]{4,}/' );
+	$offer = $has( '/(free (quote|consultation|guide|audit|estimate|trial|shipping|sample)|get your free|\d+% off|discount|limited time|save \$?\d+)/i' );
+	$E['av'] = array(
+		array( 'Google Ads tag', $gads, $gads ? 'The Google Ads tag is installed.' : 'There is no Google Ads tag, so Google cannot see which ads bring customers.', 'Add the Google Ads tag through Google Tag Manager.' ),
+		array( 'Meta Pixel', $meta, $meta ? 'The Meta Pixel is installed.' : 'There is no Meta Pixel, so Facebook and Instagram ads cannot learn who buys.', 'Install the Meta Pixel and the Conversions API.' ),
+		array( 'TikTok Pixel', $tt, $tt ? 'The TikTok Pixel is installed.' : 'There is no TikTok Pixel, so TikTok ads cannot find more buyers like yours.', 'Install the TikTok Pixel through Tag Manager.' ),
+		array( 'Conversions tracked', $conv, $conv ? 'Your site reports sign-ups or purchases back to your ads.' : 'Your ads cannot see sign-ups or purchases, only clicks.', 'Send a conversion event for every sale, lead and booking.' ),
+		array( 'Retargeting ready', $gads || $meta || $tt, ( $gads || $meta || $tt ) ? 'You can show ads to people who visited and left.' : 'You cannot follow up with visitors who left without buying.', 'Build retargeting audiences from your site visitors.' ),
+		array( 'Offer for ad traffic', $offer, $offer ? 'Your homepage gives ad visitors a reason to act now.' : 'There is no offer to turn an ad click into a customer.', 'Lead with an offer, like a free quote or a first-order discount.' ),
 	);
 	$E['wd'] = array(
 		array( 'Set up for phones', '' !== $vp, $vp ? 'Your site is set up for phone screens.' : 'Your site is not set up for phones.', 'Add a mobile viewport and test every page on a phone.' ),

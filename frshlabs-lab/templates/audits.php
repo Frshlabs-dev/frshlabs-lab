@@ -3,7 +3,7 @@
    the table becomes their report and the email form takes the other side. Text is server-rendered for SEO. */
 defined( 'ABSPATH' ) || exit;
 $flab_els = flab_pt_elements();
-$flab_pos = array( 'dm' => '1/1', 'se' => '1/2', 'lg' => '1/3', 'wd' => '2/3', 'br' => '3/3', 'ec' => '4/3', 'ad' => '5/3' );
+$flab_pos = array( 'dm' => '1/1', 'se' => '1/2', 'lg' => '1/3', 'av' => '2/3', 'wd' => '3/3', 'br' => '4/3', 'ec' => '5/3', 'ad' => '6/3' );
 $flab_n   = 0;
 ?>
 <section data-l="FL-03 · Free lab tests" id="audits" class="dk sp ptx">
@@ -11,7 +11,7 @@ $flab_n   = 0;
 <div class="pt-copy">
 <div class="pt-kick">FL-03 · Free digital marketing audit</div>
 <h2 class="pt-h">Find your brand's missing elements.</h2>
-<p class="pt-lede">Seven elements make a brand grow online. Add your website and our lab tests every one you use, live, then shows you what to fix.</p>
+<p class="pt-lede">Eight elements make a brand grow online. Add your website and our lab tests every one you use, live, then shows you what to fix.</p>
 <form class="pt-form" id="ptf" novalidate>
 <label for="ptu">Your website</label>
 <div class="pt-field"><span aria-hidden="true">https://</span><input id="ptu" name="url" placeholder="yourbrand.com" autocomplete="url" inputmode="url"></div>
@@ -21,7 +21,7 @@ $flab_n   = 0;
 <p class="pt-fine">Free, and it takes about 30 seconds.<br>We look fancy. We're easy to work with.</p>
 </div>
 <div class="pt-table" id="ptt"><div class="pt-poster"><i class="pt-c1"></i><i class="pt-c2"></i>
-<div class="pt-title"><span><b>The FrshLabs Table</b> of growth elements</span><span id="ptstat">7 elements · 40 checks</span></div>
+<div class="pt-title"><span><b>The FrshLabs Table</b> of growth elements</span><span id="ptstat">8 elements · 46 checks</span></div>
 <div class="pt-grid" id="ptg"><div class="pt-beam" id="ptbeam"></div>
 <div class="pt-brand" id="ptb" aria-live="polite"><div class="pt-row"><span>00</span><span id="ptbsc">Your score</span></div><div class="pt-bsy" id="ptbsy">?</div><div><div class="pt-bnm" id="ptbnm">Your brand</div><div class="pt-bst" id="ptbst">Add your website to join the table</div></div><div class="pt-log" id="ptlog" aria-hidden="true"></div></div>
 <?php foreach ( $flab_els as $k => $e ) : $flab_n++; list( $c, $r ) = explode( '/', $flab_pos[ $k ] ); ?>
@@ -29,7 +29,7 @@ $flab_n   = 0;
 <a class="pt-el" id="pt-<?php echo esc_attr( $k ); ?>" data-k="<?php echo esc_attr( $k ); ?>" href="<?php echo esc_url( home_url( $e[2] ) ); ?>" style="grid-column:<?php echo (int) $c; ?>;grid-row:<?php echo (int) $r; ?>"><?php if ( $flab_sp ) : ?><img class="pt-img" src="<?php echo esc_url( FLAB_URL . 'assets/img/specimens/' . $flab_sp[0] . '.svg' ); ?>" alt="<?php echo esc_attr( $flab_sp[1] ); ?>" width="300" height="324" loading="lazy" decoding="async"><?php endif; ?><span class="pt-row"><span><?php echo esc_html( sprintf( '%02d', $flab_n ) ); ?></span><span class="pt-sc"></span></span><span class="pt-sy"><?php echo esc_html( $e[0] ); ?></span><span><span class="pt-nm"><?php echo esc_html( $e[1] ); ?></span><span class="pt-dots" aria-hidden="true"></span></span></a>
 <?php endforeach; ?>
 </div>
-<div class="pt-under"><span style="grid-column:1/2">Growth</span><span style="grid-column:2/4">Brand and web</span><span style="grid-column:4/6">Commerce</span></div>
+<div class="pt-under"><span style="grid-column:1/3">Growth</span><span style="grid-column:3/5">Brand and web</span><span style="grid-column:5/7">Commerce</span></div>
 <div class="pt-legend"><div><i class="pt-k1"></i>Working well<i class="pt-k2"></i>Needs work<i class="pt-k3"></i>Not used yet</div><div id="pthint">Each dot is one check</div></div>
 </div><div class="pt-det" id="ptdet" role="dialog" aria-label="What we found"></div></div>
 <div class="pt-send" id="pts">
