@@ -1886,3 +1886,18 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 #vp #hello select.in{font-size:15px}
 #vp .flcf7 .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:899px){#vp .flcf7 .fgrid,#vp #hello .fgrid3{grid-template-columns:1fr!important}}
+/* v4.98.3 readable forms: cream labels, solid visible field lines, cream chip text */
+#vp #hello label.mono,#vp #hello legend.mono,#vp #hello .fsv legend,#vp #hello .bud label{color:#F4F3EE!important;font-size:11px;letter-spacing:.1em}
+#vp #hello .in{color:#F4F3EE;border-bottom:1.5px solid rgba(244,243,238,.6)!important}
+#vp #hello .in:focus{border-bottom-color:#FF0000!important;outline:none}
+#vp #hello .in::placeholder{color:rgba(244,243,238,.45)}
+#vp #hello .chk,#vp #hello .wpcf7-list-item label{color:#F4F3EE!important;border-color:rgba(244,243,238,.45)!important}
+#vp #hello .chk:hover,#vp #hello .wpcf7-list-item label:hover{border-color:#F4F3EE!important}
+#vp .sfd .bf .mono,#vp .sfd .bfs legend{color:#fff!important}
+#vp .sfd .bf input{border-bottom:1.5px solid rgba(255,255,255,.85)!important}
+/* select all */
+#vp .selall{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:4px;border:1px dashed currentColor;color:#F4F3EE}
+#vp .selall:hover,#vp .selall:focus-visible{border-style:solid;color:#FF0000}
+#vp .sfd .selall{color:#fff}
+#vp .sfd .selall:hover,#vp .sfd .selall:focus-visible{color:#fff;background:rgba(255,255,255,.15)}
+#vp #hello .wpcf7-checkbox .selall{margin:0 6px 6px 0}

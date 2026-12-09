@@ -773,3 +773,37 @@
 		ps.forEach(chk);
 	}, 1200);
 })();
+
+/* services: one "Select all" on every form (intake, Contact Form 7, unlisted experiment) */
+(function () {
+	var groups = [].slice.call(document.querySelectorAll('#vp #svn, #vp .flcf7 .wpcf7-checkbox, #vp .sfd .bchks'));
+	groups.forEach(function (g) {
+		var boxes = [].slice.call(g.querySelectorAll('input[type=checkbox]'));
+		if (boxes.length < 2) return;
+		var b = document.createElement('button');
+		b.type = 'button';
+		b.className = 'selall';
+		function sync() {
+			var all = boxes.every(function (c) {
+				return c.checked;
+			});
+			b.textContent = all ? 'Clear all' : 'Select all';
+			b.setAttribute('aria-pressed', String(all));
+		}
+		b.addEventListener('click', function () {
+			var all = boxes.every(function (c) {
+				return c.checked;
+			});
+			boxes.forEach(function (c) {
+				c.checked = !all;
+				c.dispatchEvent(new Event('change', { bubbles: true }));
+			});
+			sync();
+		});
+		boxes.forEach(function (c) {
+			c.addEventListener('change', sync);
+		});
+		g.appendChild(b);
+		sync();
+	});
+})();
