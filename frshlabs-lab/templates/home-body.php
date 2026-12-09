@@ -20,7 +20,7 @@
 
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<div class="svhd"><div class="svq">Digital Marketing Agency Services</div><p class="svl">Projecting your brand's voice through the competitive noise in your industry can be challenging when it comes to online digital marketing.</p><p class="m svb">We help implement and define your online digital marketing strategy by targeting your audience through emotive instances and experiences that generate brand engagement. We create and install multiple digital marketing touchpoints that provide insight when users interact with your brand.</p></div>
+<div class="svhd"><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>">Digital Marketing Agency Services</a><p class="svl">Projecting your brand's voice through the competitive noise in your industry can be challenging when it comes to online digital marketing.</p><p class="m svb">We help implement and define your online digital marketing strategy by targeting your audience through emotive instances and experiences that generate brand engagement. We create and install multiple digital marketing touchpoints that provide insight when users interact with your brand.</p></div>
 <?php include FLAB_DIR . 'templates/services-folders.php'; ?>
 </section>
 

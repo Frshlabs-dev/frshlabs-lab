@@ -2,7 +2,7 @@
    The service folders (FL-02) no longer open; their audit label jumps here and opens that test. */
 /* "Free … audit" on a service folder (or its looping copy) goes to the free lab tests */
 document.addEventListener('click', function (e) {
-	var a = e.target.closest && e.target.closest('a[data-test]');
+	var a = e.target.closest && e.target.closest('a[data-test]:not(.fau)');
 	if (!a) return;
 	e.preventDefault(); e.stopPropagation();
 	if (window.FLSTAGE) { window.FLSTAGE.go('audits'); }

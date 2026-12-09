@@ -1544,3 +1544,21 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svl{margin:10px 0 0}#vp #services .svb{margin:10px 0 0}
 #vp #services.hz .sfd{height:min(46vh,420px)}
 @media (max-width:899px){#vp #services .svhd{grid-template-columns:1fr}}
+/* v4.37 services header: editorial split, whole case file opens its service page */
+#vp #services .svhd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,5vw,96px);align-items:end;margin:14px 0 clamp(18px,3vh,34px);max-width:none}
+#vp #services .svq{grid-column:1/-1;justify-self:start;font-weight:600;font-size:13px;letter-spacing:0;line-height:1;color:inherit;text-decoration:none;padding-bottom:6px;border-bottom:1px solid currentColor;margin-bottom:clamp(14px,2.4vh,26px);transition:color .2s}
+#vp #services .svq:hover,#vp #services .svq:focus-visible{color:#FF0000;outline:none}
+#vp #services .svl{margin:0;font-weight:700;font-size:clamp(22px,2.35vw,40px);line-height:1.08;letter-spacing:-.045em;max-width:22ch;text-wrap:balance}
+#vp #services .svb{margin:0;font-size:13px;line-height:1.75;max-width:54ch;padding-left:18px;border-left:2px solid #FF0000}
+#vp #flstage #services.was-lt .svq,#vp #flstage #services.was-lt .svl{color:#F4F3EE}
+#vp #flstage #services.was-lt .svq:hover{color:#FF0000}
+#vp #flstage #services.was-lt .svb{color:rgba(244,243,238,.66)}
+#vp #services .sfd{cursor:pointer}
+#vp #services .sfd .fau::after{content:"";position:absolute;inset:0;z-index:2}
+#vp #services .sfd:has(.fau:hover){transform:translateY(-6px)}
+#vp #services .sfd .fau{font-size:11px}
+@media (max-width:899px){#vp #services .svhd{grid-template-columns:1fr;gap:16px}#vp #services .svl{max-width:none}}
+#vp #services .svhd{grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin:10px 0 clamp(14px,2.4vh,28px)}
+#vp #services .svq{margin-bottom:clamp(10px,1.8vh,20px)}
+#vp #services .svl{font-size:clamp(18px,1.85vw,32px);max-width:none;line-height:1.12}
+#vp #services .svb{font-size:12.5px;line-height:1.65}
