@@ -7,6 +7,7 @@
 <header class="row flnav" style="justify-content:space-between;background:#0A0C00;border-bottom:1px solid rgba(255,255,255,.08)"><a href="<?php echo esc_url(home_url('/')); ?>" class="fllogo" aria-label="frshlabs home"><?php echo flab_logo_svg( '', '' ); // phpcs:ignore ?></a><nav class="row" aria-label="Primary" style="gap:14px;font-size:12px"><?php flab_nav(); ?><a class="mono flph" href="tel:<?php echo esc_attr(flab_tel()); ?>"><?php echo esc_html(flab_opt('phone')); ?></a><a class="lr go" href="<?php echo esc_url(home_url('/contact/')); ?>" style="padding:7px 12px;font-size:10px"><i></i>Let's Talk</a></nav></header>
 <div class="row mono secl" style="position:absolute;top:58px;gap:8px"><span class="live"><i></i></span><span id="secl">FL-01 · Chamber</span></div>
 <div style="position:absolute;left:0;top:0;height:2px;background:#FF0000;width:0" id="bar"></div></div>
+<?php include FLAB_DIR . 'templates/mega.php'; ?>
 
 <?php include FLAB_DIR . 'templates/hero-video.php'; ?>
 

@@ -2,7 +2,7 @@
    Each FrshLabs Table tile carries its specimen as an indexable SVG image; hovering or focusing the tile runs the
    original specimen drawing live on a canvas over it, and stops when the pointer leaves. */
 (function () {
-	var tiles = [].slice.call(document.querySelectorAll('#audits .pt-el')); if (!tiles.length) return;
+	var tiles = [].slice.call(document.querySelectorAll('#audits .pt-el, .mega .mg-t[data-k]')); if (!tiles.length) return;
 	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	var R = Math.random, PI = Math.PI, W = 'rgba(255,255,255,', RD = 'rgba(255,0,0,',
 		cl = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); },
