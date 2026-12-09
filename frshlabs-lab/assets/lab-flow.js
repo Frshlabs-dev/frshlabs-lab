@@ -335,7 +335,7 @@
 				var kids = [].slice.call(w.children).filter(function (el) { return !/^(SCRIPT|STYLE)$/.test(el.tagName) && getComputedStyle(el).position !== 'absolute'; });
 				o.widget = kids[kids.length - 1]; o.head = kids.slice(0, -1);
 				if (sec.id === 'hello') { o.widget = w; o.head = []; } /* intake: the whole layout is the piece */
-				o.items = $$('.bc, .ftab, .nbd .nt, .wq, .wcall, .tq, .fst, .flform, .stn, .station', o.widget);
+				o.items = $$('.bc, .ftab, .nbd .nt, .wq, .wcall, .tq, .fst, .flform, .stn, .station, .pt-el', o.widget);
 			}
 			o.head.forEach(function (h) { $$('p', h).concat(h.tagName === 'P' ? [h] : []).forEach(function (pp) { if (!pp.querySelector('*')) o.words = o.words.concat(splitWords(pp)); }); });
 			scn.push(o);
@@ -427,6 +427,7 @@
 			if (mode !== 'off' || o._m !== 'off') stScene(o, mode, x, H);
 			o._m = mode;
 		});
+		window.FLSTAGE_CUR = sr.top <= 60 && sr.bottom > 60 ? ((B && x > .5) ? B.el : A.el) : null; /* tells the top-bar label which scene is on screen */
 		if (sr.top <= 57 && sr.bottom > 57) {
 			if (navEl) navEl.style.setProperty('background-color', 'rgba(10,12,0,.96)', 'important');
 			[vp, document.documentElement].forEach(function (el) { el.classList.remove('th-lt'); el.classList.add('th-dk'); });

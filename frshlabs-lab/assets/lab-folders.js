@@ -1,5 +1,14 @@
 /* FrshLabs · FL-05 free lab tests: one tabbed folder holding every audit and estimator.
    The service folders (FL-02) no longer open; their audit label jumps here and opens that test. */
+/* "Free … audit" on a service folder (or its looping copy) goes to the free lab tests */
+document.addEventListener('click', function (e) {
+	var a = e.target.closest && e.target.closest('a[data-test]');
+	if (!a) return;
+	e.preventDefault(); e.stopPropagation();
+	if (window.FLSTAGE) { window.FLSTAGE.go('audits'); }
+	else { var s = document.getElementById('audits'); if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
+	setTimeout(function () { var u = document.getElementById('ptu'); if (u) u.focus({ preventScroll: true }); }, 900);
+}, true);
 (function () {
 	var box = document.getElementById('afold');
 	if (!box) return;
@@ -29,16 +38,7 @@
 	});
 	box.addEventListener('flab:test', function () { stack.style.height = ''; });
 
-	/* "Free … audit" on a service folder (or its looping copy) opens that test here */
-	document.addEventListener('click', function (e) {
-		var a = e.target.closest && e.target.closest('a[data-test]');
-		if (!a) return;
-		e.preventDefault(); e.stopPropagation();
-		swap(+a.dataset.test, false);
-		if (window.FLSTAGE) window.FLSTAGE.go('audits');
-		else { var y = box.getBoundingClientRect().top + scrollY - 120; scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
-		setTimeout(function () { tabs[cur].focus({ preventScroll: true }); }, reduce ? 0 : 900);
-	}, true);
+
 
 	/* app cost estimator */
 	var est = box.querySelector('.est');

@@ -84,7 +84,7 @@ if(FP)$('#faq').addEventListener('pointermove',e=>{const r=$('#fbg').getBounding
 const secs=$$('#vp [data-l]');
 const vis=el=>{const sc=el.closest&&el.closest('.scn');if(sc&&!sc.classList.contains('cur'))return false;const r=el.getBoundingClientRect(),v=vp.getBoundingClientRect();return r.bottom>v.top&&r.top<v.bottom};
 const t0=performance.now();(function L(now){const t=(now-t0)/1000,vh=vp.clientHeight,vw=vp.clientWidth,st=vp.scrollTop;$('#bar').style.width=(st/(vp.scrollHeight-vh)*100)+'%';
-let cs=secs[0];for(const s of secs)if(s.offsetTop<=st+vh*.3)cs=s;$('#secl').textContent=cs.dataset.l;
+let cs=secs[0];if(window.FLSTAGE_CUR&&window.FLSTAGE_CUR.dataset.l)cs=window.FLSTAGE_CUR;else for(const s of secs)if(s.getBoundingClientRect().top<=vh*.3&&!s.closest('#flstage'))cs=s;$('#secl').textContent=cs.dataset.l;
 for(const o of SC){if(!vis(o.c))continue;const w=o.c.clientWidth,h=o.c.clientHeight;if(o.c.width!==Math.round(w*DPR)){o.c.width=Math.round(w*DPR);o.c.height=Math.round(h*DPR)}o.x.setTransform(DPR,0,0,DPR,0,0);o.x.clearRect(0,0,w,h);F[o.k](o.x,w,h,t,o.m,o.s)}
 const pc=cl(flowP($('#s3'))*2);$$('.cn').forEach(n=>n.textContent=Math.round(+n.dataset.v*pc)+'+');
 

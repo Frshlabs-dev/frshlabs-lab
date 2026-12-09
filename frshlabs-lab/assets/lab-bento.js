@@ -29,11 +29,13 @@ cards.forEach((c,i)=>c.addEventListener('click',e=>{if(hover||e.target.closest('
 /* a test that starts in the grid opens its tile to show the result */
 stage.addEventListener('flab:test',e=>{const i=cards.indexOf(e.target.closest('.bc'));if(i<0)return;root.dataset.lock=1;if(!(mode==='slider'&&feat===i))go('slider',i)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cards.forEach(o=>o.classList.remove('open'))});
+if($('#s')&&$('#calcf')){ /* old store calculator: only when its markup is on the page */
 const fmt=n=>Math.round(n).toLocaleString('en-US');function calc(){const v=+$('#s').value,c=+$('#cr').value,a=+$('#a').value;$('#so').textContent=Math.round(v/1000)+'k';$('#co').textContent=c.toFixed(1)+'%';$('#ao').textContent='$'+a;const o=v*(c/100),rv=o*a;$('#out').textContent='+$'+fmt(rv*.3);const ct=document.querySelector('.bc.calc .T');if(ct)ct.dataset.v='+$'+fmt(rv*.3)+'/mo';$('#b1').textContent=fmt(o);$('#b2').textContent='$'+fmt(rv);$('#b3').textContent='$'+fmt(rv*1.3)}['#s','#cr','#a'].forEach(i=>$(i).oninput=calc);calc();
 $('#calcf').addEventListener('submit',async ev=>{ev.preventDefault();const o=$('#cbo'),em=$('#ce').value;if(!/^\S+@\S+\.\S+$/.test(em)){o.textContent='Enter a valid email.';return}
  const fd=new FormData(ev.target);fd.append('action','flab_request');fd.append('kind','calculator');fd.append('nonce',FLAB.nonce);fd.append('page',location.href);
  fd.append('visits',$('#s').value);fd.append('conv',$('#cr').value);fd.append('aov',$('#a').value);fd.append('lift',$('#out').textContent);
  o.textContent='Sending…';try{const r=await fetch(FLAB.ajax,{method:'POST',body:fd,credentials:'same-origin'}),d=await r.json();o.textContent=d&&d.success?'Plan for '+$('#out').textContent+'/mo is on its way.':((d&&d.data&&d.data.msg)||'Something went wrong.');if(d&&d.success&&window.dataLayer)dataLayer.push({event:'lab_request',form:'calculator'})}catch(_){o.textContent='Network error. Please try again.'}});
+}
 place('grid',-1);window.FLBENTO_PLACE=()=>place(mode,feat);
 /* dossier layout: lead sentence, figure label, link to the matching free test */
 const TESTFOR={},TNAME={7:'Calculate what your store could add',8:'Run the free SEO report',9:'Run the free UI/UX audit',10:'Run the free marketing audit'};
