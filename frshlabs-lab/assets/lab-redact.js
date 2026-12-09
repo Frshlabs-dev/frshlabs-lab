@@ -1,6 +1,6 @@
 /* FrshLabs · redacted client manifest + interrogation transcript FAQ */
 (function () {
-	var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm'));
 	/* client manifest declassifies when it scrolls into view */
 	var mf = document.getElementById('files');
 	if (mf) {

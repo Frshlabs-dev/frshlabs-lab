@@ -9,7 +9,7 @@
 			return document.getElementById(id);
 		},
 		F = window.FLAB || {},
-		reduce = matchMedia('(prefers-reduced-motion: reduce)').matches,
+		reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm')),
 		sec = $('audits'),
 		tb = $('ptt'),
 		g = $('ptg'),

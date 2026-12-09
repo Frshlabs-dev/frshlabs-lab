@@ -17,7 +17,7 @@
 		wwho = document.getElementById('wwho'),
 		tc = document.getElementById('wtc'),
 		td = document.getElementById('wtd'),
-		reduce = matchMedia('(prefers-reduced-motion: reduce)').matches,
+		reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm')),
 		SS = window.speechSynthesis,
 		U = window.SpeechSynthesisUtterance,
 		cur = -1,

@@ -54,7 +54,7 @@
 				if (u) u.focus({ preventScroll: true });
 			}, 500);
 		};
-		if (fx === false || matchMedia('(prefers-reduced-motion: reduce)').matches) go();
+		if (fx === false || (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm'))) go();
 		else cut(go);
 	}
 	window.FLAUDIT = showAudit;
@@ -79,7 +79,7 @@
 				if (n) n.focus({ preventScroll: true });
 			}, 500);
 		};
-		if (fx === false || matchMedia('(prefers-reduced-motion: reduce)').matches) go();
+		if (fx === false || (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm'))) go();
 		else cut(go);
 	}
 	window.FLINTAKE = showIntake;
@@ -139,7 +139,7 @@
 		panels = [].slice.call(box.querySelectorAll('.fp')),
 		stack = box.querySelector('.fstack'),
 		cur = 0,
-		reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm'));
 
 	function setTabs(i) {
 		tabs.forEach(function (t, k) {

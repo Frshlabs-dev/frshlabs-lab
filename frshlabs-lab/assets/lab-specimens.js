@@ -4,7 +4,7 @@
 (function () {
 	var tiles = [].slice.call(document.querySelectorAll('#audits .pt-el, .mega .mg-t[data-k]'));
 	if (!tiles.length) return;
-	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if ((matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm'))) return;
 	var R = Math.random,
 		PI = Math.PI,
 		W = 'rgba(255,255,255,',

@@ -807,3 +807,84 @@
 		sync();
 	});
 })();
+
+/* language + accessibility panel: saved per visitor, applied before paint by the <head> script */
+(function () {
+	var btn = document.getElementById('flacc'),
+		pn = document.getElementById('flpanel'),
+		h = document.documentElement;
+	if (!btn || !pn) return;
+	var st = {};
+	try {
+		st = JSON.parse(localStorage.getItem('flabA11y') || '{}') || {};
+	} catch (e) {}
+	function save() {
+		try {
+			localStorage.setItem('flabA11y', JSON.stringify(st));
+		} catch (e) {}
+	}
+	function apply() {
+		h.classList.toggle('fl-light', st.mode === 'light');
+		h.classList.toggle('fl-s1', st.size === 1);
+		h.classList.toggle('fl-s2', st.size === 2);
+		h.classList.toggle('fl-rm', !!st.motion);
+		h.classList.toggle('fl-ul', !!st.ul);
+		[].forEach.call(pn.querySelectorAll('[data-size]'), function (b) {
+			b.setAttribute('aria-pressed', String(+b.getAttribute('data-size') === (st.size || 0)));
+		});
+		[].forEach.call(pn.querySelectorAll('[data-mode]'), function (b) {
+			b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === (st.mode || 'dark')));
+		});
+		[].forEach.call(pn.querySelectorAll('[data-t]'), function (c) {
+			c.checked = !!st[c.getAttribute('data-t')];
+		});
+		var tc = document.querySelector('meta[name="theme-color"]');
+		if (tc) tc.setAttribute('content', st.mode === 'light' ? '#F4F3EE' : '#0A0C00');
+		dispatchEvent(new Event('resize')); /* scenes re-measure for the new text size */
+	}
+	function open(on) {
+		pn.hidden = !on;
+		btn.setAttribute('aria-expanded', String(on));
+		if (on) {
+			var f = pn.querySelector('[aria-pressed="true"],[aria-current="true"]');
+			if (f) f.focus();
+		}
+	}
+	btn.addEventListener('click', function (e) {
+		e.stopPropagation();
+		open(pn.hidden);
+	});
+	document.getElementById('flpx').addEventListener('click', function () {
+		open(false);
+		btn.focus();
+	});
+	document.addEventListener('click', function (e) {
+		if (!pn.hidden && !pn.contains(e.target) && e.target !== btn) open(false);
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && !pn.hidden) {
+			open(false);
+			btn.focus();
+		}
+	});
+	pn.addEventListener('click', function (e) {
+		var b = e.target.closest('button');
+		if (!b) return;
+		if (b.hasAttribute('data-size')) st.size = +b.getAttribute('data-size');
+		else if (b.hasAttribute('data-mode')) st.mode = b.getAttribute('data-mode');
+		else if (b.id === 'flprs') st = {};
+		else return;
+		save();
+		apply();
+	});
+	pn.addEventListener('change', function (e) {
+		var c = e.target;
+		if (!c.hasAttribute('data-t')) return;
+		var k = c.getAttribute('data-t');
+		st[k] = c.checked;
+		save();
+		if (k === 'motion') location.reload(); /* the film and scroll scenes start without motion */
+		else apply();
+	});
+	apply();
+})();

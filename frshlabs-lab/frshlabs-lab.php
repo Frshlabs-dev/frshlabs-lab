@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrshLabs Lab Homepage
  * Description: The FrshLabs "lab" homepage experience: server-rendered sections, specimen hero, morphing services bento, lab board blog, Lab Request intake with lead inbox, email + webhook delivery, and schema.
- * Version: 4.98.3
+ * Version: 4.99.0
  * Author: FrshLabs
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLAB_VER', '4.98.3' );
+define( 'FLAB_VER', '4.99.0' );
 define( 'FLAB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLAB_URL', plugin_dir_url( __FILE__ ) );
 define( 'FLAB_TEMPLATE', 'frshlabs-lab-home.php' );
@@ -25,6 +25,7 @@ require FLAB_DIR . 'includes/ptable.php';
 require FLAB_DIR . 'includes/board.php';
 require FLAB_DIR . 'includes/schema.php';
 require FLAB_DIR . 'includes/seo.php';
+require FLAB_DIR . 'includes/a11y.php';
 require FLAB_DIR . 'includes/rankmath.php';
 require FLAB_DIR . 'includes/audit.php';
 

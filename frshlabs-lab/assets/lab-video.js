@@ -8,7 +8,7 @@
 		cv = document.getElementById('vxs');
 	if (!sec) return;
 	var vp = window.FLVP,
-		reduce = matchMedia('(prefers-reduced-motion: reduce)').matches,
+		reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fl-rm')),
 		cl = function (x, a, b) {
 			a = a || 0;
 			b = b === undefined ? 1 : b;
