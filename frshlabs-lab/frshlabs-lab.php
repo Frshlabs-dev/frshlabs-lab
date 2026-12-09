@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrshLabs Lab Homepage
  * Description: The FrshLabs "lab" homepage experience: server-rendered sections, specimen hero, morphing services bento, lab board blog, Lab Request intake with lead inbox, email + webhook delivery, and schema.
- * Version: 4.99.22
+ * Version: 4.99.23
  * Author: FrshLabs
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLAB_VER', '4.99.22' );
+define( 'FLAB_VER', '4.99.23' );
 define( 'FLAB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLAB_URL', plugin_dir_url( __FILE__ ) );
 define( 'FLAB_TEMPLATE', 'frshlabs-lab-home.php' );
@@ -62,9 +62,6 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_add_inline_script( 'flab-core', 'window.FLAB=' . wp_json_encode( array(
 		'ajax'  => admin_url( 'admin-ajax.php' ),
 		'nonce' => wp_create_nonce( 'flab_request' ),
-		'glove' => FLAB_URL . 'assets/img/glove-tex.jpg',
-		'gmesh' => FLAB_URL . 'assets/img/glove.bin?v=' . FLAB_VER,
-		'three' => FLAB_URL . 'assets/vendor-three-glove.js?v=' . FLAB_VER,
 	) ) . ';' . flab_viewport_adapter_js() );
 
 	/* v4.90 (decision 311): one minified, deferred bundle (assets/lab.min.js) when present; the readable sources are the fallback */
