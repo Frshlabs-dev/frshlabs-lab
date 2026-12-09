@@ -1612,3 +1612,7 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svq:hover{border-color:#FF0000;background:rgba(255,0,0,.1);color:#F4F3EE}
 #vp #flstage #services.was-lt .svq,#vp #flstage #services.was-lt .svq:hover{color:#F4F3EE}
 @media (max-width:899px){#vp #services .svhd{grid-template-columns:1fr}#vp #services .svq{grid-column:1;grid-row:3;justify-self:start}}
+/* v4.43 measurement ruler on every section: one ruler on the full-screen stage (desktop), one per section on mobile */
+#vp #flstage .stpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:6;pointer-events:none;color:#F4F3EE;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 8px),repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 40px);background-size:6px 100%,14px 100%;background-repeat:no-repeat;opacity:.35}
+#vp #flstage section.pc::before{display:none}
+@media (max-width:899px){#vp section.sp:not(.pc){position:relative}#vp section.sp:not(.pc)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:1;pointer-events:none;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 8px),repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 40px);background-size:6px 100%,14px 100%;background-repeat:no-repeat;opacity:.35}}
