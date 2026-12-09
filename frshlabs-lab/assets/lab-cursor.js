@@ -26,7 +26,7 @@
 		return 'dark';
 	}
 	function tick() {
-		var k = c.classList.contains('big') && !reduce ? .5 : 1; cx += (x - cx) * k; cy += (y - cy) * k;
+		var k = 1; cx += (x - cx) * k; cy += (y - cy) * k;
 		c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
 		/* the paper plane banks toward where it is flying, then settles back to a pointer angle */
 		raf = Math.abs(x - cx) + Math.abs(y - cy) > .2 ? requestAnimationFrame(tick) : 0;
