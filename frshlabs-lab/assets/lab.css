@@ -1626,3 +1626,8 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #faq .whead .m{font-size:clamp(14px,1.05vw,17px);line-height:1.6;max-width:70ch;margin-top:12px}
 #vp #faq .wqt{font-size:clamp(14px,1.1vw,18px)}
 #vp #faq .wcallb{padding:16px 18px}
+/* v4.50 Lab notes: real button, notes pinned straight to the page (no board behind them) */
+#vp #board .incta{background:transparent;border:1px solid rgba(244,243,238,.32);color:#F4F3EE!important;padding:13px 22px;transition:border-color .2s,background .2s}
+#vp #board .incta:hover{border-color:#FF0000;background:rgba(255,0,0,.1);transform:none}
+#vp #board .nbd{background:none;box-shadow:none;border-radius:0;padding:34px 0 10px}
+#vp #board .nbd::before,#vp #board .nbd::after{display:none}
