@@ -14,7 +14,8 @@ function flab_cf7_active() {
 function flab_cf7_markup() {
 	$privacy = get_privacy_policy_url() ?: home_url( '/privacy-policy/' );
 	return '<div class="fgrid"><div><label class="mono" for="fnm">Name</label>[text* your-name id:fnm class:in autocomplete:name]</div>'
-		. '<div><label class="mono" for="fe">Email</label>[email* your-email id:fe class:in autocomplete:email]</div></div>' . "\n"
+		. '<div><label class="mono" for="fe">Email</label>[email* your-email id:fe class:in autocomplete:email]</div>'
+		. '<div><label class="mono" for="fph">Phone</label>[tel your-phone id:fph class:in autocomplete:tel]</div></div>' . "\n"
 		. '<fieldset class="fsv"><legend class="mono">Services Needed</legend>[checkbox services id:svn use_label_element "Consultancy" "Digital Marketing" "Web/App Dev." "UI/UX Design" "SEO" "Ecommerce" "Advertising" "Videography"]</fieldset>' . "\n"
 		. flab_budget_markup( '[hidden budget id:fbudv "$5k – $10k"]' ) . "\n"
 		. '[hidden city id:fcityv][hidden location id:flocv]' . "\n"
@@ -40,6 +41,10 @@ function flab_cf7_form_id() {
 					$mail['body'] = str_replace( "Services: [services]\n", "Services: [services]\nBudget: [budget]\n", $mail['body'] );
 					$props['mail'] = $mail;
 				}
+				if ( is_array( $mail ) && isset( $mail['body'] ) && false === strpos( $mail['body'], '[your-phone]' ) ) {
+					$mail['body'] = str_replace( "Email: [your-email]\n", "Email: [your-email]\nPhone: [your-phone]\n", $mail['body'] );
+					$props['mail'] = $mail;
+				}
 				if ( is_array( $mail ) && isset( $mail['body'] ) && false === strpos( $mail['body'], '[location]' ) ) {
 					$mail['body'] = str_replace( "City: [city]\n", "City: [city]\nLocation: [location]\n", $mail['body'] );
 					$props['mail'] = $mail;
@@ -60,7 +65,7 @@ function flab_cf7_form_id() {
 			'subject'            => 'New Lab Request: [your-name] · [city] · [ref]',
 			'sender'             => '[_site_title] <wordpress@' . wp_parse_url( home_url(), PHP_URL_HOST ) . '>',
 			'recipient'          => $to,
-			'body'               => "Name: [your-name]\nEmail: [your-email]\nCity: [city]\nLocation: [location]\nServices: [services]\nBudget: [budget]\nRef: [ref]\nPage: [_url]\nTime: [_date] [_time]",
+			'body'               => "Name: [your-name]\nEmail: [your-email]\nPhone: [your-phone]\nCity: [city]\nLocation: [location]\nServices: [services]\nBudget: [budget]\nRef: [ref]\nPage: [_url]\nTime: [_date] [_time]",
 			'additional_headers' => 'Reply-To: [your-name] <[your-email]>',
 			'attachments'        => '',
 			'use_html'           => false,
@@ -104,6 +109,7 @@ add_action( 'wpcf7_mail_sent', function ( $cf ) {
 		'kind'     => 'intake',
 		'email'    => sanitize_email( $p['your-email'] ?? '' ),
 		'name'     => sanitize_text_field( $p['your-name'] ?? '' ),
+		'phone'    => sanitize_text_field( $p['your-phone'] ?? '' ),
 		'city'     => sanitize_text_field( is_array( $p['city'] ?? '' ) ? reset( $p['city'] ) : ( $p['city'] ?? '' ) ),
 		'services' => array_map( 'sanitize_text_field', (array) ( $p['services'] ?? array() ) ),
 		'budget'   => sanitize_text_field( (string) ( $p['budget'] ?? '' ) ),

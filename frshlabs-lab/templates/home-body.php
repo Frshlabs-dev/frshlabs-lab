@@ -63,7 +63,7 @@
 <?php else : ?>
 <form class="card flform" id="intake" style="padding:22px" novalidate>
 <div class="row" style="justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px"><span class="mono">Lab intake</span><span class="mono">No. <span id="fno" style="color:#fff"></span></span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:14px"><div><label class="mono" for="fnm">Name</label><input class="in" id="fnm" name="name" autocomplete="name" required></div><div><label class="mono" for="fe">Email</label><input class="in" id="fe" name="email" type="email" autocomplete="email" required></div></div>
+<div class="fgrid3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 18px;margin-top:14px"><div><label class="mono" for="fnm">Name</label><input class="in" id="fnm" name="name" autocomplete="name" required></div><div><label class="mono" for="fe">Email</label><input class="in" id="fe" name="email" type="email" autocomplete="email" required></div><div><label class="mono" for="fph">Phone</label><input class="in" id="fph" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div></div>
 
 <fieldset style="border:0;padding:0;margin:16px 0 0"><legend class="mono">Services Needed</legend>
 <div id="svn" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><?php foreach(array('Consultancy','Digital Marketing','Web/App Dev.','UI/UX Design','SEO','Ecommerce','Advertising','Videography') as $sv): ?><label class="chk"><input type="checkbox" name="services[]" value="<?php echo esc_attr($sv); ?>"><?php echo esc_html($sv); ?></label><?php endforeach; ?></div></fieldset>
