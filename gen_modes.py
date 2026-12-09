@@ -43,12 +43,22 @@ def is_red_bg(body):
     return re.search(r'background(-color)?\s*:\s*(#FF0000|#ff0000|#E00000|#D00000|#f00|red)\b', body) is not None
 def lightval(prop, v):
     o = v
+    if prop.startswith('background') or prop.startswith('--'):
+        def dk(m):
+            h = m.group(1)
+            if len(h) == 3: h = ''.join(c*2 for c in h)
+            r, g, b = (int(h[i:i+2], 16) for i in (0, 2, 4))
+            lum = (0.2126*r + 0.7152*g + 0.0722*b) / 255
+            return '#F2F2F2' if (lum < 0.12 and h.upper() != '0A0C00') else m.group(0)
+        v = re.sub(r'#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b', dk, v)
+        v = re.sub(r'rgba\(\s*10\s*,\s*12\s*,\s*0\s*,\s*\.?[0-9.]+\)', 'rgba(10,12,0,.06)', v) if prop.startswith('background') else v
     v = re.sub(r'rgba\(\s*255\s*,\s*255\s*,\s*255\s*,', 'rgba(10,12,0,', v)
     v = re.sub(r'rgba\(\s*244\s*,\s*243\s*,\s*238\s*,', 'rgba(10,12,0,', v)
     v = re.sub(r'#0A0C00\b|#0a0c00\b', '@@INK@@', v)
     v = re.sub(r'#F4F3EE\b|#f4f3ee\b', '#0A0C00', v)
-    v = v.replace('@@INK@@', '#F4F3EE')
-    for d in DARKS: v = re.sub(re.escape(d)+r'\b', '#FFFFFF', v, flags=re.I)
+    v = v.replace('@@INK@@', '#FFFFFF')
+    for d in DARKS: v = re.sub(re.escape(d)+r'\b', '#F2F2F2', v, flags=re.I)
+    v = re.sub(r'#ECE8DD\b', '#E8E8E8', v, flags=re.I)
     if not prop.startswith('background'):
         v = re.sub(r'#(fff|FFF|ffffff|FFFFFF)\b', '#0A0C00', v)
         v = re.sub(r'\bwhite\b', '#0A0C00', v)
@@ -73,7 +83,7 @@ light, s1, s2 = [], [], []
 for media, sel, body in rules(src):
     decls = [d.strip() for d in body.split(';') if ':' in d]
     redbg = is_red_bg(body)
-    skip = any(k in sel for k in SKIP_SEL)
+    skip = any(k in sel for k in SKIP_SEL) or re.search(r'\.lt(?![\w-])', sel) is not None or 'th-lt' in sel
     ld, f1, f2 = [], [], []
     for d in decls:
         prop, val = d.split(':', 1)
@@ -99,9 +109,9 @@ for media, sel, body in rules(src):
 
 extra = '''
 /* light mode: surfaces the generator can't see (inline styles, page background) */
-html.fl-light,html.fl-light body,html.fl-light #vp,html.fl-light #flab-main{background:#F4F3EE!important;color:#0A0C00}
-html.fl-light #vp section.dk,html.fl-light #vp .dk,html.fl-light #vp #flstage .stpin,html.fl-light #vp .fln2,html.fl-light #vp header.flnav{background:#F4F3EE!important;color:#0A0C00}
-html.fl-light #vp header.flnav[style]{background:#F4F3EE!important}
+html.fl-light,html.fl-light body,html.fl-light #vp,html.fl-light #flab-main{background:#FFFFFF!important;color:#0A0C00}
+html.fl-light #vp section.dk,html.fl-light #vp .dk,html.fl-light #vp #flstage .stpin,html.fl-light #vp .fln2,html.fl-light #vp header.flnav{background:#FFFFFF!important;color:#0A0C00}
+html.fl-light #vp header.flnav[style]{background:#FFFFFF!important}
 html.fl-light #vp .fln2 a:not(.lr):not(.flph),html.fl-light #vp .fllogo,html.fl-light #vp .mg-burger{color:#0A0C00!important}
 html.fl-light #vp .fllogo svg path,html.fl-light #vp #wm svg path{fill:#0A0C00}
 html.fl-light #vp #wm{color:#0A0C00}
@@ -109,12 +119,18 @@ html.fl-light #vp h1,html.fl-light #vp h2,html.fl-light #vp h3,html.fl-light #vp
 html.fl-light #vp .lr,html.fl-light #vp #audits .pt-run,html.fl-light #vp #services .svq,html.fl-light #vp #board .incta{color:#0A0C00!important}
 html.fl-light #vp .lr:hover,html.fl-light #vp #services .svq:hover{color:#fff!important}
 html.fl-light #vp .fln2 .lr.go{color:#fff!important}
+html.fl-light #vp .fd .sh,html.fl-light #vp .mfst,html.fl-light #vp .mhd{background-color:#E8E8E8!important}
 html.fl-light #vp .sfd.red,html.fl-light #vp .sfd.red *:not(input){color:#fff!important}
 html.fl-light #vp .sfd.red input{color:#fff!important;border-bottom-color:rgba(255,255,255,.85)!important}
 html.fl-light #vp .sfd.red .bud .budk{background:#fff!important;box-shadow:0 0 0 3px #FF0000!important}
 html.fl-light #vp .sfd.red .bud .budr{background:rgba(255,255,255,.45)!important}
 html.fl-light #vp .sta svg.ret circle:not([fill]),html.fl-light #vp .sta svg.ret path{stroke:#0A0C00!important}
 html.fl-light #vp #fno,html.fl-light #vp .flform .mono span{color:#0A0C00!important}
+html.fl-light #vp .rd,html.fl-light #vp .mono.rd,html.fl-light #vp .mst.rd,html.fl-light #vp .pt-kick{color:#FF0000!important}
+html.fl-light #vp .stamp{color:#FF0000!important;border-color:#FF0000!important}
+html.fl-light #vp .nt:not(.red){background-color:#FFFFFF!important;box-shadow:0 18px 40px -24px rgba(10,12,0,.35),inset 0 0 0 1px rgba(10,12,0,.08)!important}
+html.fl-light #wm,html.fl-light #wm svg,html.fl-light #wm *{color:#0A0C00!important;fill:#0A0C00!important;opacity:1}
+html.fl-light #vp .fln2>nav>a.mg-on{color:#fff!important}
 /* text size: inline sizes in the templates */
 html.fl-s1 #vp #hello h2[style]{font-size:calc(38px * 1.15)!important}
 html.fl-s2 #vp #hello h2[style]{font-size:calc(38px * 1.3)!important}

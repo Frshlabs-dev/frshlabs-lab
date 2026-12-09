@@ -839,7 +839,7 @@
 			c.checked = !!st[c.getAttribute('data-t')];
 		});
 		var tc = document.querySelector('meta[name="theme-color"]');
-		if (tc) tc.setAttribute('content', st.mode === 'light' ? '#F4F3EE' : '#0A0C00');
+		if (tc) tc.setAttribute('content', st.mode === 'light' ? '#FFFFFF' : '#0A0C00');
 		dispatchEvent(new Event('resize')); /* scenes re-measure for the new text size */
 	}
 	function open(on) {

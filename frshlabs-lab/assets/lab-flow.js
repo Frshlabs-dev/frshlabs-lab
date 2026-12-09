@@ -49,7 +49,7 @@
 				el.classList.toggle('th-dk', !lt);
 			});
 		}
-		if (navEl) navEl.style.setProperty('background-color', document.documentElement.classList.contains('fl-light') ? 'rgba(244,243,238,.96)' : 'rgba(' + c + ',.96)', 'important');
+		if (navEl) navEl.style.setProperty('background-color', document.documentElement.classList.contains('fl-light') ? 'rgba(255,255,255,.96)' : 'rgba(' + c + ',.96)', 'important');
 	}
 
 	if (reduce) {
@@ -514,7 +514,7 @@
 					});
 				sec.style.backgroundColor = 'rgb(' + m + ')';
 				vp.style.backgroundColor = 'rgb(' + m + ')';
-				if (navEl) navEl.style.setProperty('background-color', document.documentElement.classList.contains('fl-light') ? 'rgba(244,243,238,.96)' : 'rgba(' + m + ',.96)', 'important');
+				if (navEl) navEl.style.setProperty('background-color', document.documentElement.classList.contains('fl-light') ? 'rgba(255,255,255,.96)' : 'rgba(' + m + ',.96)', 'important');
 				var lt2 = (c > 0.5 ? tone(out.B) : tone(sec)) === 'lt';
 				[vp, document.documentElement].forEach(function (el) {
 					el.classList.toggle('th-lt', lt2);
@@ -1106,7 +1106,7 @@
 					: A.el
 				: null; /* tells the top-bar label which scene is on screen */
 		if (sr.top <= 57 && sr.bottom > 57) {
-			if (navEl) navEl.style.setProperty('background-color', document.documentElement.classList.contains('fl-light') ? 'rgba(244,243,238,.96)' : 'rgba(10,12,0,.96)', 'important');
+			if (navEl) navEl.style.setProperty('background-color', document.documentElement.classList.contains('fl-light') ? 'rgba(255,255,255,.96)' : 'rgba(10,12,0,.96)', 'important');
 			[vp, document.documentElement].forEach(function (el) {
 				el.classList.remove('th-lt');
 				el.classList.add('th-dk');
