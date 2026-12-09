@@ -155,7 +155,7 @@
 	/* ---------- hand-over between every section (same feel as Field report -> Declassified cases) ----------
 	   as a section ends, its headline dissolves upward word by word (last word first) and its blocks lift and fade;
 	   the next section's headline rises word by word and its blocks glide up into place. Scroll-tied both ways. */
-	var tSecs = ['#services', '#audits', '#s3', '#story', '#board', '#faq', '#hello'].map(function (q) { return $('#vp ' + q); }).filter(Boolean), tHeads = [];
+	var tSecs = ['#svcintro', '#services', '#audits', '#s3', '#story', '#board', '#faq', '#hello'].map(function (q) { return $('#vp ' + q); }).filter(Boolean), tHeads = [];
 	tSecs.forEach(function (sec) {
 		if (sec.id === 's3') return;
 		$$('h2', sec).forEach(function (h) {
@@ -337,6 +337,7 @@
 				if (sec.id === 'hello') { o.widget = w; o.head = []; } /* intake: the whole layout is the piece */
 				o.items = $$('.bc, .ftab, .nbd .nt, .wq, .wcall, .tq, .fst, .flform, .stn, .station, .pt-el', o.widget);
 			}
+			if (sec.id === 'svcintro' && o.widget) { o.fill = splitWords(o.widget); o.widget = null; } /* big-type statement: words fill in with scroll */
 			o.head.forEach(function (h) { $$('p', h).concat(h.tagName === 'P' ? [h] : []).forEach(function (pp) { if (!pp.querySelector('*')) o.words = o.words.concat(splitWords(pp)); }); });
 			scn.push(o);
 		});
@@ -356,9 +357,10 @@
 			else if (o.id === 's3') o.len = H * 5;
 			else {
 				o.inner.style.transform = '';
-				var h = o.inner.scrollHeight; o.fit = Math.min(1, (pinH - 8) / Math.max(1, h));
-				o.inner.style.transform = o.fit < 1 ? 'scale(' + o.fit.toFixed(4) + ')' : '';
-				o.len = H * .55;
+				var h = o.inner.scrollHeight, room = pinH - 8;
+				o.fit = h > room ? Math.max(.9, room / h) : 1; /* never shrink a scene past 90% */
+				o.over = Math.max(0, h * o.fit - room);          /* whatever still doesn't fit moves up inside the frame */
+				o.len = o.id === 'svcintro' ? H * 1.5 : H * .55 + o.over * 1.3;
 			}
 		});
 		var pos = 0; scn.forEach(function (o, i) { o.start = pos; pos += o.len + (i < scn.length - 1 ? stT : 0); });
@@ -374,6 +376,11 @@
 	}
 	function stScene(o, mode, x, H) { /* mode: 'hold' | 'out' | 'in' | 'off' */
 		var pinH = H - 56;
+		if (o.inner) { var ty = mode === 'hold' ? -x * (o.over || 0) : mode === 'out' ? -(o.over || 0) : 0; o.inner.style.transform = (ty ? 'translate3d(0,' + ty.toFixed(1) + 'px,0) ' : '') + (o.fit < 1 ? 'scale(' + o.fit.toFixed(4) + ')' : ''); }
+		if (o.fill) {
+			var NF = o.fill.length, fo = mode === 'out' ? cl(x / .55, 0, 1) : 0, fk = mode === 'hold' ? Math.round(cl(x / .85, 0, 1) * NF) : mode === 'out' ? NF : 0;
+			o.fill.forEach(function (w, j) { w.classList.toggle('on', j < fk); var q = cl((fo * (NF + 7) - (NF - 1 - j)) / 7, 0, 1); sty(w, q ? '0 ' + (-q * .9).toFixed(3) + 'em' : '', 1 - q); });
+		}
 		if (o.id === 's3') {
 			var d = mode === 'out' ? x : 0;
 			dclKw.forEach(function (wd, i) { var n = dclKw.length, q = cl((cl(d / .5, 0, 1) * (n + 3) - (n - 1 - i)) / 3, 0, 1); wd.style.translate = q ? '0 ' + (-q * 110).toFixed(1) + '%' : ''; });
@@ -424,7 +431,7 @@
 			var on = o === A || o === B;
 			o.el.classList.toggle('cur', on);
 			var mode = o === A ? (trans ? 'out' : 'hold') : (o === B ? 'in' : 'off');
-			if (mode !== 'off' || o._m !== 'off') stScene(o, mode, x, H);
+			if (mode !== 'off' || o._m !== 'off') stScene(o, mode, mode === 'hold' ? p : x, H);
 			o._m = mode;
 		});
 		window.FLSTAGE_CUR = sr.top <= 60 && sr.bottom > 60 ? ((B && x > .5) ? B.el : A.el) : null; /* tells the top-bar label which scene is on screen */

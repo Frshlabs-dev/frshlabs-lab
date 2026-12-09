@@ -12,10 +12,14 @@
 
 
 
+<section data-l="FL-02 · Active case files" id="svcintro" class="dk sp">
+<div class="mono rd">FL-02 · Active case files</div>
+<h2 class="h svh">Digital Marketing Agency Services</h2>
+<p class="m svp">As a top best digital marketing agency, we take the initiative to empower your brand through our digital marketing services. Our team implements digital marketing services and strategies that align with your brand's current goals and needs. We help solve digital marketing problems through innovative solutions from idea to launch. We consult you every step of the way in order to help you execute your marketing strategy.</p>
+</section>
+
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<h2 class="h h2">Digital Marketing Agency Services</h2>
-<p class="m" style="max-width:600px">As a top best digital marketing agency, we take the initiative to empower your brand through our digital marketing services. Our team implements digital marketing services and strategies that align with your brand's current goals and needs. We help solve digital marketing problems through innovative solutions from idea to launch. We consult you every step of the way in order to help you execute your marketing strategy.</p>
 <?php include FLAB_DIR . 'templates/services-folders.php'; ?>
 </section>
 
