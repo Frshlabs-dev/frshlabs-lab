@@ -1880,3 +1880,24 @@ html.flcur-on #vp .vxret{display:none}
 #flcur.hot .fc-xy{color:#FF0000}
 #flcur.down .fc-t{transform:scale(.8)}
 #flcur.hot.down .fc-r{transform:scale(.4)}
+/* v4.63 cursor: no ×400; X and Y read out on their own axes; colour-aware on red and light areas */
+#flcur .fc-m{display:none!important}
+#flcur{--fc-ink:#F4F3EE;--fc-hot:#FF0000;--fc-dim:rgba(244,243,238,.75)}
+#flcur.onred{--fc-ink:#fff;--fc-hot:#0A0C00;--fc-dim:rgba(255,255,255,.9)}
+#flcur.onlight{--fc-ink:#0A0C00;--fc-hot:#FF0000;--fc-dim:rgba(10,12,0,.7)}
+#flcur path{stroke:var(--fc-ink)}
+#flcur circle{fill:var(--fc-hot)}
+#flcur.hot path{stroke:var(--fc-hot)}
+#flcur .fc-t circle{stroke:var(--fc-hot)}
+#flcur .fc-t .t2{stroke:var(--fc-ink)}
+#flcur .fc-t .t4{fill:var(--fc-hot)}
+#flcur .fc-t path{stroke:var(--fc-hot)}
+#flcur .fc-ax{position:absolute;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.06em;line-height:1;color:var(--fc-dim);white-space:nowrap;transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),color .2s}
+#flcur .fc-x{left:20px;top:-12px}
+#flcur .fc-y{left:4px;top:-20px;transform:rotate(-90deg);transform-origin:0 100%}
+#flcur.big .fc-x{left:56px;top:-13px}
+#flcur.big .fc-y{left:4px;top:-56px}
+#flcur.big .fc-ax{color:var(--fc-hot)}
+#flcur.hot .fc-x{left:32px;top:-12px}
+#flcur.hot .fc-y{left:4px;top:-32px}
+#flcur.hot .fc-ax{color:var(--fc-hot)}

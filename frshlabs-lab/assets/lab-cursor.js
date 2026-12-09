@@ -8,11 +8,22 @@
 	var c = document.createElement('div'); c.id = 'flcur'; c.setAttribute('aria-hidden', 'true');
 	c.innerHTML = '<div class="fc-r">' + src.outerHTML + '</div>' +
 		'<svg class="fc-t" viewBox="-50 -50 100 100"><circle r="46" class="t1"/><circle r="31" class="t2"/><circle r="16" class="t3"/><circle r="5" class="t4"/><path d="M0 -50V-38M0 38V50M-50 0H-38M38 0H50"/></svg>' +
-		'<span class="fc-m"><b>×400</b><span class="fc-xy"></span></span>';
+		'<span class="fc-ax fc-x"></span><span class="fc-ax fc-y"></span>';
 	document.body.appendChild(c); document.documentElement.classList.add('flcur-on');
-	var xy = c.querySelector('.fc-xy'), pad = function (n) { return ('000' + Math.max(0, Math.round(n))).slice(-4); }, dev = document.getElementById('dev'), x = -200, y = -200, cx = x, cy = y, raf = 0, shown = false;
+	var ax = c.querySelector('.fc-x'), ay = c.querySelector('.fc-y'), lastT = null, pad = function (n) { return ('000' + Math.max(0, Math.round(n))).slice(-4); }, dev = document.getElementById('dev'), x = -200, y = -200, cx = x, cy = y, raf = 0, shown = false;
 	var HOT = 'a,button,label,select,summary,[role="button"],[role="switch"],.pt-el,.mg-t,.wcallb,.nt,.mrow,.sfd,canvas.wwave';
 	var TXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),textarea';
+	/* colour-aware: read the background under the pointer so the reticle stays visible on red and light surfaces */
+	function tone(el) {
+		for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+			var m = (getComputedStyle(n).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+			if (m.length >= 3 && (m[3] === undefined || m[3] > .5)) {
+				if (m[0] > 170 && m[1] < 90 && m[2] < 90) return 'red';
+				return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255 > .62 ? 'light' : 'dark';
+			}
+		}
+		return 'dark';
+	}
 	function tick() {
 		cx += (x - cx) * (reduce ? 1 : .35); cy += (y - cy) * (reduce ? 1 : .35);
 		c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
@@ -20,12 +31,13 @@
 	}
 	addEventListener('pointermove', function (e) {
 		if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-		x = e.clientX; y = e.clientY; xy.textContent = 'X' + pad(x) + ' · Y' + pad(y + (scrollY || 0));
+		x = e.clientX; y = e.clientY; ax.textContent = 'X ' + pad(x); ay.textContent = 'Y ' + pad(y + (scrollY || 0));
 		if (!shown) { shown = true; cx = x; cy = y; c.classList.add('on'); }
 		var t = e.target, big = false;
 		if (dev && t && t.closest) { var r = dev.getBoundingClientRect(); big = !t.closest('a,button,.flnav,.mega,.mscale') && y > r.top && y < r.bottom && y > 56 && !document.documentElement.classList.contains('mg-lock'); }
 		c.classList.toggle('big', big);
 		c.classList.toggle('hot', !big && !!(t && t.closest && t.closest(HOT)));
+		if (t !== lastT) { lastT = t; var k = tone(t); c.classList.toggle('onred', k === 'red'); c.classList.toggle('onlight', k === 'light'); }
 		c.classList.toggle('txt', !!(t && t.closest && t.closest(TXT)));
 		if (!raf) raf = requestAnimationFrame(tick);
 	}, { passive: true });
