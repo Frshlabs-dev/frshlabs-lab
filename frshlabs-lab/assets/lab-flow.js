@@ -158,7 +158,7 @@
 	var tSecs = ['#svcintro', '#services', '#audits', '#s3', '#faq', '#story', '#board', '#hello'].map(function (q) { return $('#vp ' + q); }).filter(Boolean), tHeads = [];
 	tSecs.forEach(function (sec) {
 		if (sec.id === 's3') return;
-		$$('h2', sec).forEach(function (h) {
+		$$('h1, h2', sec).forEach(function (h) {
 			if (h.closest('.sfd,.fp,.bc,.nt,.dclnext') || h.querySelector('*')) return;
 			h.classList.remove('fx-h', 'fx-in');
 			var tx = h.textContent, ws = []; h.textContent = '';

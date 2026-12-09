@@ -1414,8 +1414,8 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #s3 .dclwrap.on .dclnext .mrow{padding:9px 0}
 #vp #s3 .dclwrap.on .dclnext .mfst{margin-top:18px}
 /* v4.28 · hand-over between sections: headline words rise in / dissolve out */
-#vp h2.fx-tw .dw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-#vp h2.fx-tw .dwi{display:inline-block;will-change:transform}
+#vp .fx-tw .dw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+#vp .fx-tw .dwi{display:inline-block;will-change:transform}
 /* v4.29 · sections morph into each other on one screen */
 #vp section.fx-mo{border-top:0}
 /* v4.32 · full-screen stage: one dark frame, every scene fits the screen */
