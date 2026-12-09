@@ -14,6 +14,7 @@ $flab_mg = array(
 $flab_sp = flab_specimens();
 ?>
 <div class="mega" id="mega" role="region" aria-label="Services" hidden>
+<nav class="mg-links" aria-label="Pages"><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Blog</a><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a><a href="tel:<?php echo esc_attr( flab_tel() ); ?>"><?php echo esc_html( flab_opt( 'phone' ) ); ?></a></nav>
 <div class="mg-grid">
 <?php foreach ( $flab_mg as $i => $m ) : ?>
 <a class="mg-t mg-<?php echo esc_attr( $m[0] ); ?>" data-k="<?php echo esc_attr( $m[0] ); ?>" href="<?php echo esc_url( home_url( $m[3] ) ); ?>">

@@ -1819,3 +1819,22 @@ html.mg-lock,html.mg-lock body{overflow:hidden!important;overscroll-behavior:non
 #vp .mega{padding-top:10px}
 #vp .flnav .mg-x{padding:6px 11px;font-size:10px}
 #vp .flnav .mg-x[hidden]{display:none}
+/* v4.60 phones: Menu button opens the services menu plus the page links */
+#vp .mg-burger{display:none}
+#vp .mg-links{display:none}
+@media (max-width:760px){
+#vp .flnav .flph{display:none}
+#vp .flnav .mg-x{display:none!important}
+#vp .mg-burger{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(244,243,238,.3);color:#F4F3EE;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;position:relative}
+#vp .mg-burger i{position:absolute;left:12px;width:12px;height:1.5px;background:currentColor;transition:transform .25s}
+#vp .mg-burger i:first-child{top:calc(50% - 3px)}#vp .mg-burger i:nth-child(2){top:calc(50% + 2px)}
+#vp .mg-burger span{padding-left:18px}
+#vp .mg-burger.on{box-shadow:inset 0 0 0 1.5px #FF0000;color:#FF0000}
+#vp .mg-burger.on i:first-child{transform:translateY(2.5px) rotate(45deg)}#vp .mg-burger.on i:nth-child(2){transform:translateY(-2.5px) rotate(-45deg)}
+#vp .mg-links{display:flex;flex-wrap:wrap;gap:8px 20px;padding:6px 0 14px;border-bottom:1px solid rgba(244,243,238,.12);margin-bottom:4px}
+#vp .mg-links a{color:#F4F3EE;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.02em}
+#vp .mg-links a:last-child{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px;color:#FF0000;align-self:center}
+#vp .mg-t{min-height:0}
+#vp .mg-t .pt-img,#vp .mg-t .pt-live{width:42%;max-height:70%}
+#vp .mg-dm .mg-sy{font-size:44px}
+}
