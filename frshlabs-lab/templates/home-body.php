@@ -21,7 +21,7 @@
 
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<div class="svhd"><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="svlead">Leverage Your Brands Voice through our digital marketing agency services.</p><p class="m">Projecting your brand's voice through the competitive noise in your industry can be challenging when it comes to online digital marketing. We help implement and define your online digital marketing strategy by targeting your audience through emotive instances and experiences that generate brand engagement. We create and install multiple digital marketing touchpoints that provide insight when users interact with your brand.</p></div></div>
+<div class="svhd"><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="m">As a top best digital marketing agency, we take the initiative to empower your brand through our digital marketing services. Our team implements digital marketing services and strategies that align with your brand's current goals and needs. We help solve digital marketing problems through innovative solutions from idea to launch. We consult you every step of the way in order to help you execute your marketing strategy.</p></div></div>
 <?php include FLAB_DIR . 'templates/services-folders.php'; ?>
 </section>
 
