@@ -1573,3 +1573,20 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svl{font-size:clamp(18px,1.8vw,30px)}
 #vp #services .svb{font-size:12.5px;max-width:100ch}
 #vp #services .svhd{margin-bottom:clamp(26px,4.5vh,48px)}
+/* v4.39 FAQ: tape deck as a full-width strip on top, call log in two columns under it */
+@media (min-width:861px){
+#vp .wtap{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:clamp(18px,3vh,30px)}
+#vp .wdeck{position:relative;top:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "reels wave ctl" "reels time auto";column-gap:clamp(20px,2.6vw,40px);row-gap:6px;align-items:center;padding:16px 22px}
+#vp .wdeck .wtop{grid-area:top}
+#vp .wdeck .wreels{grid-area:reels;margin:0;height:64px}
+#vp .wdeck .reel{width:64px;height:64px}
+#vp .wdeck .wtape{flex-basis:46px}
+#vp .wdeck .wwave{grid-area:wave;height:56px}
+#vp .wdeck .wtime{grid-area:time;margin:0}
+#vp .wdeck .wctl{grid-area:ctl;margin:0;display:flex;align-items:center;gap:12px}
+#vp .wdeck .wauto{grid-area:auto;margin:0;justify-self:center}
+#vp .wlog{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+#vp .wlog .wyou{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#vp .wlog .wyou .wn{grid-column:1/-1}
+#vp .wlog .wyou .lr{grid-column:2;grid-row:2;justify-self:end}
+}
