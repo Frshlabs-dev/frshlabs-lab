@@ -26,4 +26,5 @@ $flab_sp = flab_specimens();
 <?php endforeach; ?>
 <a class="mg-t mg-test" href="<?php echo esc_url( home_url( '/#audits' ) ); ?>" data-test="1"><span class="mg-top"><span class="mg-n">00</span></span><span class="mg-bd"><span class="mg-nm">Not sure what you need?</span><span class="mg-d">Run the free lab test on your website and see which services would help most.</span></span><span class="mg-go"><i aria-hidden="true"></i>Free lab test</span></a>
 </div>
+<div class="mg-dock"><a class="mg-dtest" href="<?php echo esc_url( home_url( '/#audits' ) ); ?>" data-test="1"><b>Not sure what you need?</b><span>Free lab test</span></a><a class="mg-dph" href="tel:<?php echo esc_attr( flab_tel() ); ?>"><?php echo esc_html( flab_opt( 'phone' ) ); ?></a></div>
 </div>

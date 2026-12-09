@@ -2012,3 +2012,62 @@ html.th-lt #vp .fln2{--nk:#0A0C00;--pp:#F4F3EE;background:var(--pp)!important}
 #vp .fln2 .mg-burger span{padding-left:20px}
 #vp .fln2 .mg-burger.on{box-shadow:none!important;color:var(--pp)!important}
 #vp .fln2 .mg-burger.on::before{transform:none}
+/* v4.77 (decision 298): nav ruler removed; the left-edge ruler is the one fixed tracker, red ticks fill down as you scroll */
+#vp .fln2 .flrul{display:none!important}
+#vp section.pc::before,#vp section.sp::before,#vp #flstage .stpin::before{display:none!important}
+#flvr{--rk:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 8px) left top/6px 100% no-repeat,repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 40px) left top/14px 100% no-repeat;position:fixed;left:0;top:50px;bottom:0;width:14px;z-index:28;pointer-events:none;color:#F4F3EE}
+html.th-lt #flvr{color:#0A0C00}
+#flvr::before{content:"";position:absolute;inset:0;background:var(--rk);opacity:.35}
+#flvr i{position:absolute;left:0;top:0;width:14px;height:0;overflow:hidden;color:#FF0000;transition:height .15s linear}
+#flvr i::before{content:"";position:absolute;left:0;top:0;width:14px;height:100vh;background:var(--rk)}
+#flvr i::after{content:"";position:absolute;left:0;bottom:0;width:14px;height:1px;background:#FF0000}
+html.mg-lock #flvr{opacity:0}
+/* touch screens: no sticky hover fills in the nav (fixes the blank Menu cell) */
+@media (hover:none){
+#vp .fln2>nav>a:not(.mg-on):hover::before,#vp .fln2>nav>button:not(.on):hover::before{transform:translateY(101%)!important}
+#vp .fln2>nav>a:not(.mg-on):not(.lr):not(.flph):hover,#vp .fln2>nav>button:not(.on):hover{color:var(--nk)!important}
+#vp .fln2>nav>a.lr:hover{color:#F4F3EE!important}
+}
+/* phone menu: page links as ruled cells, phone and "Not sure what you need?" docked at the bottom */
+#vp .mg-dock{display:none}
+@media (max-width:760px){
+#vp .mega{padding:0!important;gap:0!important;overflow:hidden!important;display:flex}
+#vp .mega:not([hidden]){display:flex}
+#vp .mg-links{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;padding:0!important;margin:0!important;border-bottom:1px solid rgba(244,243,238,.18)!important;flex:none}
+#vp .mg-links a{position:relative;z-index:0;overflow:hidden;display:flex;align-items:center;justify-content:center;height:52px;font-family:'IBM Plex Mono',monospace!important;font-size:12px!important;font-weight:500!important;letter-spacing:.04em!important;color:#F4F3EE!important;border-left:1px solid rgba(244,243,238,.18)}
+#vp .mg-links a:first-child{border-left:0}
+#vp .mg-links a:last-child{display:none!important}
+#vp .mg-links a:active{background:#F4F3EE;color:#0A0C00!important}
+#vp .mg-grid{flex:1 1 auto!important;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px var(--gut,16px) 18px}
+#vp .mg-grid .mg-test{display:none!important}
+#vp .mg-dock{display:grid;flex:none;grid-template-columns:1.5fr 1fr;border-top:1px solid rgba(244,243,238,.18);background:#0A0C00;padding-bottom:env(safe-area-inset-bottom)}
+#vp .mg-dock a{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:62px;padding:10px 16px;text-decoration:none;font-family:'IBM Plex Mono',monospace}
+#vp .mg-dtest{background:#FF0000;color:#F4F3EE}
+#vp .mg-dtest b{font-size:13px;font-weight:700;letter-spacing:-.01em}
+#vp .mg-dtest span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+#vp .mg-dph{align-items:center;color:#FF0000;font-size:13px;font-weight:500;border-left:1px solid rgba(244,243,238,.18)}
+#vp .mg-dtest:active{background:#F4F3EE;color:#0A0C00}
+#vp .mg-dph:active{background:#FF0000;color:#F4F3EE}
+}
+@media (max-width:760px){
+#vp .mg-grid{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:auto!important;align-content:start;height:auto!important;gap:10px!important}
+#vp .mg-grid .mg-t{min-height:auto!important;height:auto!important;grid-column:auto!important;grid-row:auto!important}
+}
+@media (max-width:760px){
+#vp .mega{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#vp .mg-grid{flex:none!important;overflow:visible!important}
+#vp .mg-links{position:sticky;top:0;z-index:3;background:#0A0C00}
+#vp .mg-dock{position:sticky;bottom:0;z-index:3;margin-top:auto}
+}
+/* v4.78 desktop services menu: edge to edge, ruled cells like the nav (decision 299) */
+@media (min-width:761px){
+#vp .mega{padding:0!important;background:#0A0C00!important}
+#vp .mg-grid{gap:1px!important;background:rgba(244,243,238,.16);border-top:1px solid rgba(244,243,238,.16)}
+#vp .mg-grid .mg-t{border:0!important;border-radius:0!important;background:#0A0C00}
+#vp .mg-grid .mg-t:hover{background:#12140A}
+#vp .mg-grid .mg-test,#vp .mg-grid .mg-test:hover{background:#FF0000}
+}
+/* no jump when the menu opens: keep the scrollbar's space, and the phone and Close cells share one size */
+html{scrollbar-gutter:stable}
+#vp .fln2>nav>a.flph,#vp .fln2>nav>button.mg-x{width:180px;justify-content:center;box-sizing:border-box}
+html.mg-lock #vp .fln2>nav>a.flph{display:none!important}
