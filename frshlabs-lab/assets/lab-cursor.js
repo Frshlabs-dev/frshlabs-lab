@@ -11,12 +11,12 @@
 		return matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('fl-rm');
 	};
 
-	var MAP = 'float map(vec3 p){float ix=cap(p,vec3(0.2,0.3,-0.06),vec3(-0.45,0.38,-0.04),0.17,0.145);ix=smin(ix,cap(p,vec3(-0.45,0.38,-0.04),vec3(-1.1,0.4,-0.02),0.145,0.13),0.04);ix=smin(ix,cap(p,vec3(-1.1,0.4,-0.02),vec3(-1.7,0.41,0.),0.13,0.12),0.04);ix=smin(ix,cap(p,vec3(-1.7,0.41,0.),vec3(-2.16,0.4,0.),0.12,0.11),0.04);float th=cap(p,vec3(0.35,0.,0.06),vec3(-0.3,0.06,0.18),0.24,0.22);th=smin(th,cap(p,vec3(-0.3,0.06,0.18),vec3(-0.9,0.13,0.22),0.22,0.19),0.04);th=smin(th,cap(p,vec3(-0.9,0.13,0.22),vec3(-1.08,0.14,0.2),0.19,0.16),0.04);float mi=cap(p,vec3(0.25,-0.32,-0.04),vec3(-0.82,-0.3,0.),0.25,0.24);mi=smin(mi,cap(p,vec3(-0.82,-0.3,0.),vec3(-0.94,-0.3,0.14),0.24,0.22),0.05);mi=smin(mi,cap(p,vec3(-0.94,-0.3,0.14),vec3(-0.8,-0.28,0.24),0.22,0.19),0.05);float ri=cap(p,vec3(0.25,-0.62,-0.06),vec3(-0.72,-0.61,-0.02),0.22,0.22);ri=smin(ri,cap(p,vec3(-0.72,-0.61,-0.02),vec3(-0.82,-0.61,0.12),0.22,0.2),0.05);ri=smin(ri,cap(p,vec3(-0.82,-0.61,0.12),vec3(-0.7,-0.59,0.2),0.2,0.17),0.05);float pi=cap(p,vec3(0.25,-0.86,-0.08),vec3(-0.4,-0.86,-0.06),0.18,0.18);pi=smin(pi,cap(p,vec3(-0.4,-0.86,-0.06),vec3(-0.5,-0.86,0.06),0.18,0.16),0.05);pi=smin(pi,cap(p,vec3(-0.5,-0.86,0.06),vec3(-0.4,-0.84,0.12),0.16,0.14),0.05);float pa=ell(p,vec3(0.45,-0.25,-0.08),vec3(.6,.7,.36));float d=smin(smin(smin(smin(ix,th,.06),mi,.05),ri,.06),pi,.06);d=smin(d,pa,.1);d=smin(d,cap(p,vec3(0.9,-0.32,-0.08),vec3(1.8,-0.44,-0.08),.6,.6),.12);return max(d,dot(p-vec3(1.82,-0.38,-0.08),vec3(.996,-.09,0.)));}';
+	var MAP = 'float map(vec3 p){float ix=cap(p,vec3(0.2,0.3,-0.08),vec3(-0.45,0.36,-0.05),0.21,0.17);ix=smin(ix,cap(p,vec3(-0.45,0.36,-0.05),vec3(-1.1,0.39,-0.02),0.17,0.15),0.05);ix=smin(ix,cap(p,vec3(-1.1,0.39,-0.02),vec3(-1.7,0.4,0.0),0.15,0.14),0.05);ix=smin(ix,cap(p,vec3(-1.7,0.4,0.0),vec3(-2.16,0.39,0.0),0.14,0.125),0.05);float th=cap(p,vec3(0.38,-0.02,0.04),vec3(-0.25,0.05,0.18),0.28,0.25);th=smin(th,cap(p,vec3(-0.25,0.05,0.18),vec3(-0.85,0.12,0.23),0.25,0.22),0.05);th=smin(th,cap(p,vec3(-0.85,0.12,0.23),vec3(-1.06,0.13,0.21),0.22,0.18),0.05);float mi=cap(p,vec3(0.28,-0.32,-0.06),vec3(-0.8,-0.3,-0.02),0.28,0.27);mi=smin(mi,cap(p,vec3(-0.8,-0.3,-0.02),vec3(-0.96,-0.3,0.14),0.27,0.25),0.06);mi=smin(mi,cap(p,vec3(-0.96,-0.3,0.14),vec3(-0.8,-0.28,0.26),0.25,0.21),0.06);float ri=cap(p,vec3(0.28,-0.6,-0.08),vec3(-0.72,-0.6,-0.04),0.25,0.25);ri=smin(ri,cap(p,vec3(-0.72,-0.6,-0.04),vec3(-0.86,-0.6,0.12),0.25,0.23),0.06);ri=smin(ri,cap(p,vec3(-0.86,-0.6,0.12),vec3(-0.7,-0.58,0.22),0.23,0.19),0.06);float pi=cap(p,vec3(0.26,-0.85,-0.1),vec3(-0.42,-0.86,-0.08),0.21,0.21);pi=smin(pi,cap(p,vec3(-0.42,-0.86,-0.08),vec3(-0.54,-0.86,0.06),0.21,0.19),0.06);pi=smin(pi,cap(p,vec3(-0.54,-0.86,0.06),vec3(-0.42,-0.84,0.14),0.19,0.16),0.06);float pa=ell(p,vec3(0.48,-0.26,-0.1),vec3(0.62,0.72,0.4));float d=smin(smin(smin(smin(ix,th,0.08),mi,0.08),ri,0.09),pi,0.09);d=smin(d,pa,0.12);d=smin(d,length(p-vec3(0.1,0.28,-0.2))-0.17,0.07);d=smin(d,length(p-vec3(0.14,-0.3,-0.22))-0.19,0.07);d=smin(d,length(p-vec3(0.14,-0.59,-0.22))-0.18,0.07);d=smin(d,length(p-vec3(0.12,-0.85,-0.2))-0.16,0.07);d=smin(d,length(p-vec3(-0.9,-0.3,0.04))-0.27,0.06);d=smin(d,length(p-vec3(-0.8,-0.6,0.04))-0.24,0.06);d=smin(d,length(p-vec3(-0.5,-0.86,0.04))-0.2,0.06);d=smin(d,cap(p,vec3(0.9,-0.32,-0.1),vec3(1.8,-0.44,-0.1),0.62,0.62),0.14);return max(d,dot(p-vec3(1.82,-0.38,-0.1),vec3(0.996,-0.09,0.0)));}';
 	var SZ = 150, /* css px of the 3D canvas */
 		DUR = 560,
 		QS = [0, 0, -0.358368, 0.93358], /* side-on, as the cursor points */
-		QF = [0.444997, 0.444997, -0.549525, 0.549525], /* fist facing the screen, finger at you */
-		TIP = [-2.27, 0.4, 0],
+		QF = [-0.557208, 0.557208, 0.435338, 0.435338], /* back of the fist facing the screen, finger at you */
+		TIP = [-2.285, 0.39, 0],
 		CAM = 13,
 		FOC = 2.6;
 
@@ -35,7 +35,7 @@
 		' for(int i=0;i<120;i++){q=MT*(ro+rd*d0-off);float h=map(q)*.9;mind=min(mind,h);if(h<.001){hit=true;break;}d0+=h;if(d0>26.)break;}',
 		' if(hit){vec3 nl=nor(q);vec3 n=normalize(MM*nl);',
 		'  vec3 tx=texture2D(TX,clamp(vec2((q.x*100.+230.)/423.,(-q.y*100.+60.)/166.),0.,1.)).rgb;',
-		'  float w=clamp(abs(nl.z)*1.6-.25,0.,1.);vec3 pr=vec3(.93,.935,.94)*sh(n);vec3 rl=clamp(tx*sh(n)/sh(nl),0.,1.);',
+		'  float w=clamp(abs(nl.z)*2.2-.9,0.,1.);vec3 pr=vec3(.93,.935,.94)*sh(n);vec3 rl=clamp(tx*sh(n)/sh(nl),0.,1.);',
 		'  vec3 c=mix(pr,rl,w);float fr=pow(1.-clamp(dot(n,-rd),0.,1.),3.);c*=1.-.25*fr;gl_FragColor=vec4(c,1.);}',
 		' else{float e=clamp((.015-mind)/.015,0.,1.)*.7;gl_FragColor=vec4(vec3(.45)*e,e);}}',
 	].join('\n').replace('MAPSRC', MAP);

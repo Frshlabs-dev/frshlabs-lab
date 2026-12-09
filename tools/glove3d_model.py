@@ -11,17 +11,22 @@ def chain(p,pts,rs,k=.02):
         c=cap(p,V(*pts[i]),V(*pts[i+1]),rs[i]/100,rs[i+1]/100); d=c if d is None else smin(d,c,k)
     return d
 def MAP(p):
-    ix=chain(p,[(250,30,-6),(185,22,-4),(120,20,-2),(60,19,0),(14,20,0)],[17,14.5,13,12,11],.04)
-    th=chain(p,[(265,60,6),(200,54,18),(140,47,22),(122,46,20)],[24,22,19,16],.04)
-    mid=chain(p,[(255,92,-4),(148,90,0),(136,90,14),(150,88,24)],[25,24,22,19],.05)
-    rin=chain(p,[(255,122,-6),(158,121,-2),(148,121,12),(160,119,20)],[22,22,20,17],.05)
-    pin=chain(p,[(255,146,-8),(190,146,-6),(180,146,6),(190,144,12)],[18,18,16,14],.05)
-    palm=ell(p,V(275,85,-8),(.6,.7,.36))
-    d=smin(smin(smin(smin(ix,th,.06),mid,.05),rin,.06),pin,.06)
-    d=smin(d,palm,.1)
-    cuff=cap(p,V(320,92,-8),V(410,104,-8),.6,.6)
-    d=smin(d,cuff,.12)
-    n=np.array([.996,-.09,0.]);o=np.array(V(412,98,-8))
+    ix=chain(p,[(250,30,-8),(185,24,-5),(120,21,-2),(60,20,0),(14,21,0)],[21,17,15,14,12.5],.05)
+    th=chain(p,[(268,62,4),(205,55,18),(145,48,23),(124,47,21)],[28,25,22,18],.05)
+    mid=chain(p,[(258,92,-6),(150,90,-2),(134,90,14),(150,88,26)],[28,27,25,21],.06)
+    rin=chain(p,[(258,120,-8),(158,120,-4),(144,120,12),(160,118,22)],[25,25,23,19],.06)
+    pin=chain(p,[(256,145,-10),(188,146,-8),(176,146,6),(188,144,14)],[21,21,19,16],.06)
+    palm=ell(p,V(278,86,-10),(.62,.72,.4))
+    d=smin(smin(smin(smin(ix,th,.08),mid,.08),rin,.09),pin,.09)
+    d=smin(d,palm,.12)
+    # knuckles on the back of the hand and the bent knuckles of the fist
+    for (u,v,dd,r) in ((240,32,-20,.17),(244,90,-22,.19),(244,119,-22,.18),(242,145,-20,.16)):
+        d=smin(d,np.linalg.norm(p-np.array(V(u,v,dd)),axis=1)-r,.07)
+    for (u,v,r) in ((140,90,.27),(150,120,.24),(180,146,.2)):
+        d=smin(d,np.linalg.norm(p-np.array(V(u,v,4)),axis=1)-r,.06)
+    cuff=cap(p,V(320,92,-10),V(410,104,-10),.62,.62)
+    d=smin(d,cuff,.14)
+    n=np.array([.996,-.09,0.]);o=np.array(V(412,98,-10))
     return np.maximum(d,(p-o)@n)
 def render(M,PR=0,N=260):
     old=sdf.MAP; sdf.MAP=MAP
@@ -74,7 +79,7 @@ def rtex(M,PR=0,N=260,dist=9.,foc=2.6):
         # procedural latex shade (world light) and the same in the reference pose (local normal) -> relight ratio
         def sh(nn):return .42+.58*np.clip(nn@L*.6+.4,0,1)
         tex=texs(q)
-        w=np.clip(np.abs(nl[:,2])*1.6-.25,0,1)[:,None]   # how well the side photo covers this surface
+        w=np.clip(np.abs(nl[:,2])*2.2-.9,0,1)[:,None]   # how well the side photo covers this surface
         proc=np.array([.93,.935,.94])*sh(n)[:,None]
         relit=np.clip(tex*(sh(n)/sh(nl))[:,None],0,1)
         c=relit*w+proc*(1-w)
