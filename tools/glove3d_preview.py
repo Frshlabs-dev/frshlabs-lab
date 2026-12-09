@@ -29,7 +29,7 @@ def render(T,PR=0,N=260,out=None,M=None):
         M=rz(tilt)@ry(yaw)@rx(pit)@rz(roll)
     Mt=M.T
     ys,xs=np.mgrid[0:N,0:N];uv=np.stack([(xs-N/2)/N,-(ys-N/2)/N],-1).reshape(-1,2)
-    ro=np.array([0,0,7.0]);rd=np.c_[uv,np.full(len(uv),-2.4)];rd/=np.linalg.norm(rd,axis=1,keepdims=True)
+    ro=np.array([0,0,9.0]);rd=np.c_[uv,np.full(len(uv),-2.6)];rd/=np.linalg.norm(rd,axis=1,keepdims=True)
     off=np.array([0,0,-PR*.35]);sh=np.array([0,.0,0])
     d0=np.zeros(len(rd));hit=np.zeros(len(rd),bool);mind=np.full(len(rd),9.)
     act=np.ones(len(rd),bool)

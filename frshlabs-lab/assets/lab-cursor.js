@@ -11,37 +11,34 @@
 		return matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('fl-rm');
 	};
 
+	var MAP = 'float map(vec3 p){float ix=cap(p,vec3(0.2,0.3,-0.06),vec3(-0.45,0.38,-0.04),0.17,0.145);ix=smin(ix,cap(p,vec3(-0.45,0.38,-0.04),vec3(-1.1,0.4,-0.02),0.145,0.13),0.04);ix=smin(ix,cap(p,vec3(-1.1,0.4,-0.02),vec3(-1.7,0.41,0.),0.13,0.12),0.04);ix=smin(ix,cap(p,vec3(-1.7,0.41,0.),vec3(-2.16,0.4,0.),0.12,0.11),0.04);float th=cap(p,vec3(0.35,0.,0.06),vec3(-0.3,0.06,0.18),0.24,0.22);th=smin(th,cap(p,vec3(-0.3,0.06,0.18),vec3(-0.9,0.13,0.22),0.22,0.19),0.04);th=smin(th,cap(p,vec3(-0.9,0.13,0.22),vec3(-1.08,0.14,0.2),0.19,0.16),0.04);float mi=cap(p,vec3(0.25,-0.32,-0.04),vec3(-0.82,-0.3,0.),0.25,0.24);mi=smin(mi,cap(p,vec3(-0.82,-0.3,0.),vec3(-0.94,-0.3,0.14),0.24,0.22),0.05);mi=smin(mi,cap(p,vec3(-0.94,-0.3,0.14),vec3(-0.8,-0.28,0.24),0.22,0.19),0.05);float ri=cap(p,vec3(0.25,-0.62,-0.06),vec3(-0.72,-0.61,-0.02),0.22,0.22);ri=smin(ri,cap(p,vec3(-0.72,-0.61,-0.02),vec3(-0.82,-0.61,0.12),0.22,0.2),0.05);ri=smin(ri,cap(p,vec3(-0.82,-0.61,0.12),vec3(-0.7,-0.59,0.2),0.2,0.17),0.05);float pi=cap(p,vec3(0.25,-0.86,-0.08),vec3(-0.4,-0.86,-0.06),0.18,0.18);pi=smin(pi,cap(p,vec3(-0.4,-0.86,-0.06),vec3(-0.5,-0.86,0.06),0.18,0.16),0.05);pi=smin(pi,cap(p,vec3(-0.5,-0.86,0.06),vec3(-0.4,-0.84,0.12),0.16,0.14),0.05);float pa=ell(p,vec3(0.45,-0.25,-0.08),vec3(.6,.7,.36));float d=smin(smin(smin(smin(ix,th,.06),mi,.05),ri,.06),pi,.06);d=smin(d,pa,.1);d=smin(d,cap(p,vec3(0.9,-0.32,-0.08),vec3(1.8,-0.44,-0.08),.6,.6),.12);return max(d,dot(p-vec3(1.82,-0.38,-0.08),vec3(.996,-.09,0.)));}';
 	var SZ = 150, /* css px of the 3D canvas */
-		DUR = 520,
-		QS = [0.640856, 0.298836, -0.298836, -0.640856], /* side-on, as the cursor points */
-		QF = [0.052137, 0.087036, -0.004561, -0.994829], /* facing the screen */
-		TIP = [0.31, 0, 1.36];
+		DUR = 560,
+		QS = [0, 0, -0.358368, 0.93358], /* side-on, as the cursor points */
+		QF = [0.444997, 0.444997, -0.549525, 0.549525], /* fist facing the screen, finger at you */
+		TIP = [-2.27, 0.4, 0],
+		CAM = 13,
+		FOC = 2.6;
 
+	/* the glove is modelled on the supplied flat pointing glove (same proportions) and wears its real
+	   surface: the photo is projected on from the side and relit as the hand turns */
 	var FS = [
-		'precision highp float;uniform vec2 R;uniform mat3 MT;uniform mat3 MM;uniform float PR;',
+		'precision highp float;uniform vec2 R;uniform mat3 MT;uniform mat3 MM;uniform float PR;uniform sampler2D TX;',
 		'float cap(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(ra,rb,h);}',
 		'float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
-		'float rbox(vec3 p,vec3 b,float r){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}',
-		'float fing(vec3 p,float x,float k){vec3 a=vec3(x,0.,.34),b=vec3(x,-.02,.66),c=vec3(x,-.30,.74),d=vec3(x,-.44,.52);float r=.105*k;',
-		' float f=cap(p,a,b,r,r*.97);f=smin(f,cap(p,b,c,r*.97,r*.93),.03);return smin(f,cap(p,c,d,r*.93,r*.9),.03);}',
-		'float map(vec3 p){p.x=-p.x;',
-		' float palm=rbox(p-vec3(-.02,-.13,.06),vec3(.29,.09,.2),.2);',
-		' float ix=cap(p,vec3(-.30,0.,.32),vec3(-.31,.03,.78),.105,.1);ix=smin(ix,cap(p,vec3(-.31,.03,.78),vec3(-.31,.02,1.08),.1,.093),.02);ix=smin(ix,cap(p,vec3(-.31,.02,1.08),vec3(-.31,0.,1.28),.093,.085),.02);',
-		' float d=smin(palm,ix,.09);d=smin(d,fing(p,-.08,1.),.05);d=smin(d,fing(p,.13,.98),.05);d=smin(d,fing(p,.31,.9),.05);',
-		' float th=cap(p,vec3(-.38,-.2,-.05),vec3(-.47,-.3,.3),.14,.115);th=smin(th,cap(p,vec3(-.47,-.3,.3),vec3(-.24,-.4,.55),.115,.1),.03);d=smin(d,th,.07);',
-		' float wr=cap(p,vec3(0.,-.12,-.1),vec3(.03,-.12,-.95),.27,.31);d=smin(d,wr,.12);',
-		' float rim=cap(p,vec3(.03,-.12,-.9),vec3(.03,-.12,-.95),.33,.335);d=smin(d,rim,.04);',
-		' return max(d,-(p.z+.95));}',
+		'float ell(vec3 p,vec3 c,vec3 r){vec3 q=(p-c)/r;float k0=length(q),k1=length(q/r);return k0*(k0-1.)/max(k1,1e-6);}',
+		'MAPSRC',
 		'vec3 nor(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}',
-		'void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0.,0.,7.),rd=normalize(vec3(uv,-2.4));vec3 off=vec3(0.,0.,-PR*.35);',
+		'float sh(vec3 n){vec3 L=normalize(vec3(-.45,.6,.65));return .42+.58*clamp(dot(n,L)*.6+.4,0.,1.);}',
+		'void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0.,0.,13.),rd=normalize(vec3(uv,-2.6));vec3 off=vec3(0.,0.,-PR*.35);',
 		' float d0=0.,mind=9.;bool hit=false;vec3 q;',
-		' for(int i=0;i<110;i++){q=MT*(ro+rd*d0-off);float h=map(q)*.9;mind=min(mind,h);if(h<.001){hit=true;break;}d0+=h;if(d0>9.)break;}',
-		' if(hit){vec3 nl=nor(q);vec3 n=normalize(MM*nl);vec3 L=normalize(vec3(-.5,.6,.65)),V=-rd,H=normalize(L+V);',
-		'  float dif=clamp(dot(n,L)*.6+.4,0.,1.);float sp=pow(clamp(dot(n,H),0.,1.),36.);float fr=pow(1.-clamp(dot(n,V),0.,1.),2.5);',
-		'  float o=0.,s=1.;for(int k=1;k<6;k++){float hk=.03*float(k);o+=(hk-map(q+nl*hk))*s;s*=.7;}o=clamp(1.-2.2*o,0.,1.);',
-		'  vec3 c=vec3(.95,.955,.96)*(.36+.66*dif)*(.55+.45*o)+.28*sp-.16*fr;gl_FragColor=vec4(clamp(c,0.,1.),1.);}',
-		' else{float e=clamp((.02-mind)/.02,0.,1.)*.6;gl_FragColor=vec4(vec3(.42)*e,e);}}',
-	].join('\n');
+		' for(int i=0;i<120;i++){q=MT*(ro+rd*d0-off);float h=map(q)*.9;mind=min(mind,h);if(h<.001){hit=true;break;}d0+=h;if(d0>26.)break;}',
+		' if(hit){vec3 nl=nor(q);vec3 n=normalize(MM*nl);',
+		'  vec3 tx=texture2D(TX,clamp(vec2((q.x*100.+230.)/423.,(-q.y*100.+60.)/166.),0.,1.)).rgb;',
+		'  float w=clamp(abs(nl.z)*1.6-.25,0.,1.);vec3 pr=vec3(.93,.935,.94)*sh(n);vec3 rl=clamp(tx*sh(n)/sh(nl),0.,1.);',
+		'  vec3 c=mix(pr,rl,w);float fr=pow(1.-clamp(dot(n,-rd),0.,1.),3.);c*=1.-.25*fr;gl_FragColor=vec4(c,1.);}',
+		' else{float e=clamp((.015-mind)/.015,0.,1.)*.7;gl_FragColor=vec4(vec3(.45)*e,e);}}',
+	].join('\n').replace('MAPSRC', MAP);
 
 	function q2m(q) {
 		var x = q[0], y = q[1], z = q[2], w = q[3];
@@ -61,6 +58,7 @@
 		return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 	}
 
+	var texReady = false;
 	var g = null, im = null, cv = null, gl = null, U = {}, raf = 0, t0 = 0, px = 0, py = 0, mode = '';
 	function make() {
 		g = document.createElement('div');
@@ -100,11 +98,26 @@
 				var lp = gl.getAttribLocation(pr, 'p');
 				gl.enableVertexAttribArray(lp);
 				gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-				['R', 'MT', 'MM', 'PR'].forEach(function (k) {
+				['R', 'MT', 'MM', 'PR', 'TX'].forEach(function (k) {
 					U[k] = gl.getUniformLocation(pr, k);
 				});
 				gl.viewport(0, 0, cv.width, cv.height);
 				gl.uniform2f(U.R, cv.width, cv.height);
+				texReady = false;
+				var F = window.FLAB || {},
+					tim = new Image();
+				tim.onload = function () {
+					var tx = gl.createTexture();
+					gl.bindTexture(gl.TEXTURE_2D, tx);
+					gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tim);
+					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+					gl.uniform1i(U.TX, 0);
+					texReady = true;
+				};
+				if (F.glove) tim.src = F.glove;
 			}
 		}
 	}
@@ -122,7 +135,7 @@
 				return M[r][0] * TIP[0] + M[r][1] * TIP[1] + M[r][2] * TIP[2];
 			}),
 			pz = w[2] - press * 0.35,
-			k = 2.4 / (7 - pz),
+			k = FOC / (CAM - pz),
 			sx = (w[0] * k + 0.5) * SZ,
 			sy = (0.5 - w[1] * k) * SZ;
 		cv.style.transform = 'translate(' + (px - sx) + 'px,' + (py - sy) + 'px)';
@@ -138,6 +151,9 @@
 			if (e >= 200 && !g.classList.contains('pg')) g.classList.add('pg');
 		} else t = 1 - (e - 300) / 220;
 		draw3d(t, press);
+		var f = t < 0.35 ? t / 0.35 : 1;
+		im.style.opacity = 1 - f;
+		cv.style.opacity = f; /* the real glove hands over to the 3D one, and back */
 		raf = requestAnimationFrame(tick);
 	}
 	function end() {
@@ -161,15 +177,17 @@
 			if (!g) make();
 			end();
 			place(e);
+			im.src = m[1];
+			im.style.opacity = 1;
 			void g.offsetWidth;
 			root.classList.add('flcur-press');
-			if (gl) {
+			if (gl && texReady) {
 				g.className = 'd3';
 				t0 = performance.now();
+				cv.style.opacity = 0;
 				draw3d(0, 0);
 				raf = requestAnimationFrame(tick);
 			} else {
-				im.src = m[1];
 				g.className = 'd2 go';
 				clearTimeout(raf);
 				raf = setTimeout(end, 600);
@@ -180,6 +198,7 @@
 	addEventListener(
 		'pointermove',
 		function (e) {
+			if (!g && e.pointerType === 'mouse' && !still()) make(); /* warm up the 3D glove before the first click */
 			if (g && root.classList.contains('flcur-press')) place(e);
 		},
 		{ passive: true },

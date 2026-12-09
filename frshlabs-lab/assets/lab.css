@@ -2003,7 +2003,7 @@ html.flcur-press #flglove{display:block}
 :root.flcur-on.flcur-press,:root.flcur-on.flcur-press *{cursor:none!important}
 #flglove canvas,#flglove img{position:absolute;left:0;top:0;display:none}
 #flglove.d3 canvas{display:block;filter:drop-shadow(3px 8px 7px rgba(0,0,0,.4))}
-#flglove.d2 img{display:block;transform:translate(calc(var(--x) - 6px),calc(var(--y) - 4px))}
+#flglove.d2 img,#flglove.d3 img{display:block;transform:translate(calc(var(--x) - 6px),calc(var(--y) - 4px))}
 #flglove.d2 img{transform-origin:75% 92%}
 #flglove.d2.go img{animation:flclick2 .38s cubic-bezier(.3,.7,.3,1)}
 #flglove i{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
