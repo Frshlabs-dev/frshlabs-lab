@@ -3,7 +3,7 @@
 <div id="fbg" aria-hidden="true" style="position:absolute;inset:0;opacity:.22"></div>
 <div class="whead"><div class="mono rd">FL-05 · Intercepted calls · Top secret</div><h2 class="h h2">Digital Marketing Agency FAQs</h2><p class="m">We tapped the line. These are the questions people keep calling Google about. Pick a call to hear the recording and read the transcript.</p></div>
 <div class="wtap" id="wtap">
-<div class="wdeck" aria-live="polite">
+<div class="wdeck fl-ink" aria-live="polite">
 <div class="wtop"><span class="mono wrec"><i></i>Live intercept</span><span class="mono" id="wcall">Line 07 · Standby</span></div>
 <div class="wreels" aria-hidden="true"><span class="reel"></span><span class="wtape"></span><span class="reel"></span></div>
 <canvas class="wwave" id="wwave" aria-hidden="true"></canvas>

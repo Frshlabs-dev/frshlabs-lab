@@ -64,6 +64,14 @@ def lightval(prop, v):
         v = re.sub(r'\bwhite\b', '#0A0C00', v)
     return v if v != o else None
 
+INKX = ':not(.fl-ink):not(.fl-ink *)'
+def inkx(part):
+    """append the ink-island exclusion to the subject compound (before any pseudo-element)"""
+    m = re.search(r'(::?(?:before|after|placeholder|selection|marker|-webkit-[\w-]+|-moz-[\w-]+))+$', part)
+    return part[:m.start()] + INKX + part[m.start():] if m else part + INKX
+def inkx_sel(sel):
+    return ','.join(inkx(x.strip()) for x in sel.split(',') if x.strip())
+
 def prefix(sel, cls):
     parts = []
     for s in sel.split(','):
@@ -104,9 +112,24 @@ for media, sel, body in rules(src):
         if decl:
             ps = prefix(sel, cls)
             if not ps: continue
+            if cls == 'fl-light': ps = inkx_sel(ps)
             r = ps + '{' + ';'.join(decl) + '}'
             lst.append((media + '{' + r + '}') if media else r)
 
+ISLAND = '''
+/* light mode: ink islands keep the dark look (form, stats, tape deck) */
+html.fl-light #vp .fl-ink{background:#0A0C00!important;color:#F4F3EE!important;border-color:#0A0C00!important;box-shadow:0 30px 60px -34px rgba(10,12,0,.55)!important}
+html.fl-light #vp .fl-ink .h,html.fl-light #vp .fl-ink h2,html.fl-light #vp .fl-ink h3{color:#F4F3EE}
+html.fl-light #vp #s3 .st.fl-ink .mono{color:rgba(244,243,238,.6)!important}
+/* light mode: crisp ink lines on the light cards */
+html.fl-light #vp .x .bc,html.fl-light #vp .sta,html.fl-light #vp .wcallb:not(.on),html.fl-light #vp .mfst{border:1px solid #0A0C00!important;box-shadow:none!important}
+html.fl-light #vp .wcallb .wpl{background:#0A0C00!important;border-color:#0A0C00!important;color:#fff!important}
+html.fl-light #vp .wcallb.on .wpl{background:#FF0000!important;border-color:#FF0000!important}
+html.fl-light #vp .x .bc .bgo{border-top-color:#0A0C00!important}
+html.fl-light #vp .x .bc .bgo:not(:hover) .ar{border-color:#0A0C00!important;color:#0A0C00!important}
+html.fl-light #flvr{color:#0A0C00}
+html.fl-light #vp .fln2{border-bottom-color:#0A0C00!important}
+'''
 extra = '''
 /* light mode: surfaces the generator can't see (inline styles, page background) */
 html.fl-light,html.fl-light body,html.fl-light #vp,html.fl-light #flab-main{background:#FFFFFF!important;color:#0A0C00}
@@ -138,6 +161,15 @@ html.fl-s2 #vp #hello h2[style]{font-size:calc(38px * 1.3)!important}
 html.fl-rm #vp *,html.fl-rm #vp *::before,html.fl-rm #vp *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 html.fl-ul #vp a{text-decoration:underline!important;text-underline-offset:3px}
 '''
+def ex_light(block):
+    out = []
+    for line in block.split('\n'):
+        m = re.match(r'^(html\.fl-light[^{]*)\{(.*)\}$', line)
+        if m and 'fl-ink' not in m.group(1) and not m.group(1).startswith('html.fl-light,'):
+            line = inkx_sel(m.group(1)) + '{' + m.group(2) + '}'
+        out.append(line)
+    return '\n'.join(out)
+extra = ex_light(extra) + ISLAND
 gen = START + '\n' + '\n'.join(x for x,_ in []) + '\n'.join(light) + '\n' + '\n'.join(s1) + '\n' + '\n'.join(s2) + '\n' + extra + END + '\n'
 open(P, 'w').write(src + gen)
 print(len(light), len(s1))
