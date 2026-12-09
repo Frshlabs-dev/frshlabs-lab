@@ -21,7 +21,7 @@
 		FILL = document.getElementById('mcFill'),
 		PTR = document.getElementById('msPtr'),
 		BS = document.getElementById('vxSkip'),
-		CUTS = (sec.dataset.cuts || '0,10.4,22.4,34.4,44.9,53.9').split(',').map(parseFloat),
+		CUTS = (sec.dataset.cuts || '0,8.7,20.7,32.7,43.2').split(',').map(parseFloat),
 		TOT = CUTS[CUTS.length - 1],
 		ORDER = (sec.dataset.order || '1,2,3,4,0').split(',').map(Number),
 		NSEG = CUTS.length - 1,
