@@ -8,7 +8,7 @@ $flab_mg = array(
 	array( 'se', 'Se', 'SEO', '/search-engine-optimization/', 'Rank higher on Google and grow organic traffic.', array( 'Keyword research', 'On-page', 'Technical audits', 'Link building' ) ),
 	array( 'wd', 'Wd', 'Web Design', '/web-design/', 'Sites that look sharp, load fast and are easy to update.', array( 'UX/UI', 'Development', 'CMS' ) ),
 	array( 'br', 'Br', 'Branding', '/brand-creation/', 'Strategy, identity and voice that make your brand memorable.', array( 'Logo', 'Type and color', 'Voice', 'Print' ) ),
-	array( 'av', 'Av', 'Advertising', '/contact/', 'Paid campaigns on Google, Meta and TikTok built to turn spend into revenue.', array( 'Google Ads', 'Meta Ads', 'TikTok Ads', 'Retargeting' ) ),
+	array( 'av', 'Av', 'Advertising', '/contact/', 'Campaigns online and off, from Google, Meta and TikTok to billboards, built to turn spend into revenue.', array( 'Google Ads', 'Meta Ads', 'TikTok Ads', 'Billboards', 'Out-of-home', 'Print and radio' ) ),
 	array( 'ec', 'Ec', 'Ecommerce', '/ecommerce/', 'Stores and sales channels built to convert.', array( 'Shopify', 'Klaviyo', 'Google Shopping', 'Amazon and Walmart', 'TikTok Shop' ) ),
 	array( 'ad', 'Ad', 'App Development', '/app-development/', 'iOS, Android and web apps that automate manual work.', array( 'iOS and Android', 'React Native', 'Web apps', 'App store launch' ) ),
 	array( 'vd', 'Vd', 'Videography', '/contact/', 'Brand films, product videos and social cuts, shot and edited for every channel.', array( 'Brand films', 'Product video', 'Social content', 'Editing' ) ),
