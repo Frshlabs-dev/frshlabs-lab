@@ -29,8 +29,8 @@
 <section data-l="FL-04 · Field report" id="s3" class="dk sp">
 <div class="dclwrap" id="dcl">
 <div class="mono rd dclk">FL-04 · Field report</div>
-<h2 class="h dclh">Built like a lab. Run like a partner.</h2>
-<p class="m dclp">What makes a top best digital marketing agency isn't the pitch, it's what happens after. Every idea starts as an experiment: we test it, measure it and keep what works. Then we stay, the same small team from the first call to the hundredth campaign, reporting in clear numbers you can act on.</p>
+<h2 class="h dclh">Empowering Your Business in the Digital Realm</h2>
+<p class="m dclp">As a leading top best digital marketing agency we take pride in the services and expertise we bring to the table. If you ask our clients what it's like working with frshlabs, they'll talk about how much we care about their success. For us, real relationships fuel real success.</p>
 <div class="dclst">
 <div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('years'); ?>"><?php echo (int)flab_opt('years'); ?>+</div><div class="mono">Years of experience</div></div>
 <div class="st"><div class="h cn" data-v="<?php echo (int)flab_opt('projects'); ?>"><?php echo (int)flab_opt('projects'); ?>+</div><div class="mono">Successful Projects</div></div>
