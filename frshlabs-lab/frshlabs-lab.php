@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrshLabs Lab Homepage
  * Description: The FrshLabs "lab" homepage experience: server-rendered sections, specimen hero, morphing services bento, lab board blog, Lab Request intake with lead inbox, email + webhook delivery, and schema.
- * Version: 4.88.0
+ * Version: 4.89.0
  * Author: FrshLabs
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLAB_VER', '4.88.0' );
+define( 'FLAB_VER', '4.89.0' );
 define( 'FLAB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLAB_URL', plugin_dir_url( __FILE__ ) );
 define( 'FLAB_TEMPLATE', 'frshlabs-lab-home.php' );
@@ -54,14 +54,11 @@ add_action( 'wp_enqueue_scripts', function () {
 	/* v4.88: minified stylesheet when present (same rules as lab.css) */
 	wp_enqueue_style( 'flab', FLAB_URL . ( file_exists( FLAB_DIR . 'assets/lab.min.css' ) ? 'assets/lab.min.css' : 'assets/lab.css' ), array(), FLAB_VER );
 
-	wp_register_script( 'flab-three', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', array(), null, true );
-	wp_register_script( 'flab-three-x', FLAB_URL . 'assets/vendor/three-extras.js', array( 'flab-three' ), FLAB_VER, true );
 	wp_register_script( 'flab-core', false, array(), FLAB_VER, true );
 	wp_enqueue_script( 'flab-core' );
 	wp_add_inline_script( 'flab-core', 'window.FLAB=' . wp_json_encode( array(
 		'ajax'  => admin_url( 'admin-ajax.php' ),
 		'nonce' => wp_create_nonce( 'flab_request' ),
-		'models' => FLAB_URL . 'assets/models/',
 	) ) . ';' . flab_viewport_adapter_js() );
 
 	wp_enqueue_script( 'flab-main', FLAB_URL . 'assets/lab-main.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );

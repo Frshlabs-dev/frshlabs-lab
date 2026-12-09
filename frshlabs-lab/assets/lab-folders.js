@@ -1,14 +1,26 @@
 /* FrshLabs · FL-05 free lab tests: one tabbed folder holding every audit and estimator.
    The service folders (FL-02) no longer open; their audit label jumps here and opens that test. */
 /* "Free … audit" on a service folder (or its looping copy) goes to the free lab tests */
-document.addEventListener('click', function (e) {
-	var a = e.target.closest && e.target.closest('a[data-test]:not(.fau)');
-	if (!a) return;
-	e.preventDefault(); e.stopPropagation();
-	if (window.FLSTAGE) { window.FLSTAGE.go('audits'); }
-	else { var s = document.getElementById('audits'); if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
-	setTimeout(function () { var u = document.getElementById('ptu'); if (u) u.focus({ preventScroll: true }); }, 900);
-}, true);
+document.addEventListener(
+	'click',
+	function (e) {
+		var a = e.target.closest && e.target.closest('a[data-test]:not(.fau)');
+		if (!a) return;
+		e.preventDefault();
+		e.stopPropagation();
+		if (window.FLSTAGE) {
+			window.FLSTAGE.go('audits');
+		} else {
+			var s = document.getElementById('audits');
+			if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' });
+		}
+		setTimeout(function () {
+			var u = document.getElementById('ptu');
+			if (u) u.focus({ preventScroll: true });
+		}, 900);
+	},
+	true,
+);
 (function () {
 	var box = document.getElementById('afold');
 	if (!box) return;
@@ -16,83 +28,220 @@ document.addEventListener('click', function (e) {
 		tabs = [].slice.call(box.querySelectorAll('.ftab')),
 		panels = [].slice.call(box.querySelectorAll('.fp')),
 		stack = box.querySelector('.fstack'),
-		cur = 0, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		cur = 0,
+		reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function setTabs(i) {
-		tabs.forEach(function (t, k) { var on = k === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+		tabs.forEach(function (t, k) {
+			var on = k === i;
+			t.classList.toggle('on', on);
+			t.setAttribute('aria-selected', on ? 'true' : 'false');
+			t.tabIndex = on ? 0 : -1;
+		});
 	}
-	function show(i) { panels.forEach(function (p, k) { var on = k === i; p.classList.toggle('on', on); p.hidden = !on; }); }
+	function show(i) {
+		panels.forEach(function (p, k) {
+			var on = k === i;
+			p.classList.toggle('on', on);
+			p.hidden = !on;
+		});
+	}
 	function swap(i, focus) {
 		if (i === cur || i < 0 || i >= tabs.length) return;
-		setTabs(i); if (focus) tabs[i].focus(); cur = i; show(i);
+		setTabs(i);
+		if (focus) tabs[i].focus();
+		cur = i;
+		show(i);
 		if (reduce) return;
-		var to = panels[i]; to.classList.add('entering'); setTimeout(function () { to.classList.remove('entering'); }, 700);
+		var to = panels[i];
+		to.classList.add('entering');
+		setTimeout(function () {
+			to.classList.remove('entering');
+		}, 700);
 	}
 	tabs.forEach(function (t, k) {
-		t.addEventListener('click', function () { swap(k, false); });
+		t.addEventListener('click', function () {
+			swap(k, false);
+		});
 		t.addEventListener('keydown', function (e) {
 			var n = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: tabs.length - 1 }[e.key];
 			if (n === undefined) return;
-			e.preventDefault(); swap((n + tabs.length) % tabs.length, true);
+			e.preventDefault();
+			swap((n + tabs.length) % tabs.length, true);
 		});
 	});
-	box.addEventListener('flab:test', function () { stack.style.height = ''; });
-
-
+	box.addEventListener('flab:test', function () {
+		stack.style.height = '';
+	});
 
 	/* app cost estimator */
 	var est = box.querySelector('.est');
 	if (est) {
-		var P = JSON.parse(est.dataset.p), plat = est.querySelectorAll('.eplat .echip'), feats = est.querySelectorAll('.efeat input'),
-			out = est.querySelector('.eout'), wk = est.querySelector('.ewk'), brk = est.querySelector('.ebrk'), f = est.querySelector('#estf'), msg = est.querySelector('#ebo'), last = '';
-		var money = function (n) { return '$' + (Math.round(n / 500) * 500).toLocaleString('en-US'); };
+		var P = JSON.parse(est.dataset.p),
+			plat = est.querySelectorAll('.eplat .echip'),
+			feats = est.querySelectorAll('.efeat input'),
+			out = est.querySelector('.eout'),
+			wk = est.querySelector('.ewk'),
+			brk = est.querySelector('.ebrk'),
+			f = est.querySelector('#estf'),
+			msg = est.querySelector('#ebo'),
+			last = '';
+		var money = function (n) {
+			return '$' + (Math.round(n / 500) * 500).toLocaleString('en-US');
+		};
 		var calc = function () {
-			var pk = est.querySelector('.eplat .on').dataset.k, base = P.plat[pk][1], sum = base, rows = [[P.plat[pk][0], base]], n = 0;
-			feats.forEach(function (c) { if (c.checked) { n++; sum += P.feat[c.value][1]; rows.push([P.feat[c.value][0], P.feat[c.value][1]]); } });
+			var pk = est.querySelector('.eplat .on').dataset.k,
+				base = P.plat[pk][1],
+				sum = base,
+				rows = [[P.plat[pk][0], base]],
+				n = 0;
+			feats.forEach(function (c) {
+				if (c.checked) {
+					n++;
+					sum += P.feat[c.value][1];
+					rows.push([P.feat[c.value][0], P.feat[c.value][1]]);
+				}
+			});
 			last = money(sum) + ' – ' + money(sum * 1.45);
 			out.textContent = last;
-			wk.textContent = (6 + Math.round(n * 1.5)) + ' to ' + (9 + n * 2) + ' weeks';
+			wk.textContent = 6 + Math.round(n * 1.5) + ' to ' + (9 + n * 2) + ' weeks';
 			brk.innerHTML = '';
-			rows.forEach(function (r) { var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'); a.textContent = r[0]; b.textContent = money(r[1]); li.appendChild(a); li.appendChild(b); brk.appendChild(li); });
+			rows.forEach(function (r) {
+				var li = document.createElement('li'),
+					a = document.createElement('span'),
+					b = document.createElement('b');
+				a.textContent = r[0];
+				b.textContent = money(r[1]);
+				li.appendChild(a);
+				li.appendChild(b);
+				brk.appendChild(li);
+			});
 		};
-		plat.forEach(function (b) { b.addEventListener('click', function () { plat.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); }); calc(); }); });
-		feats.forEach(function (c) { c.addEventListener('change', function () { c.parentNode.classList.toggle('on', c.checked); calc(); }); });
+		plat.forEach(function (b) {
+			b.addEventListener('click', function () {
+				plat.forEach(function (x) {
+					var on = x === b;
+					x.classList.toggle('on', on);
+					x.setAttribute('aria-checked', on ? 'true' : 'false');
+				});
+				calc();
+			});
+		});
+		feats.forEach(function (c) {
+			c.addEventListener('change', function () {
+				c.parentNode.classList.toggle('on', c.checked);
+				calc();
+			});
+		});
 		calc();
 		f.addEventListener('submit', function (e) {
 			e.preventDefault();
 			var em = f.querySelector('#ee').value.trim();
-			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = 'Add a valid email.'; return; }
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+				msg.textContent = 'Add a valid email.';
+				return;
+			}
 			var F = window.FLAB || {};
 			msg.textContent = 'Sending…';
-			if (F.demo) { setTimeout(function () { msg.textContent = 'Scope for ' + last + ' is on its way.'; }, 500); return; }
+			if (F.demo) {
+				setTimeout(function () {
+					msg.textContent = 'Scope for ' + last + ' is on its way.';
+				}, 500);
+				return;
+			}
 			var fd = new FormData();
-			fd.append('action', 'flab_request'); fd.append('kind', 'estimate'); fd.append('nonce', F.nonce || ''); fd.append('email', em); fd.append('page', location.href);
-			fd.append('platform', est.querySelector('.eplat .on').textContent); fd.append('estimate', last);
-			feats.forEach(function (c) { if (c.checked) fd.append('services[]', P.feat[c.value][0]); });
-			fetch(F.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
-				msg.textContent = d && d.success ? 'Scope for ' + last + ' is on its way.' : ((d && d.data && d.data.msg) || 'Could not send. Try again.');
-			}).catch(function () { msg.textContent = 'Could not send. Try again.'; });
+			fd.append('action', 'flab_request');
+			fd.append('kind', 'estimate');
+			fd.append('nonce', F.nonce || '');
+			fd.append('email', em);
+			fd.append('page', location.href);
+			fd.append('platform', est.querySelector('.eplat .on').textContent);
+			fd.append('estimate', last);
+			feats.forEach(function (c) {
+				if (c.checked) fd.append('services[]', P.feat[c.value][0]);
+			});
+			fetch(F.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
+				.then(function (r) {
+					return r.json();
+				})
+				.then(function (d) {
+					msg.textContent =
+						d && d.success
+							? 'Scope for ' + last + ' is on its way.'
+							: (d && d.data && d.data.msg) || 'Could not send. Try again.';
+				})
+				.catch(function () {
+					msg.textContent = 'Could not send. Try again.';
+				});
 		});
 	}
-
 })();
 /* EXP-08 · unlisted experiment: the same Lab intake as the bottom of the page, on the red case file (decision 274) */
 (function () {
-	var f = document.getElementById('bform'); if (!f) return;
-	var o = document.getElementById('bfo'), ok = function (v) { return /^\S+@\S+\.\S+$/.test(v); };
+	var f = document.getElementById('bform');
+	if (!f) return;
+	var o = document.getElementById('bfo'),
+		ok = function (v) {
+			return /^\S+@\S+\.\S+$/.test(v);
+		};
 	f.addEventListener('submit', function (ev) {
 		ev.preventDefault();
-		var n = f.elements.name, e = f.elements.email, c = f.elements.city;
-		[n, e, c].forEach(function (x) { x.classList.remove('err'); });
-		if (!n.value.trim()) { n.classList.add('err'); o.textContent = 'Add your name.'; n.focus(); return; }
-		if (!ok(e.value)) { e.classList.add('err'); o.textContent = 'Add a valid email.'; e.focus(); return; }
-		if (!c.value) { c.classList.add('err'); o.textContent = 'Select a city.'; c.focus(); return; }
-		var fd = new FormData(f); fd.append('action', 'flab_request'); fd.append('kind', 'intake'); fd.append('ref', 'EXP-08'); fd.append('nonce', (window.FLAB || {}).nonce || ''); fd.append('page', location.href);
-		var b = f.querySelector('button'); b.disabled = true; o.textContent = 'Sending…';
-		var done = function () { f.classList.add('sent'); o.textContent = 'Lab request logged. A strategist replies within one business day.'; if (window.dataLayer) dataLayer.push({ event: 'lab_request', form: 'exp-07' }); };
-		if ((window.FLAB || {}).demo) { setTimeout(done, 600); return; }
-		fetch((window.FLAB || {}).ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
-			if (j && j.success) done(); else { b.disabled = false; o.textContent = (j && j.data && j.data.msg) || 'Something went wrong. Call us instead.'; }
-		}).catch(function () { b.disabled = false; o.textContent = 'Network error. Please try again.'; });
+		var n = f.elements.name,
+			e = f.elements.email,
+			c = f.elements.city;
+		[n, e, c].forEach(function (x) {
+			x.classList.remove('err');
+		});
+		if (!n.value.trim()) {
+			n.classList.add('err');
+			o.textContent = 'Add your name.';
+			n.focus();
+			return;
+		}
+		if (!ok(e.value)) {
+			e.classList.add('err');
+			o.textContent = 'Add a valid email.';
+			e.focus();
+			return;
+		}
+		if (!c.value) {
+			c.classList.add('err');
+			o.textContent = 'Select a city.';
+			c.focus();
+			return;
+		}
+		var fd = new FormData(f);
+		fd.append('action', 'flab_request');
+		fd.append('kind', 'intake');
+		fd.append('ref', 'EXP-08');
+		fd.append('nonce', (window.FLAB || {}).nonce || '');
+		fd.append('page', location.href);
+		var b = f.querySelector('button');
+		b.disabled = true;
+		o.textContent = 'Sending…';
+		var done = function () {
+			f.classList.add('sent');
+			o.textContent = 'Lab request logged. A strategist replies within one business day.';
+			if (window.dataLayer) dataLayer.push({ event: 'lab_request', form: 'exp-07' });
+		};
+		if ((window.FLAB || {}).demo) {
+			setTimeout(done, 600);
+			return;
+		}
+		fetch((window.FLAB || {}).ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
+			.then(function (r) {
+				return r.json();
+			})
+			.then(function (j) {
+				if (j && j.success) done();
+				else {
+					b.disabled = false;
+					o.textContent = (j && j.data && j.data.msg) || 'Something went wrong. Call us instead.';
+				}
+			})
+			.catch(function () {
+				b.disabled = false;
+				o.textContent = 'Network error. Please try again.';
+			});
 	});
 })();
