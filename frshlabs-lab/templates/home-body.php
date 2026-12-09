@@ -15,7 +15,7 @@
 <section data-l="FL-02 · Active case files" id="svcintro" class="dk sp">
 <div class="mono rd">FL-02 · Active case files</div>
 <h1 class="h svh">Top Best Digital Marketing Agency</h1>
-<p class="m svp">We design digital experiences people feel. We don't make ads people scroll past. We build the moments they stop for: sites that respond as you move through them, campaigns that unfold like a story, and brands with a point of view. Emotion is what people are moved by to engage and experiences are what they remember.</p>
+<p class="m svp">As a top best digital marketing agency, we design digital experiences people feel. We don't make ads people scroll past. We build the moments they stop for: sites that respond as you move through them, campaigns that unfold like a story, and brands with a point of view. Emotion is what people are moved by to engage and experiences are what they remember.</p>
 </section>
 
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">

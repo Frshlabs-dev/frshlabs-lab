@@ -21,7 +21,11 @@ add_action( 'wp_head', function () {
 		'@context'           => 'https://schema.org',
 		'@type'              => 'ProfessionalService',
 		'@id'                => $home . '#organization',
-		'name'               => 'frshlabs',
+		'name'               => 'Frshlabs',
+		'alternateName'      => 'frshlabs',
+		'description'        => flab_seo_meta()['desc'],
+		'slogan'             => 'Top Best Digital Marketing Agency',
+		'image'              => flab_seo_meta()['image'],
 		'url'                => $home,
 		'telephone'          => flab_tel(),
 		'areaServed'         => $areas,
@@ -36,6 +40,14 @@ add_action( 'wp_head', function () {
 	foreach ( flab_faqs() as $f ) {
 		$faq['mainEntity'][] = array( '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ) );
 	}
+	$page = array(
+		'@context'    => 'https://schema.org',
+		'@graph'      => array(
+			array( '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => 'Frshlabs', 'publisher' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
+			array( '@type' => 'WebPage', '@id' => $home . '#webpage', 'url' => $home, 'name' => flab_seo_meta()['title'], 'headline' => 'Top Best Digital Marketing Agency', 'description' => flab_seo_meta()['desc'], 'isPartOf' => array( '@id' => $home . '#website' ), 'about' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
+		),
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $page, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	echo '<script type="application/ld+json">' . wp_json_encode( $faq, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }, 20 );
