@@ -1,26 +1,86 @@
 /* FrshLabs · FL-05 free lab tests: one tabbed folder holding every audit and estimator.
    The service folders (FL-02) no longer open; their audit label jumps here and opens that test. */
-/* "Free … audit" on a service folder (or its looping copy) goes to the free lab tests */
-document.addEventListener(
-	'click',
-	function (e) {
-		var a = e.target.closest && e.target.closest('a[data-test]:not(.fau)');
-		if (!a) return;
-		e.preventDefault();
-		e.stopPropagation();
-		if (window.FLSTAGE) {
-			window.FLSTAGE.go('audits');
-		} else {
-			var s = document.getElementById('audits');
-			if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' });
+/* v4.91 (decision 313): "Free marketing audit" (nav, menu, case files, or any link to /#audits) brings the audit up at once,
+   wherever you are on the page: a quick cut to the section instead of scrolling through everything in between.
+   Arriving from another page with #audits in the address lands there directly too. */
+(function () {
+	function cut(then) {
+		var veil = document.createElement('div');
+		veil.className = 'flveil';
+		document.body.appendChild(veil);
+		requestAnimationFrame(function () {
+			veil.classList.add('on');
+			setTimeout(function () {
+				then();
+				setTimeout(function () {
+					veil.classList.remove('on');
+					setTimeout(function () {
+						veil.remove();
+					}, 400);
+				}, 120);
+			}, 220);
+		});
+	}
+	function pageTop(el) {
+		/* where the section starts in the page. On phones the sections are sticky, so once you are past one its own
+		   position reads as "stuck"; a zero-height marker placed just before it always reports the true start. */
+		var m = el.previousElementSibling;
+		if (!m || !m.classList || !m.classList.contains('flmark')) {
+			m = document.createElement('div');
+			m.className = 'flmark';
+			m.setAttribute('aria-hidden', 'true');
+			el.parentNode.insertBefore(m, el);
 		}
-		setTimeout(function () {
-			var u = document.getElementById('ptu');
-			if (u) u.focus({ preventScroll: true });
-		}, 900);
-	},
-	true,
-);
+		return m.getBoundingClientRect().top + scrollY + (parseFloat(getComputedStyle(el).marginTop) || 0);
+	}
+	function showAudit(fx) {
+		var go = function () {
+			if (window.FLSTAGE) window.FLSTAGE.go('audits', true);
+			else {
+				var s = document.getElementById('audits');
+				if (s) scrollTo({ top: pageTop(s) - 56, behavior: 'auto' });
+			}
+			/* sections above can still be settling (fonts, images, scroll scenes): re-aim until it holds */
+			[350, 900, 1600, 2600, 4000].forEach(function (ms) {
+				setTimeout(function () {
+					var s = document.getElementById('audits');
+					if (!s || window.FLSTAGE) return;
+					var want = pageTop(s) - 56;
+					if (Math.abs(scrollY - want) > 12) scrollTo({ top: want, behavior: 'auto' });
+				}, ms);
+			});
+			setTimeout(function () {
+				var u = document.getElementById('ptu');
+				if (u) u.focus({ preventScroll: true });
+			}, 500);
+		};
+		if (fx === false || matchMedia('(prefers-reduced-motion: reduce)').matches) go();
+		else cut(go);
+	}
+	window.FLAUDIT = showAudit;
+	document.addEventListener(
+		'click',
+		function (e) {
+			var a = e.target.closest && e.target.closest('a[data-test]:not(.fau), a[href$="#audits"]');
+			if (!a || !document.getElementById('audits')) return;
+			e.preventDefault();
+			e.stopPropagation();
+			if (document.documentElement.classList.contains('mg-lock')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+			showAudit();
+		},
+		true,
+	);
+	if (location.hash === '#audits') {
+		if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+		var land = function () {
+			setTimeout(function () {
+				showAudit(false);
+			}, 350);
+		};
+		if (document.readyState === 'complete') land();
+		else addEventListener('load', land, { once: true });
+	}
+})();
 (function () {
 	var box = document.getElementById('afold');
 	if (!box) return;

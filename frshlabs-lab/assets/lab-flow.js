@@ -804,14 +804,14 @@
 		stTotal = pos;
 		flst.style.height = stTotal + pinH + 'px';
 	}
-	function stGo(id) {
+	function stGo(id, now) {
 		var o = scn.filter(function (q) {
 			return q.id === id;
 		})[0];
 		if (!o) return;
 		scrollTo({
 			top: scrollY + flst.getBoundingClientRect().top - 56 + o.start + 2,
-			behavior: reduce ? 'auto' : 'smooth',
+			behavior: reduce || now ? 'auto' : 'smooth',
 		});
 	}
 	function sty(el, tr, op, rot) {

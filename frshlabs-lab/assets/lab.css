@@ -1741,3 +1741,9 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 #vp #svcintro .svhx .svh{margin:0}
 #vp #svcintro .svhx .svpre{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;color:#F4F3EE;font-size:calc(clamp(40px,7.2vw,128px) * .4);letter-spacing:-.03em;line-height:1.2;margin:0 0 .3em}
 #vp span.gxt{display:block}
+#vp .fln2>nav>a.flaud{white-space:nowrap}
+.flveil{position:fixed;inset:0;z-index:2147482000;background:#0A0C00;opacity:0;pointer-events:none;transition:opacity .2s}
+.flveil.on{opacity:1}
+#vp #audits{scroll-margin-top:56px}
+@media (max-width:1359px){#vp .fln2 .secl{display:none!important}}
+#vp .flmark{height:0;margin:0;padding:0;position:static}
