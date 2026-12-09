@@ -364,7 +364,7 @@
 			}
 		});
 		/* lead-in: the stage pins while the hero is still on screen; the hero dissolves over it as the first headline rises */
-		stHero = $('#vp #dev'); stLead = stHero ? pinH : 0; flst.style.marginTop = stLead ? -stLead + 'px' : '';
+		stHero = $('#vp #dev'); stLead = stHero ? Math.round(pinH * .5) : 0; flst.style.marginTop = stLead ? -stLead + 'px' : '';
 		var pos = stLead; scn.forEach(function (o, i) { o.start = pos; pos += o.len + (i < scn.length - 1 ? stT : 0); });
 		stTotal = pos; flst.style.height = (stTotal + pinH) + 'px';
 	}
@@ -422,8 +422,8 @@
 	function stFrame(H) {
 		if (!stOn) return;
 		var sr = flst.getBoundingClientRect(), y = cl(56 - sr.top, 0, stTotal), cur = 0, x = 0, p = 0, trans = false, lead = false;
-		if (stHero) { var hb = stHero.getBoundingClientRect().bottom, hf = cl((H - hb) / (H * .36), 0, 1), hu = $('.gxhud', stHero); stHero.style.opacity = hf ? (1 - ease(hf)).toFixed(3) : ''; if (hu) hu.style.translate = hf ? '0 ' + (-ease(hf) * 70).toFixed(1) + 'px' : ''; stHero.style.visibility = hf >= 1 ? 'hidden' : ''; }
-		if (y < stLead) { lead = true; x = y / stLead; }
+		if (stHero) { var hb = stHero.getBoundingClientRect().bottom, hf = cl((H - hb) / Math.max(1, (H - 56 - stLead) * 1.2), 0, 1), hu = $('.gxhud', stHero); stHero.style.opacity = hf ? (1 - ease(hf)).toFixed(3) : ''; if (hu) hu.style.translate = hf ? '0 ' + (-ease(hf) * 70).toFixed(1) + 'px' : ''; stHero.style.visibility = hf >= 1 ? 'hidden' : ''; }
+		if (y < stLead) { lead = true; x = .3 + .7 * (y / stLead); }
 		else for (var i = 0; i < scn.length; i++) {
 			var o = scn[i], he = o.start + o.len;
 			if (y <= he || i === scn.length - 1) { cur = i; p = cl((y - o.start) / Math.max(1, o.len), 0, 1); break; }

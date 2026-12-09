@@ -1590,3 +1590,16 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp .wlog .wyou .wn{grid-column:1/-1}
 #vp .wlog .wyou .lr{grid-column:2;grid-row:2;justify-self:end}
 }
+/* v4.40 services header: statement + body on the left, service button on the far right */
+#vp #services .svhd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,4vw,64px);align-items:end}
+#vp #services .svl{grid-column:1;grid-row:1}
+#vp #services .svb{grid-column:1;grid-row:2}
+#vp #services .svq.lr{grid-column:2;grid-row:1/3;align-self:end;justify-self:end;margin:0;padding:14px 22px;border:0;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.12em;line-height:1;color:#fff;white-space:nowrap}
+#vp #flstage #services.was-lt .svq.lr,#vp #flstage #services.was-lt .svq.lr:hover{color:#fff}
+#vp #services .svq.lr:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:899px){#vp #services .svhd{grid-template-columns:1fr}#vp #services .svq.lr{grid-column:1;grid-row:3;justify-self:start;margin-top:14px}}
+/* v4.40 FAQ: calls flow in two independent columns, so an open transcript only pushes its own column */
+@media (min-width:861px){
+#vp .wlog{display:block;columns:2;column-gap:10px}
+#vp .wlog > li{break-inside:avoid;margin:0 0 10px}
+}
