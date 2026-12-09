@@ -297,9 +297,8 @@
 	f.addEventListener('submit', function (ev) {
 		ev.preventDefault();
 		var n = f.elements.name,
-			e = f.elements.email,
-			c = f.elements.city;
-		[n, e, c].forEach(function (x) {
+			e = f.elements.email;
+		[n, e].forEach(function (x) {
 			x.classList.remove('err');
 		});
 		if (!n.value.trim()) {
@@ -312,12 +311,6 @@
 			e.classList.add('err');
 			o.textContent = 'Add a valid email.';
 			e.focus();
-			return;
-		}
-		if (!c.value) {
-			c.classList.add('err');
-			o.textContent = 'Select a city.';
-			c.focus();
 			return;
 		}
 		var fd = new FormData(f);

@@ -56,8 +56,12 @@ function flab_handle_request() {
 		'page'     => esc_url_raw( wp_unslash( $_POST['page'] ?? '' ) ),
 		'time'     => current_time( 'mysql' ),
 	);
-	if ( 'intake' === $kind && ( '' === $data['name'] || '' === $data['city'] ) ) {
-		wp_send_json_error( array( 'msg' => 'Add your name and city.' ), 400 );
+	if ( 'intake' === $kind && '' === $data['name'] ) {
+		wp_send_json_error( array( 'msg' => 'Add your name.' ), 400 );
+	}
+
+	if ( 'intake' === $kind ) {
+		$data = flab_geo_fill( $data ); /* city and location from the visitor's IP: the form doesn't ask */
 	}
 
 	if ( 'build' === $kind && ( '' === $data['name'] || '' === $data['idea'] ) ) {

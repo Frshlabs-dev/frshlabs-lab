@@ -35,7 +35,7 @@
 			ev.preventDefault();
 			const f = ev.target,
 				o = $('#fo');
-			['#fnm', '#fe', '#city'].forEach((s) => $(s).classList.remove('err'));
+			['#fnm', '#fe'].forEach((s) => $(s).classList.remove('err'));
 			if (!$('#fnm').value.trim()) {
 				$('#fnm').classList.add('err');
 				o.textContent = 'Add your name.';
@@ -46,12 +46,6 @@
 				$('#fe').classList.add('err');
 				o.textContent = 'Add a valid email.';
 				$('#fe').focus();
-				return;
-			}
-			if (!$('#city').value) {
-				$('#city').classList.add('err');
-				o.textContent = 'Select a city.';
-				$('#city').focus();
 				return;
 			}
 			const fd = new FormData(f);
