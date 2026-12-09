@@ -1418,13 +1418,17 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp h2.fx-tw .dwi{display:inline-block;will-change:transform}
 /* v4.29 · sections morph into each other on one screen */
 #vp section.fx-mo{border-top:0}
-/* v4.31 · the site after the film is one full-screen stage; sections are scenes in the same frame */
-#vp #stage{position:relative;z-index:3}
-#vp #stage .stpin{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden;background:#0A0C00}
-#vp #stage section.scn{position:absolute!important;left:0;right:0;top:0;height:100%;margin:0!important;overflow:hidden;visibility:hidden;background:transparent!important;border-top:0}
-#vp #stage section.scn.cur{visibility:visible}
-#vp #stage .scin{will-change:transform}
-#vp #stage #services.hz .hzpin{position:relative;top:0;height:100%;min-height:0}
-#vp #stage #s3 .dclwrap.on .dclpin{position:relative;top:0;height:calc(100vh - 56px)}
-#vp #stage #s3{padding-top:0;padding-bottom:0}
-#vp #stage .scn.lt{color:#0A0C00}
+/* v4.32 · full-screen stage: one dark frame, every scene fits the screen */
+#vp #flstage{position:relative;z-index:3}
+#vp #flstage .stpin{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden;background:#0A0C00}
+#vp #flstage section.scn{position:absolute!important;left:0;right:0;top:0;height:100%;margin:0!important;overflow:hidden;visibility:hidden;background:transparent!important;border-top:0;box-sizing:border-box}
+#vp #flstage section.scn.cur{visibility:visible}
+#vp #flstage .scin{transform-origin:50% 0;will-change:transform}
+#vp #flstage #services.hz .hzpin{position:relative;top:0;height:100%;min-height:0}
+#vp #flstage #s3 .dclwrap.on .dclpin{position:relative;top:0;height:calc(100vh - 56px)}
+#vp #flstage #s3{padding-top:0;padding-bottom:0}
+#vp #flstage .scn.was-lt{color:#fff}
+#vp #flstage .scn.was-lt h2,#vp #flstage .scn.was-lt .h2,#vp #flstage .scn.was-lt p.m,#vp #flstage .scn.was-lt .inhint{color:#fff}
+#vp #flstage .scn.was-lt p.m{color:rgba(255,255,255,.72)}
+#vp #flstage .sw{display:inline-block;will-change:translate,opacity}
+#vp #flstage section.scn.sp{padding-top:clamp(20px,4vh,44px);padding-bottom:16px}

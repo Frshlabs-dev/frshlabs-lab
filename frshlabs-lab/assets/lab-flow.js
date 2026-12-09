@@ -296,105 +296,141 @@
 	}
 
 
-	/* ---------- the whole site after the film is one full-screen stage (desktop) ----------
-	   every section is a scene inside one pinned screen. A scene plays (folders travel, the field report
-	   runs, long content scrolls inside the frame), then hands over exactly like Field report ->
-	   Declassified cases: the old scene dissolves upward block by block (last first) and its headline
-	   breaks up word by word, the screen colour turns, and the next scene assembles in the same frame.
-	   All tied to scroll position, both directions. Text stays in the page for search engines. */
-	var stage = null, stPin = null, scn = [], stTotal = 0, stT = 0, stState = null;
+	/* ---------- everything after the film is one full-screen stage (desktop) ----------
+	   Standard for every hand-off = Field report -> Declassified cases:
+	   · one dark frame, so nothing flips colour
+	   · every scene fits the screen (no scrolling inside a scene)
+	   · one timeline with overlap, so the frame is never empty
+	   · element by element: the old headline and intro dissolve upward word by word (last first) while its
+	     main piece lifts away; the new headline rises word by word, the intro glides in, the main piece slides
+	     up into place and its cards/tabs/notes/calls come in from the left one after another.
+	   Scroll-tied both ways. All text stays in the page for search engines. */
+	var flst = null, stPin = null, scn = [], stTotal = 0, stT = 0;
+	function splitWords(el) {
+		var out = [], tx = el.textContent; el.textContent = '';
+		tx.split(/(\s+)/).forEach(function (w) { if (!w) return; if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(w)); return; }
+			var sp = document.createElement('span'); sp.className = 'sw'; sp.textContent = w; el.appendChild(sp); out.push(sp); });
+		return out;
+	}
 	function stBuild() {
 		if (innerWidth < 900 || !tSecs.length) return;
 		stOn = true;
-		stage = document.createElement('div'); stage.id = 'stage'; stage.className = 'stage';
+		flst = document.createElement('div'); flst.id = 'flstage';
 		stPin = document.createElement('div'); stPin.className = 'stpin';
-		tSecs[0].parentNode.insertBefore(stage, tSecs[0]); stage.appendChild(stPin);
+		tSecs[0].parentNode.insertBefore(flst, tSecs[0]); flst.appendChild(stPin);
 		tSecs.forEach(function (sec) {
-			sec.style.position = ''; sec.style.top = ''; sec.style.marginTop = ''; sec.style.zIndex = ''; sec.style.backgroundColor = ''; sec.style.visibility = '';
-			sec.classList.add('scn'); stPin.appendChild(sec);
-			var o = { el: sec, id: sec.id, inner: null, blocks: [], items: [], over: 0, len: 0 };
-			if (sec.id !== 'services' && sec.id !== 's3') {
+			['position', 'top', 'marginTop', 'zIndex', 'backgroundColor', 'visibility'].forEach(function (k) { sec.style[k] = ''; });
+			sec.classList.add('scn'); if (sec.classList.contains('lt')) { sec.classList.remove('lt'); sec.classList.add('dk', 'was-lt'); }
+			stPin.appendChild(sec);
+			var o = { el: sec, id: sec.id, inner: null, head: [], words: [], hw: [], widget: null, items: [], fit: 1, len: 0 };
+			tHeads.forEach(function (t) { if (t.sec === sec) o.hw = o.hw.concat(t.ws); });
+			if (sec.id === 'services') {
+				var hp = $('.hzpin', sec) || sec;
+				o.widget = $('#fold', sec);
+				o.head = [].slice.call(hp.children).filter(function (c) { return c !== o.widget; });
+			} else if (sec.id !== 's3') {
 				var w = document.createElement('div'); w.className = 'scin';
 				while (sec.firstChild) w.appendChild(sec.firstChild);
 				sec.appendChild(w); o.inner = w;
-				o.items = $$('.bc, .ftab, .nbd .nt, .tq, .wq, .fst, .flform', sec);
+				var kids = [].slice.call(w.children).filter(function (el) { return !/^(SCRIPT|STYLE)$/.test(el.tagName) && getComputedStyle(el).position !== 'absolute'; });
+				o.widget = kids[kids.length - 1]; o.head = kids.slice(0, -1);
+				if (sec.id === 'hello') { o.widget = w; o.head = []; } /* intake: the whole layout is the piece */
+				o.items = $$('.bc, .ftab, .nbd .nt, .wq, .wcall, .tq, .fst, .flform, .stn, .station', o.widget);
 			}
+			o.head.forEach(function (h) { $$('p', h).concat(h.tagName === 'P' ? [h] : []).forEach(function (pp) { if (!pp.querySelector('*')) o.words = o.words.concat(splitWords(pp)); }); });
 			scn.push(o);
 		});
+		var st = $('#vp #story'); if (st) window.FLSTG = true;
 		dclSetup(); hzSetup(); stMeasure();
+		dispatchEvent(new Event('resize'));
 		if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { stMeasure(); onScroll(); }); scn.forEach(function (o) { ro.observe(o.inner || o.el); }); }
 		window.FLSTAGE = { go: stGo };
-	}
-	function stBlocks(o) {
-		if (o.id === 's3') { var nx = $('.dclnext', o.el); return nx ? [].slice.call(nx.children) : [$('.dclpin', o.el)]; }
-		if (o.id === 'services') return [].slice.call(($('.hzpin', o.el) || o.el).children);
-		return [].slice.call(o.inner.children).filter(function (el) { return getComputedStyle(el).position !== 'absolute'; });
 	}
 	function stMeasure() {
 		if (!stOn) return;
 		var H = innerHeight, pinH = H - 56;
-		stT = Math.round(H * 1.15);
+		stT = Math.round(H * 1.25);
+		if (window.FLSTG_H !== pinH) { window.FLSTG_H = pinH; if (window.FLBENTO_PLACE) window.FLBENTO_PLACE(); }
 		scn.forEach(function (o) {
-			o.blocks = stBlocks(o);
 			if (o.id === 'services') o.len = Math.max(H * .3, hzMax * 1.15 + H * .3);
 			else if (o.id === 's3') o.len = H * 5;
-			else { o.over = Math.max(0, o.inner.scrollHeight - pinH + 30); o.len = o.over + H * .45; }
+			else {
+				o.inner.style.transform = '';
+				var h = o.inner.scrollHeight; o.fit = Math.min(1, (pinH - 8) / Math.max(1, h));
+				o.inner.style.transform = o.fit < 1 ? 'scale(' + o.fit.toFixed(4) + ')' : '';
+				o.len = H * .55;
+			}
 		});
 		var pos = 0; scn.forEach(function (o, i) { o.start = pos; pos += o.len + (i < scn.length - 1 ? stT : 0); });
-		stTotal = pos; stage.style.height = (stTotal + pinH) + 'px';
+		stTotal = pos; flst.style.height = (stTotal + pinH) + 'px';
 	}
 	function stGo(id) {
 		var o = scn.filter(function (q) { return q.id === id; })[0]; if (!o) return;
-		var y = scrollY + stage.getBoundingClientRect().top - 56 + o.start + 2;
-		scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+		scrollTo({ top: scrollY + flst.getBoundingClientRect().top - 56 + o.start + 2, behavior: reduce ? 'auto' : 'smooth' });
+	}
+	function sty(el, tr, op, rot) {
+		if (!el) return;
+		el.style.translate = tr || ''; el.style.opacity = op == null || op >= 1 ? '' : Math.max(0, op).toFixed(3); el.style.rotate = rot || '';
+	}
+	function stScene(o, mode, x, H) { /* mode: 'hold' | 'out' | 'in' | 'off' */
+		var pinH = H - 56;
+		if (o.id === 's3') {
+			var d = mode === 'out' ? x : 0;
+			dclKw.forEach(function (wd, i) { var n = dclKw.length, q = cl((cl(d / .5, 0, 1) * (n + 3) - (n - 1 - i)) / 3, 0, 1); wd.style.translate = q ? '0 ' + (-q * 110).toFixed(1) + '%' : ''; });
+			dclRows.forEach(function (r, i) { var n = dclRows.length, q = eOut(cl((cl((d - .05) / .5, 0, 1) * (n + 3) - (n - 1 - i)) / 3, 0, 1)); r.style.translate = q ? (-q * 90).toFixed(1) + 'px 0' : ''; });
+			var mfq = ease(cl((d - .25) / .35, 0, 1)), mk = $('.mkick', o.el);
+			sty(dclMf, mfq ? '0 ' + (-mfq * 90).toFixed(1) + 'px' : '', 1 - mfq, mfq ? (-mfq * 3).toFixed(2) + 'deg' : '');
+			sty(mk, '', 1 - ease(cl((d - .1) / .3, 0, 1)));
+			return;
+		}
+		var N = o.words.length, hn = o.hw.length;
+		if (mode === 'out') {
+			var ox = cl(x / .55, 0, 1);
+			o.hw.forEach(function (w, i) { var q = cl((ox * 1.3 * (hn + 3) - (hn - 1 - i)) / 3, 0, 1); w.style.transform = 'translate3d(0,' + (-q * 110).toFixed(1) + '%,0)'; });
+			o.words.forEach(function (w, j) { var q = cl((ox * (N + 7) - (N - 1 - j)) / 7, 0, 1); sty(w, q ? '0 ' + (-q * .9).toFixed(3) + 'em' : '', 1 - q); });
+			var hd = ease(cl((x - .3) / .25, 0, 1));
+			o.head.forEach(function (h) { sty(h, hd ? '0 ' + (-hd * 40).toFixed(1) + 'px' : '', 1 - hd); });
+			var d = ease(cl((x - .04) / .46, 0, 1));
+			sty(o.widget, d ? '0 ' + (-d * 90).toFixed(1) + 'px' : '', 1 - d, d ? (-d * 2.5).toFixed(2) + 'deg' : '');
+			o.items.forEach(function (it) { sty(it); });
+		} else if (mode === 'in') {
+			var ix = cl((x - .3) / .7, 0, 1);
+			o.hw.forEach(function (w, i) { var e = eOut(cl((ix * 1.6 - i * .05) / .3, 0, 1)); w.style.transform = 'translate3d(0,' + ((1 - e) * 110).toFixed(1) + '%,0)'; });
+			var wv = cl((ix - .12) / .5, 0, 1);
+			o.words.forEach(function (w, j) { var e = eOut(cl((wv * (N + 7) - j) / 7, 0, 1)); sty(w, e < 1 ? '0 ' + ((1 - e) * .55).toFixed(3) + 'em' : '', e); });
+			var he = eOut(cl(ix / .22, 0, 1));
+			o.head.forEach(function (h) { sty(h, he < 1 ? '0 ' + ((1 - he) * 30).toFixed(1) + 'px' : '', he); });
+			var pe = eOut(cl((ix - .22) / .45, 0, 1));
+			sty(o.widget, pe < 1 ? '0 ' + ((1 - pe) * pinH * .7).toFixed(1) + 'px' : '', Math.min(1, pe * 2.5), pe < 1 ? ((1 - pe) * 4).toFixed(2) + 'deg' : '');
+			o.items.forEach(function (it, k) { var e = eOut(cl((ix - .45 - k * .035) / .25, 0, 1)); sty(it, e < 1 ? ((1 - e) * -70).toFixed(1) + 'px 0' : '', e); });
+		} else {
+			o.hw.forEach(function (w) { w.style.transform = ''; });
+			o.words.forEach(function (w) { sty(w); });
+			o.head.forEach(function (h) { sty(h); }); sty(o.widget); o.items.forEach(function (it) { sty(it); });
+		}
 	}
 	function stFrame(H) {
 		if (!stOn) return;
-		var sr = stage.getBoundingClientRect(), y = cl(56 - sr.top, 0, stTotal), cur = 0, x = 0, p = 0, trans = false;
+		var sr = flst.getBoundingClientRect(), y = cl(56 - sr.top, 0, stTotal), cur = 0, x = 0, p = 0, trans = false;
 		for (var i = 0; i < scn.length; i++) {
 			var o = scn[i], he = o.start + o.len;
 			if (y <= he || i === scn.length - 1) { cur = i; p = cl((y - o.start) / Math.max(1, o.len), 0, 1); break; }
 			if (y < he + stT) { cur = i; trans = true; x = (y - he) / stT; p = 1; break; }
 		}
-		var A = scn[cur], B = trans ? scn[cur + 1] : null;
-		/* scene internals */
-		hzKo = A.id === 'services' ? p : (B && B.id === 'services' ? 0 : (scn[0].id === 'services' && cur > 0 ? 1 : 0));
-		dclKo = A.id === 's3' ? p : (B && B.id === 's3' ? 0 : (cur > scn.map(function (q) { return q.id; }).indexOf('s3') ? 1 : 0));
-		scn.forEach(function (o, j) {
+		var A = scn[cur], B = trans ? scn[cur + 1] : null, ids = scn.map(function (q) { return q.id; }), s3i = ids.indexOf('s3');
+		hzKo = A.id === 'services' ? p : (ids.indexOf('services') < cur ? 1 : 0);
+		dclKo = A.id === 's3' ? .1 + p * .9 : (B && B.id === 's3' ? cl((x - .3) / .7, 0, 1) * .1 : (s3i > -1 && cur > s3i ? 1 : 0));
+		scn.forEach(function (o) {
 			var on = o === A || o === B;
 			o.el.classList.toggle('cur', on);
-			if (o.inner) o.inner.style.transform = on ? 'translate3d(0,' + (-(o === A ? p : 0) * o.over).toFixed(1) + 'px,0)' : '';
-			var out = o === A && trans ? x : 0, inn = o === B ? x : 1,
-				oo = cl(out / .55, 0, 1), ip = o.id === 's3' ? 1 : cl((inn - .3) / .55, 0, 1), n = o.blocks.length;
-			o.el._tx = { o: oo, ip: ip };
-			o.blocks.forEach(function (b, k) {
-				if (!b) return;
-				var d = ease(cl((oo * (n + 2.5) - (n - 1 - k)) / 2.5, 0, 1)), e = eOut(cl((ip * (n + 2) - k) / 2, 0, 1)), ty = (1 - e) * 70 - d * 60, op = e * (1 - d);
-				b.style.translate = ty ? '0 ' + ty.toFixed(1) + 'px' : '';
-				b.style.opacity = op < 1 ? op.toFixed(3) : '';
-			});
-			o.items.forEach(function (it, k) {
-				var e = eOut(cl((ip * 1.4 - .35 - k * .045) / .3, 0, 1));
-				it.style.translate = e < 1 ? ((1 - e) * -70).toFixed(1) + 'px 0' : '';
-				it.style.opacity = e < 1 ? e.toFixed(3) : '';
-			});
+			var mode = o === A ? (trans ? 'out' : 'hold') : (o === B ? 'in' : 'off');
+			if (mode !== 'off' || o._m !== 'off') stScene(o, mode, x, H);
+			o._m = mode;
 		});
-		/* one colour for the whole screen; it turns mid-way through a hand-over */
-		var ta = C[tone(A.el)], tb = B ? C[tone(B.el)] : ta, c = B ? ease(cl((x - .22) / .3, 0, 1)) : 0,
-			m = [0, 1, 2].map(function (k2) { return Math.round(ta[k2] + (tb[k2] - ta[k2]) * c); });
-		stPin.style.backgroundColor = 'rgb(' + m + ')';
 		if (sr.top <= 57 && sr.bottom > 57) {
-			if (navEl) navEl.style.setProperty('background-color', 'rgba(' + m + ',.96)', 'important');
-			var lt = (c > .5 ? tone(B.el) : tone(A.el)) === 'lt';
-			[vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt); el.classList.toggle('th-dk', !lt); });
+			if (navEl) navEl.style.setProperty('background-color', 'rgba(10,12,0,.96)', 'important');
+			[vp, document.documentElement].forEach(function (el) { el.classList.remove('th-lt'); el.classList.add('th-dk'); });
 		}
-		tHeads.forEach(function (t) {
-			var st = t.sec._tx || { o: 0, ip: 1 }, nn = t.ws.length, win = 3;
-			t.ws.forEach(function (w, i2) {
-				var e = eOut(cl((st.ip * 1.6 - .25 - i2 * .05) / .3, 0, 1)), d = cl((st.o * 1.4 * (nn + win) - (nn - 1 - i2)) / win, 0, 1);
-				w.style.transform = 'translate3d(0,' + ((1 - e) * 110 - d * 110).toFixed(1) + '%,0)';
-			});
-		});
 	}
 	stBuild();
 
@@ -407,7 +443,7 @@
 			var hb = hero.getBoundingClientRect().bottom, near = false;
 			[hello, ft].forEach(function (s) { if (s) { var q = s.getBoundingClientRect(); if (q.top < H * .9 && q.bottom > 0) near = true; } });
 			if (hzOn) { var sq = svc.getBoundingClientRect(); if (sq.top < H * .5 && sq.bottom > H * .5) near = true; } /* keep the folder track clear */
-			if (stOn) { var gq = stage.getBoundingClientRect(); if (gq.top < H && gq.bottom > 0) near = true; }
+			if (stOn) { var gq = flst.getBoundingClientRect(); if (gq.top < H && gq.bottom > 0) near = true; }
 			if (dcl) { var dq = dcl.getBoundingClientRect(); if (dq.top < H && dq.bottom > 0) near = true; } /* keep the big type clear */
 			var au = $('#vp #audits'); if (au) { var aq = au.getBoundingClientRect(); if (aq.top < H * .9 && aq.bottom > 0) near = true; } /* keep the tests clear */
 			mon.classList.toggle('on', hb < H * .2 && !near && innerWidth >= 760);

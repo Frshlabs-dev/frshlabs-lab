@@ -7,6 +7,7 @@ const OUT=120,MOVE=550,INTENT=140,LEAVE=400;
 let mode='grid',feat=-1,busy=false,queued=null,intentT=null,leaveT=null,lastXY=[-9,-9],hoverIdx=-1;
 function rects(m,f){const Wd=stage.clientWidth,mob=Wd<560;let r=[],H;
  if(m==='grid'){if(mob){const hs=[360,340,350,340,340,330];let y=0;r=hs.map(h=>{const q=[0,y,Wd,h];y+=h+G;return q});H=y-G}
+  else if(window.FLSTG&&window.FLSTG_H){const hd=(root.querySelector('.hd')||{offsetHeight:0}).offsetHeight,av=Math.max(440,window.FLSTG_H-hd-120),cw=(Wd-2*G)/3,h=(av-G)/2;H=av;r=[0,1,2,3,4,5].map(i=>[(i%3)*(cw+G),Math.floor(i/3)*(h+G),cw,h])} /* full-screen stage: 3 x 2 so the studies fit one screen */
   else{const cw=(Wd-5*G)/6,col=i=>i*(cw+G),sp=n=>n*cw+(n-1)*G,a=410,b=a+G+340+G;H=b+340;r=[[col(0),0,sp(4),a],[col(4),0,sp(2),a],[col(0),a+G,sp(3),340],[col(3),a+G,sp(3),340],[col(0),b,sp(3),340],[col(3),b,sp(3),340]]} /* v4.11.1: 4+2 / 3+3 / 3+3 so every study's text fits when open */}
  else{const NT=6,TG=4,TH=mob?46:54,tw=(Wd-(NT-1)*TG)/NT,top=TH,FH=mob?800:760;H=top+FH;cards.forEach((c,i)=>{if(i===f||AUD.includes(i)){r[i]=[0,top,Wd,FH];return}r[i]=[i*(tw+TG),0,tw,TH]});r.tabs=[...Array(NT)].map((_,i)=>[i*(tw+TG),0,tw,TH+1])}
  return {r,H,mob}}
@@ -33,7 +34,7 @@ $('#calcf').addEventListener('submit',async ev=>{ev.preventDefault();const o=$('
  const fd=new FormData(ev.target);fd.append('action','flab_request');fd.append('kind','calculator');fd.append('nonce',FLAB.nonce);fd.append('page',location.href);
  fd.append('visits',$('#s').value);fd.append('conv',$('#cr').value);fd.append('aov',$('#a').value);fd.append('lift',$('#out').textContent);
  o.textContent='Sending…';try{const r=await fetch(FLAB.ajax,{method:'POST',body:fd,credentials:'same-origin'}),d=await r.json();o.textContent=d&&d.success?'Plan for '+$('#out').textContent+'/mo is on its way.':((d&&d.data&&d.data.msg)||'Something went wrong.');if(d&&d.success&&window.dataLayer)dataLayer.push({event:'lab_request',form:'calculator'})}catch(_){o.textContent='Network error. Please try again.'}});
-place('grid',-1);
+place('grid',-1);window.FLBENTO_PLACE=()=>place(mode,feat);
 /* dossier layout: lead sentence, figure label, link to the matching free test */
 const TESTFOR={},TNAME={7:'Calculate what your store could add',8:'Run the free SEO report',9:'Run the free UI/UX audit',10:'Run the free marketing audit'};
 cards.forEach((c,i)=>{const fp=c.querySelector('.full p');if(fp&&!fp.dataset.split){fp.dataset.split=1;const m=fp.textContent.match(/^(.+?[.!?])\s+(.*)$/s);if(m){const ld=document.createElement('p');ld.className='lead';ld.textContent=m[1];fp.textContent=m[2];fp.parentNode.insertBefore(ld,fp)}const lb=document.createElement('div');lb.className='mono abs';lb.textContent='Abstract';fp.parentNode.insertBefore(lb,fp.parentNode.firstChild)}
