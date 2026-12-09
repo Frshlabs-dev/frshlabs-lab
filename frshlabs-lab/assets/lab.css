@@ -2070,10 +2070,16 @@ html.mg-lock #flvr{opacity:0}
 /* no jump when the menu opens: keep the scrollbar's space, and the phone and Close cells share one size */
 html{scrollbar-gutter:stable}
 #vp .fln2>nav>a.flph,#vp .fln2>nav>button.mg-x{width:180px;justify-content:center;box-sizing:border-box}
-html.mg-lock #vp .fln2>nav>a.flph{display:none!important}
 /* v4.79: tracker hidden over the hero film; nav gets a solid white bottom border (decision 300) */
 #flvr{opacity:0;transition:opacity .35s}
 #flvr.on{opacity:1}
 html.mg-lock #flvr.on{opacity:0}
 #vp .fln2{border-bottom:1px solid #F4F3EE!important}
 html.th-lt #vp .fln2{border-bottom-color:#0A0C00!important}
+/* v4.80 (decision 301): phone number stays while the services menu is open; Close floats in the empty space left of Services so nothing shifts; Close hover stays readable */
+#vp .fln2>nav{position:relative}
+#vp .fln2>nav>button.mg-x:not([hidden]){position:absolute!important;right:100%;top:0;bottom:0;width:150px!important;display:flex!important;border-left:1px solid color-mix(in srgb,var(--nk) 18%,transparent)!important;gap:10px}
+#vp .fln2>nav>button.mg-x:hover,#vp .fln2>nav>button.mg-x:focus-visible{color:var(--pp)!important;box-shadow:none!important}
+#vp .fln2>nav>button.mg-x::before{background:var(--nk)!important}
+#vp .fln2>nav>a.flph{width:auto}
+#vp .fln2>nav>button.mg-x{box-shadow:none!important;border-radius:0!important}
