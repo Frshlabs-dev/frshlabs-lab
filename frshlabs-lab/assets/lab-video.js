@@ -28,12 +28,21 @@
 
 	/* ---------- scroll-scrubbed film from frame sheets ---------- */
 	if (cv) {
-		if (v) { v.removeAttribute('src'); v.hidden = true; }
-		cv.hidden = false; sec.classList.add('vxscroll');
+		sec.classList.add('vxscroll');
+		/* HD video scrubbed by currentTime where video plays; frame sheets on a canvas where it does not */
+		var useV = false, fellBack = false;
 		var base = mob ? cv.dataset.seqM : cv.dataset.seq, ver = cv.dataset.ver ? '?v=' + cv.dataset.ver : '',
 			FR = +cv.dataset.frames, FPS = +cv.dataset.fps, NS = +cv.dataset.sheets,
 			cx = cv.getContext('2d'), sheets = new Array(NS), want = 0, busy = 0, last = -1, dpr = Math.min(devicePixelRatio || 1, 1.5);
 		var poster = v && v.getAttribute('poster'); if (poster) cv.style.background = '#0A0C00 url(' + poster + ') center/cover no-repeat';
+		function fallBack(force) { if ((useV && !force) || fellBack) return; useV = false; fellBack = true; if (v) { v.removeAttribute('src'); try { v.load(); } catch (e) {} v.hidden = true; } cv.hidden = false; pump(); }
+		if (v && (v.dataset.src || v.dataset.mobile)) {
+			var VS = (v.dataset.mobile && mob) ? v.dataset.mobile : v.dataset.src;
+			v.loop = false; v.muted = true; v.defaultMuted = true; v.preload = 'auto'; v.src = VS + ver;
+			v.addEventListener('loadeddata', function () { if (fellBack) return; useV = true; v.hidden = false; cv.hidden = true; });
+			v.addEventListener('error', function () { fallBack(true); });
+			setTimeout(function () { if (!useV) fallBack(); }, 4000);
+		} else fallBack();
 		function pump() { /* fetch from the sheet in view onward (then wrap), six at a time */
 			while (busy < 6) {
 				var k = -1;
@@ -71,17 +80,22 @@
 			e.preventDefault(); var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
 			vp.scrollTo({ top: vp.scrollTop + r.top + span * ((CUTS[NSEG - 1] + 1.2) / TOT), behavior: 'smooth' });
 		});
-		pump();
-		var shown = -1, exact = false;
+		var shown = -1, exact = false, seekAt = 0;
 		(function L() {
 			var r = sec.getBoundingClientRect();
 			if (r.bottom > 0 && r.top < innerHeight) {
 				var target = reduce ? 0 : progress() * (TOT - .05);
 				t += (target - t) * .22; if (Math.abs(target - t) < .01) t = target; /* light easing so the scrub glides */
-				size();
-				var f = Math.max(0, Math.min(FR - 1, Math.floor(t * FPS))), sh = Math.floor(f / 16);
-				if (sh !== want) { want = sh; pump(); }
-				if (f !== shown || last === -1 || !exact) { exact = draw(f); shown = f; last = 0; }
+				if (useV) {
+					if (!v.seeking && Math.abs(v.currentTime - t) > .02) { try { v.currentTime = t; seekAt = performance.now(); } catch (e) {} }
+					if (v.seeking && performance.now() - seekAt > 2500) fallBack(true); /* host can't seek fast enough: use the frame sheets */
+					exact = v.readyState >= 2;
+				} else if (fellBack) {
+					size();
+					var f = Math.max(0, Math.min(FR - 1, Math.floor(t * FPS))), sh = Math.floor(f / 16);
+					if (sh !== want) { want = sh; pump(); }
+					if (f !== shown || last === -1 || !exact) { exact = draw(f); shown = f; last = 0; }
+				} else exact = false;
 				T.textContent = exact ? tc(t) : 'Loading…';
 				paint(t);
 			}
