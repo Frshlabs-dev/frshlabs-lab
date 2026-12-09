@@ -41,11 +41,15 @@
 		heads.concat(drops, deck ? [deck] : [], card ? [card] : []).forEach(function (el) { io.observe(el); });
 	} else heads.concat(drops).forEach(function (el) { el.classList.add('fx-in'); });
 
-	/* ---------- FL-03 Field report: giant, text-heavy statement ----------
-	   the headline rises word by word, then the statement fills in word by word as each word passes a
-	   reading line on the screen (scroll-tied, both directions), and the numbers count as they pass it.
-	   No pin: it reads like a page of big type. The text is always in the page for search engines. */
-	var dcl = $('#vp #dcl'), stmt = dcl ? $('.dclp', dcl) : null, words = [], dclW = [], dclN = [];
+	/* ---------- FL-03 Field report: the viewport holds while the big type glides into place ----------
+	   desktop: the section pins; the headline rises word by word and fills the screen, then shrinks up to
+	   the top; the statement glides in word by word underneath it; the stack moves up and the two numbers
+	   glide in and count. Everything is tied to scroll position, so scrolling back plays it in reverse.
+	   Small screens: no pin, words fill as they pass a reading line. Text always stays in the page. */
+	var dcl = $('#vp #dcl'), stmt = dcl ? $('.dclp', dcl) : null, words = [], dclW = [], dclN = [], dclSt = [],
+		dclOn = false, dclH = null, dclPin = null, dclTrack = null, dclBody = null;
+	function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+	function eOut(x) { return 1 - Math.pow(1 - x, 3); }
 	if (dcl) {
 		var t = stmt.textContent; stmt.textContent = '';
 		t.split(/(\s+)/).forEach(function (w) {
@@ -53,20 +57,69 @@
 			var s = document.createElement('span'); s.className = 'fx-w'; s.textContent = w; stmt.appendChild(s); words.push(s);
 		});
 		stmt.classList.add('fx-fill');
-		var dclH = $('.dclh', dcl), ht = dclH.textContent; dclH.textContent = '';
+		dclH = $('.dclh', dcl); var ht = dclH.textContent; dclH.textContent = '';
 		ht.split(/\s+/).forEach(function (w, i) {
 			if (i) dclH.appendChild(document.createTextNode(' '));
 			var o = document.createElement('span'), n = document.createElement('span'); o.className = 'dw'; n.className = 'dwi'; n.textContent = w; o.appendChild(n); dclH.appendChild(o); dclW.push(n);
 		});
+		dclSt = $$('.dclst .st', dcl);
 		$$('.dclst .cn', dcl).forEach(function (n) { n.classList.remove('cn'); n.classList.add('dcn'); dclN.push(n); });
+		/* pin > track > [kicker, headline, body(statement + numbers)] */
+		dclBody = document.createElement('div'); dclBody.className = 'dclbody';
+		dclBody.appendChild(stmt); dclBody.appendChild($('.dclst', dcl));
+		dclTrack = document.createElement('div'); dclTrack.className = 'dcltrack';
+		while (dcl.firstChild) dclTrack.appendChild(dcl.firstChild);
+		dclTrack.appendChild(dclBody);
+		dclPin = document.createElement('div'); dclPin.className = 'dclpin'; dclPin.appendChild(dclTrack); dcl.appendChild(dclPin);
+	}
+	function dclClear() {
+		[dclH, dclBody, dclTrack].concat(dclW, words, dclSt).forEach(function (el) { if (el) { el.style.transform = ''; el.style.opacity = ''; } });
+	}
+	function dclSetup() {
+		if (!dcl) return;
+		var want = innerWidth >= 900;
+		if (want !== dclOn) dclClear();
+		dclOn = want; dcl.classList.toggle('on', want);
+		dcl.style.height = want ? (innerHeight * 4.2) + 'px' : '';
 	}
 	function dclFrame(H) {
 		if (!dcl) return;
-		var line = H * .66;
-		dclW.forEach(function (w) { var q = w.parentNode.getBoundingClientRect(), e = cl((H * .98 - q.top) / (H * .22), 0, 1); e = 1 - Math.pow(1 - e, 3); w.style.transform = 'translate3d(0,' + ((1 - e) * 105).toFixed(1) + '%,0)'; });
-		for (var i = 0; i < words.length; i++) { var q = words[i].getBoundingClientRect(); words[i].classList.toggle('on', q.top + q.height * .5 < line); }
-		dclN.forEach(function (n) { var q = n.getBoundingClientRect(), e = cl((H * .95 - q.top) / (H * .35), 0, 1); n.textContent = Math.round(+n.dataset.v * (1 - Math.pow(1 - e, 3))) + '+'; });
+		if (!dclOn) {
+			var line = H * .66;
+			dclW.forEach(function (w) { var q = w.parentNode.getBoundingClientRect(), e = eOut(cl((H * .98 - q.top) / (H * .22), 0, 1)); w.style.transform = 'translate3d(0,' + ((1 - e) * 105).toFixed(1) + '%,0)'; });
+			for (var i = 0; i < words.length; i++) { var q = words[i].getBoundingClientRect(); words[i].classList.toggle('on', q.top + q.height * .5 < line); }
+			dclN.forEach(function (n) { var q = n.getBoundingClientRect(), e = cl((H * .95 - q.top) / (H * .35), 0, 1); n.textContent = Math.round(+n.dataset.v * eOut(e)) + '+'; });
+			return;
+		}
+		var r = dcl.getBoundingClientRect(), pinH = H - 56, k = cl((56 - r.top) / Math.max(1, r.height - pinH), 0, 1);
+		/* 1 · headline rises word by word, centred in the screen */
+		dclW.forEach(function (w, i) { var e = eOut(cl((k - i * .016) / .09, 0, 1)); w.style.transform = 'translate3d(0,' + ((1 - e) * 110).toFixed(1) + '%,0)'; });
+		/* 2 · it glides up to the top and shrinks */
+		var hh = dclH.offsetHeight, top0 = dclH.offsetTop, sh = ease(cl((k - .17) / .15, 0, 1)), S = 1 - sh * .5,
+			mid = Math.max(0, (pinH - hh) / 2 - top0);
+		dclH.style.transform = 'translate3d(0,' + ((1 - sh) * mid).toFixed(1) + 'px,0) scale(' + S.toFixed(4) + ')';
+		/* 3 · statement glides in word by word under it */
+		var w = cl((k - .28) / .34, 0, 1), N = words.length, win = 7;
+		words.forEach(function (el, j) {
+			var e = eOut(cl((w * (N + win) - j) / win, 0, 1));
+			el.style.transform = 'translate3d(0,' + ((1 - e) * .55).toFixed(3) + 'em,0)';
+			el.classList.toggle('on', e > .5);
+		});
+		var ba = ease(cl((k - .24) / .08, 0, 1));
+		/* 4 · the stack moves up and the numbers glide in */
+		var gap = hh * (1 - S), bodyTop = dclBody.offsetTop - gap, need = bodyTop + dclBody.offsetHeight + 40 - pinH,
+			lift = Math.max(0, need) * ease(cl((k - .64) / .16, 0, 1));
+		dclBody.style.transform = 'translate3d(0,' + (-gap + (1 - ba) * 80).toFixed(1) + 'px,0)';
+		dclBody.style.opacity = ba.toFixed(3);
+		dclTrack.style.transform = 'translate3d(0,' + (-lift).toFixed(1) + 'px,0)';
+		dclSt.forEach(function (st, i2) {
+			var e = eOut(cl((k - .68 - i2 * .06) / .14, 0, 1));
+			st.style.transform = 'translate3d(' + ((1 - e) * 140).toFixed(1) + 'px,' + ((1 - e) * 60).toFixed(1) + 'px,0)';
+			st.style.opacity = e.toFixed(3);
+			var n = $('.dcn', st); if (n) n.textContent = Math.round(+n.dataset.v * e) + '+';
+		});
 	}
+	dclSetup();
 
 	/* ---------- the film docks into a lab monitor ---------- */
 	var hero = $('#vp #dev'), mon = null;
@@ -104,7 +157,7 @@
 	}
 	var hzCards = [];
 	if (grid && 'MutationObserver' in window) new MutationObserver(function () { hzSetup(); onScroll(); }).observe(grid, { attributes: true, attributeFilter: ['hidden'] });
-	hzSetup(); addEventListener('resize', function () { hzSetup(); });
+	hzSetup(); addEventListener('resize', function () { dclSetup(); hzSetup(); });
 	function backOut(x) { var c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 	function hzFrame() {
 		if (!hzOn) return;

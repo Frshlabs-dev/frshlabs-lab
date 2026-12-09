@@ -1375,3 +1375,13 @@ footer#ft #wm{font-family:Unbounded,sans-serif;color:#F4F3EE;font-size:clamp(64p
 #vp section.lt{background-color:#F4F3EE}
 #vp section.dk{background-color:#0A0C00}
 #vp .h,#vp h1,#vp h2,#vp h3{letter-spacing:-.025em}
+/* v4.25 · FL-03 Field report holds the viewport while the type glides into place */
+#vp #s3 .dclwrap.on{position:relative}
+#vp #s3 .dclwrap.on .dclpin{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden}
+#vp #s3 .dclwrap.on .dcltrack{padding-top:clamp(18px,3vh,36px);will-change:transform}
+#vp #s3 .dclwrap.on .dclh{transform-origin:0 0;will-change:transform}
+#vp #s3 .dclwrap.on .dclbody{will-change:transform,opacity}
+#vp #s3 .dclwrap.on .dclp{margin-top:clamp(28px,5vh,60px)}
+#vp #s3 .dclwrap.on .dclp .fx-w{display:inline-block;will-change:transform}
+#vp #s3 .dclwrap.on .dclst{margin-top:clamp(36px,7vh,80px)}
+#vp #s3 .dclwrap.on .dclst .st{will-change:transform,opacity}
