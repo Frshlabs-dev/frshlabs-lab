@@ -1022,6 +1022,8 @@
 			});
 		}
 	}
+	var stLastY = 0,
+		stWasBelow = false;
 	function stFrame(H) {
 		if (!stOn) return;
 		var sr = flst.getBoundingClientRect(),
@@ -1065,7 +1067,23 @@
 				return q.id;
 			}),
 			s3i = ids.indexOf('s3');
+		/* scrolling back up into the case files: skip the rewind and open them at the first file */
+		var svI = ids.indexOf('services'),
+			stUp = y < stLastY;
+		if (svI > -1 && !lead) {
+			var below = cur > svI || (cur === svI && trans);
+			if (y < stLastY && stWasBelow && cur === svI && !trans && p > 0.02) {
+				stWasBelow = false;
+				stLastY = y;
+				stGo('services', true);
+				return;
+			}
+			if (below) stWasBelow = true;
+			else if (cur < svI || (cur === svI && p <= 0.02)) stWasBelow = false;
+		}
+		stLastY = y;
 		hzKo = A && A.id === 'services' ? p : ids.indexOf('services') < cur ? 1 : 0;
+		if (stUp && stWasBelow && cur === svI && trans) hzKo = 0; /* coming back up: the frame that slides in already shows the first file */
 		dclKo =
 			A && A.id === 's3'
 				? 0.1 + p * 0.9
