@@ -1428,7 +1428,8 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #flstage #s3 .dclwrap.on .dclpin{position:relative;top:0;height:calc(100vh - 56px)}
 #vp #flstage #s3{padding-top:0;padding-bottom:0}
 #vp #flstage .scn.was-lt{color:#fff}
-#vp #flstage .scn.was-lt h2,#vp #flstage .scn.was-lt .h2,#vp #flstage .scn.was-lt p.m,#vp #flstage .scn.was-lt .inhint{color:#fff}
-#vp #flstage .scn.was-lt p.m{color:rgba(255,255,255,.72)}
+#vp #flstage .scn.was-lt .scin>h2,#vp #flstage .scn.was-lt .scin>.hd h2,#vp #flstage .scn.was-lt .hzpin>h2,#vp #flstage .scn.was-lt .scin>div>h2,#vp #flstage .scn.was-lt .inhint{color:#fff}
+#vp #flstage .scn.was-lt .scin>p.m,#vp #flstage .scn.was-lt .hzpin>p.m,#vp #flstage .scn.was-lt .scin>div>p{color:rgba(255,255,255,.72)}
+#vp #flstage .sfd h2.q{color:#0A0C00}
 #vp #flstage .sw{display:inline-block;will-change:translate,opacity}
 #vp #flstage section.scn.sp{padding-top:clamp(20px,4vh,44px);padding-bottom:16px}

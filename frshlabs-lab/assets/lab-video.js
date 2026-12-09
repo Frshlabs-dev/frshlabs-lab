@@ -38,10 +38,13 @@
 		function fallBack(force) { if ((useV && !force) || fellBack) return; useV = false; fellBack = true; if (v) { v.removeAttribute('src'); try { v.load(); } catch (e) {} v.hidden = true; } cv.hidden = false; pump(); }
 		if (v && (v.dataset.src || v.dataset.mobile)) {
 			var VS = (v.dataset.mobile && mob) ? v.dataset.mobile : v.dataset.src;
-			v.loop = false; v.muted = true; v.defaultMuted = true; v.preload = 'auto'; v.src = VS + ver;
+			v.loop = false; v.muted = true; v.defaultMuted = true; v.preload = 'auto';
+			var go = function () { if (!v.getAttribute('src')) v.src = VS + ver; }; /* poster paints first; the film downloads after the page is up */
+			if (document.readyState === 'complete') setTimeout(go, 50); else addEventListener('load', function () { setTimeout(go, 50); }, { once: true });
+			addEventListener('scroll', go, { once: true, passive: true });
 			v.addEventListener('loadeddata', function () { if (fellBack) return; useV = true; v.hidden = false; cv.hidden = true; });
 			v.addEventListener('error', function () { fallBack(true); });
-			setTimeout(function () { if (!useV) fallBack(); }, 4000);
+			setTimeout(function () { if (!useV) fallBack(); }, 7000);
 		} else fallBack();
 		function pump() { /* fetch from the sheet in view onward (then wrap), six at a time */
 			while (busy < 6) {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrshLabs Lab Homepage
  * Description: The FrshLabs "lab" homepage experience: server-rendered sections, specimen hero, morphing services bento, lab board blog, Lab Request intake with lead inbox, email + webhook delivery, and schema.
- * Version: 4.32.0
+ * Version: 4.33.0
  * Author: FrshLabs
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLAB_VER', '4.32.0' );
+define( 'FLAB_VER', '4.33.0' );
 define( 'FLAB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLAB_URL', plugin_dir_url( __FILE__ ) );
 define( 'FLAB_TEMPLATE', 'frshlabs-lab-home.php' );
@@ -39,11 +39,14 @@ add_filter( 'template_include', function ( $template ) {
 }, 99 );
 
 /* ---------- assets ---------- */
+add_action( 'wp_head', function () {
+	if ( flab_is_lab_page() ) { echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n"; }
+}, 1 );
 add_action( 'wp_enqueue_scripts', function () {
 	if ( ! flab_is_lab_page() ) {
 		return;
 	}
-	wp_enqueue_style( 'flab-fonts', 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap', array(), null );
+	wp_enqueue_style( 'flab-fonts', 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap', array(), null );
 	wp_enqueue_style( 'flab', FLAB_URL . 'assets/lab.css', array(), FLAB_VER );
 
 	wp_register_script( 'flab-three', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', array(), null, true );
@@ -56,15 +59,15 @@ add_action( 'wp_enqueue_scripts', function () {
 		'models' => FLAB_URL . 'assets/models/',
 	) ) . ';' . flab_viewport_adapter_js() );
 
-	wp_enqueue_script( 'flab-main', FLAB_URL . 'assets/lab-main.js', array( 'flab-core', 'flab-three' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-bento', FLAB_URL . 'assets/lab-bento.js', array( 'flab-core' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-hero', FLAB_URL . 'assets/lab-hero.js', array( 'flab-core', 'flab-bento' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-video', FLAB_URL . 'assets/lab-video.js', array( 'flab-core' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-folders', FLAB_URL . 'assets/lab-folders.js', array( 'flab-core' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-redact', FLAB_URL . 'assets/lab-redact.js', array( 'flab-core' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-wiretap', FLAB_URL . 'assets/lab-wiretap.js', array( 'flab-core' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-tests', FLAB_URL . 'assets/lab-tests.js', array( 'flab-core' ), FLAB_VER, true );
-	wp_enqueue_script( 'flab-flow', FLAB_URL . 'assets/lab-flow.js', array( 'flab-core' ), FLAB_VER, true );
+	wp_enqueue_script( 'flab-main', FLAB_URL . 'assets/lab-main.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-bento', FLAB_URL . 'assets/lab-bento.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-hero', FLAB_URL . 'assets/lab-hero.js', array( 'flab-core', 'flab-bento' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-video', FLAB_URL . 'assets/lab-video.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-folders', FLAB_URL . 'assets/lab-folders.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-redact', FLAB_URL . 'assets/lab-redact.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-wiretap', FLAB_URL . 'assets/lab-wiretap.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-tests', FLAB_URL . 'assets/lab-tests.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-flow', FLAB_URL . 'assets/lab-flow.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 } );
 
 /**

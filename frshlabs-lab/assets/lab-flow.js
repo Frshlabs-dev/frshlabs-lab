@@ -147,7 +147,7 @@
 			var e = eOut(cl((K - .8 - i * .012) / .06, 0, 1)), d = cl((K - .86 - i * .012) / .05, 0, 1);
 			row.style.transform = 'translate3d(' + ((1 - e) * -60).toFixed(1) + 'px,0,0)'; row.style.opacity = e.toFixed(3);
 			row.style.setProperty('--p', d.toFixed(3)); /* bars pull back one row after another */
-			if (d > .98) row.dispatchEvent(new Event('mouseenter'));
+			if (d > .98 && !row._seen) { row._seen = 1; row.dispatchEvent(new Event('mouseenter')); }
 		});
 	}
 	dclSetup();
@@ -155,7 +155,7 @@
 	/* ---------- hand-over between every section (same feel as Field report -> Declassified cases) ----------
 	   as a section ends, its headline dissolves upward word by word (last word first) and its blocks lift and fade;
 	   the next section's headline rises word by word and its blocks glide up into place. Scroll-tied both ways. */
-	var tSecs = ['#services', '#s3', '#story', '#audits', '#board', '#faq', '#hello'].map(function (q) { return $('#vp ' + q); }).filter(Boolean), tHeads = [];
+	var tSecs = ['#services', '#audits', '#s3', '#story', '#board', '#faq', '#hello'].map(function (q) { return $('#vp ' + q); }).filter(Boolean), tHeads = [];
 	tSecs.forEach(function (sec) {
 		if (sec.id === 's3') return;
 		$$('h2', sec).forEach(function (h) {
