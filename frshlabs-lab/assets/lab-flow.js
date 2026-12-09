@@ -363,7 +363,7 @@
 			else if (o.id === 's3') o.len = H * 5;
 			else {
 				o.inner.style.transform = '';
-				if (o.id === 'svcintro') { o.fit = 1; o.over = 0; o.len = H * 2.6; return; }
+				if (o.id === 'svcintro') { o.fit = 1; o.over = 0; o.len = H * 3.2; return; }
 				var h = o.inner.scrollHeight, room = pinH - 8;
 				o.fit = 1; /* scenes keep full size; any overflow moves up during the hold */
 				o.over = Math.max(0, h * o.fit - room);          /* whatever still doesn't fit moves up inside the frame */
@@ -383,16 +383,15 @@
 		if (!el) return;
 		el.style.translate = tr || ''; el.style.opacity = op == null || op >= 1 ? '' : Math.max(0, op).toFixed(3); el.style.rotate = rot || '';
 	}
-	function svcScene(o, mode, x, pinH) { /* services intro = Field report sequence: big headline centred, glides up and shrinks, statement glides in big */
-		var h = o.hh, hh = h.offsetHeight, mid = Math.max(0, (pinH - hh) / 2 - h.offsetTop),
-			sh = mode === 'hold' ? ease(cl((x - .06) / .2, 0, 1)) : mode === 'out' ? 1 : 0, S = 1 - sh * .5;
-		h.style.transform = 'translate3d(0,' + ((1 - sh) * mid).toFixed(1) + 'px,0) scale(' + S.toFixed(4) + ')';
-		var n = o.hw.length;
+	function svcScene(o, mode, x, pinH) { /* v4.87 (decision 308): the headline gets its own screen (held big and centred), leaves word by word, then the statement fills in on its own screen */
+		var h = o.hh, hh = h.offsetHeight, mid = Math.max(0, (pinH - hh) / 2 - h.offsetTop);
+		h.style.transform = 'translate3d(0,' + mid.toFixed(1) + 'px,0)';
+		var n = o.hw.length, hx = mode === 'hold' ? cl((x - .26) / .12, 0, 1) : mode === 'out' ? 1 : 0;
 		if (mode === 'in') { var ix = cl((x - .3) / .7, 0, 1); o.hw.forEach(function (w, i) { var e = eOut(cl((ix * 1.6 - i * .05) / .3, 0, 1)); w.style.transform = 'translate3d(0,' + ((1 - e) * 150).toFixed(1) + '%,0)'; }); }
-		else if (mode === 'out') { var ox = cl(x / .55, 0, 1); o.hw.forEach(function (w, i) { var q = cl((ox * 1.3 * (n + 3) - (n - 1 - i)) / 3, 0, 1); w.style.transform = 'translate3d(0,' + (-q * 150).toFixed(1) + '%,0)'; }); }
-		else o.hw.forEach(function (w) { w.style.transform = ''; });
-		var gap = hh * (1 - S), N = o.fill.length,
-			wv = mode === 'hold' ? cl((x - .2) / .5, 0, 1) : mode === 'out' ? 1 : 0, oq = mode === 'out' ? cl(x / .55, 0, 1) : 0;
+		else o.hw.forEach(function (w, i) { var q = cl((hx * 1.3 * (n + 3) - i) / 3, 0, 1); w.style.transform = q ? 'translate3d(0,' + (-q * 150).toFixed(1) + '%,0)' : ''; });
+		h.style.visibility = hx >= 1 ? 'hidden' : '';
+		var gap = Math.max(0, o.svp.offsetTop - h.offsetTop), N = o.fill.length,
+			wv = mode === 'hold' ? cl((x - .4) / .44, 0, 1) : mode === 'out' ? 1 : 0, oq = mode === 'out' ? cl(x / .55, 0, 1) : 0;
 		o.fill.forEach(function (el, j) {
 			var e = eOut(cl((wv * (N + 7) - j) / 7, 0, 1)), q = cl((oq * (N + 7) - (N - 1 - j)) / 7, 0, 1);
 			el.style.translate = (e < 1 || q) ? '0 ' + ((1 - e) * .55 - q * .9).toFixed(3) + 'em' : '';
@@ -400,12 +399,13 @@
 			el.classList.toggle('on', e > .5 && q < .5);
 		});
 		var need = o.svp.offsetTop - gap + o.svp.offsetHeight + 40 - pinH,
-			lift = Math.max(0, need) * (mode === 'hold' ? ease(cl((x - .62) / .2, 0, 1)) : mode === 'out' ? 1 : 0);
+			lift = Math.max(0, need) * (mode === 'hold' ? ease(cl((x - .84) / .12, 0, 1)) : mode === 'out' ? 1 : 0);
 		o.svp.style.transform = gap ? 'translate3d(0,' + (-gap).toFixed(1) + 'px,0)' : '';
 		o.inner.style.transform = lift ? 'translate3d(0,' + (-lift).toFixed(1) + 'px,0)' : '';
 		var kq = mode === 'out' ? ease(cl((x - .3) / .25, 0, 1)) : mode === 'in' ? 1 - eOut(cl((x - .3) / .15, 0, 1)) : 0;
 		o.head.forEach(function (el) { if (el !== h) sty(el, '', 1 - kq); });
 	}
+
 	function stScene(o, mode, x, H) { /* mode: 'hold' | 'out' | 'in' | 'off' */
 		var pinH = H - 56;
 		if (o.id === 'svcintro' && o.hh && mode !== 'off') { svcScene(o, mode, x, pinH); return; }
