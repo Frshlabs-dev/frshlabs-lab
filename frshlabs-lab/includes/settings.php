@@ -6,7 +6,7 @@ function flab_defaults() {
 		'phone'         => '917-336-0544',
 		'notify'        => get_option( 'admin_email' ),
 		'webhook'       => '',
-		'years'         => 10,
+		'years'         => 20,
 		'projects'      => 150,
 		'clients'       => "Taco Bell | Food and beverage\nadidas | Sportswear\nTupperware | Consumer goods\nTemple University | Education\nSt. Luke's | Healthcare\nSands | Hospitality",
 		'multicultural' => 'We work with startups, businesses, and corporations in different industries to develop unique digital marketing experiences.',

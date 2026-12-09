@@ -18,22 +18,15 @@
 	   between two sections of different tone the colour blends while the next one travels up the screen */
 	var C = { lt: [244, 243, 238], dk: [10, 12, 0] }, navEl = document.querySelector('.flnav');
 	function tone(s) { return s.classList.contains('lt') ? 'lt' : 'dk'; }
-	function theme() {
-		var H = innerHeight, col = null, mixT = 0, from = null, to = null;
-		for (var i = 0; i < secs.length; i++) {
-			var r = secs[i].getBoundingClientRect();
-			if (r.top <= H * .5 && r.bottom > H * .5) { from = tone(secs[i]); var nx = secs[i + 1];
-				if (nx) { var q = nx.getBoundingClientRect(); to = tone(nx); mixT = cl((H * .95 - q.top) / (H * .55), 0, 1); }
-				break; }
-		}
-		if (!from) return;
-		if (!to || to === from) mixT = 0;
-		var a = C[from], b = C[to || from], c = [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * mixT); });
-		vp.style.backgroundColor = 'rgb(' + c + ')';
-		var lt = (mixT > .5 ? (to || from) : from) === 'lt';
-		if (vp.classList.contains('th-lt') !== lt || !vp.classList.contains('th-' + (lt ? 'lt' : 'dk'))) { [vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt); el.classList.toggle('th-dk', !lt); }); }
-		if (navEl) navEl.style.setProperty('background-color', 'rgba(' + c + ',.94)', 'important');
+	function theme() { /* each section paints its own colour; only the top bar follows the section under it */
+		var y = 57, cur = null;
+		for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y) { cur = secs[i]; break; } }
+		if (!cur) return;
+		var lt = tone(cur) === 'lt', c = C[lt ? 'lt' : 'dk'];
+		if (!vp.classList.contains(lt ? 'th-lt' : 'th-dk')) { [vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt); el.classList.toggle('th-dk', !lt); }); }
+		if (navEl) navEl.style.setProperty('background-color', 'rgba(' + c + ',.96)', 'important');
 	}
+
 
 	if (reduce) { theme(); addEventListener('scroll', theme, { passive: true }); return; }
 

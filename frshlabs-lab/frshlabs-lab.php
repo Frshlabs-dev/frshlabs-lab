@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrshLabs Lab Homepage
  * Description: The FrshLabs "lab" homepage experience: server-rendered sections, specimen hero, morphing services bento, lab board blog, Lab Request intake with lead inbox, email + webhook delivery, and schema.
- * Version: 4.23.0
+ * Version: 4.24.0
  * Author: FrshLabs
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLAB_VER', '4.23.0' );
+define( 'FLAB_VER', '4.24.0' );
 define( 'FLAB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLAB_URL', plugin_dir_url( __FILE__ ) );
 define( 'FLAB_TEMPLATE', 'frshlabs-lab-home.php' );
@@ -42,7 +42,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( ! flab_is_lab_page() ) {
 		return;
 	}
-	wp_enqueue_style( 'flab-fonts', 'https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Poppins:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&family=Special+Elite&display=swap', array(), null );
+	wp_enqueue_style( 'flab-fonts', 'https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter+Tight:wght@500;600;700;800&family=Poppins:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&family=Special+Elite&display=swap', array(), null );
 	wp_enqueue_style( 'flab', FLAB_URL . 'assets/lab.css', array(), FLAB_VER );
 
 	wp_register_script( 'flab-three', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', array(), null, true );
