@@ -1,4 +1,5 @@
 <?php /* FL-03 · client list as a redacted manifest that declassifies as it scrolls in. */ ?>
+<div class="mkick"><div class="mono rd">Declassified cases</div><h2 class="h h2">Brands We've Worked With</h2></div>
 <div class="mfst" id="files" aria-label="Brands we've worked with">
 <div class="mhd"><span class="mono">Brands we've worked with · Client manifest</span><span class="mstamp" aria-hidden="true">Declassified</span></div>
 <div class="mrow mcols mono" aria-hidden="true"><span>File</span><span>Client</span><span>Sector</span><span>Status</span></div>
