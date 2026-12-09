@@ -151,6 +151,48 @@
 	}
 	dclSetup();
 
+	/* ---------- hand-over between every section (same feel as Field report -> Declassified cases) ----------
+	   as a section ends, its headline dissolves upward word by word (last word first) and its blocks lift and fade;
+	   the next section's headline rises word by word and its blocks glide up into place. Scroll-tied both ways. */
+	var tSecs = ['#services', '#s3', '#story', '#audits', '#board', '#faq', '#hello'].map(function (q) { return $('#vp ' + q); }).filter(Boolean), tHeads = [];
+	tSecs.forEach(function (sec) {
+		if (sec.id === 's3') return;
+		$$('h2', sec).forEach(function (h) {
+			if (h.closest('.sfd,.fp,.bc,.nt,.dclnext') || h.querySelector('*')) return;
+			h.classList.remove('fx-h', 'fx-in');
+			var tx = h.textContent, ws = []; h.textContent = '';
+			tx.split(/\s+/).forEach(function (w, i) { if (i) h.appendChild(document.createTextNode(' ')); var o = document.createElement('span'), n = document.createElement('span'); o.className = 'dw'; n.className = 'dwi'; n.textContent = w; o.appendChild(n); h.appendChild(o); ws.push(n); });
+			h.classList.add('fx-tw'); tHeads.push({ h: h, sec: sec, ws: ws });
+		});
+	});
+	function tBlocks(sec) {
+		if (sec.id === 's3') { var p = $('.dclpin', sec); return p && dclOn ? [p] : []; }
+		var root = sec.classList.contains('hz') ? $('.hzpin', sec) : sec;
+		return [].slice.call(root.children).filter(function (el) { return !/^(SCRIPT|STYLE)$/.test(el.tagName) && getComputedStyle(el).position !== 'absolute'; });
+	}
+	function tFrame(H) {
+		tSecs.forEach(function (sec) {
+			var sr = sec.getBoundingClientRect();
+			if (sr.bottom < -H || sr.top > H * 2) return;
+			var x = ease(cl((H * .62 - sr.bottom) / (H * .47), 0, 1)), enter = sec.id !== 's3';
+			tBlocks(sec).forEach(function (b) {
+				var ty0 = +b.dataset.ty || 0, q = b.getBoundingClientRect(), top = q.top - ty0,
+					e = enter ? eOut(cl((H * 1.02 - top) / (H * .38), 0, 1)) : 1, ty = (1 - e) * 70 - x * 90;
+				b.dataset.ty = ty.toFixed(1);
+				b.style.transform = (ty || x) ? 'translate3d(0,' + ty.toFixed(1) + 'px,0)' : '';
+				b.style.opacity = (e * (1 - x)) < 1 ? (e * (1 - x)).toFixed(3) : '';
+			});
+		});
+		tHeads.forEach(function (t) {
+			var sr = t.sec.getBoundingClientRect(), x = cl((H * .66 - sr.bottom) / (H * .4), 0, 1),
+				q = t.h.getBoundingClientRect(), n = t.ws.length, win = 3;
+			t.ws.forEach(function (w, i) {
+				var e = eOut(cl((H * 1.0 - q.top) / (H * .3) - i * .06, 0, 1)), d = cl((x * (n + win) - (n - 1 - i)) / win, 0, 1);
+				w.style.transform = 'translate3d(0,' + ((1 - e) * 110 - d * 110).toFixed(1) + '%,0)';
+			});
+		});
+	}
+
 	/* ---------- the film docks into a lab monitor ---------- */
 	var hero = $('#vp #dev'), mon = null;
 	if (hero) {
@@ -206,7 +248,7 @@
 	function frame() {
 		ticking = false; theme(); hzFrame();
 		var H = innerHeight;
-		dclFrame(H);
+		dclFrame(H); tFrame(H);
 		if (mon) {
 			var hb = hero.getBoundingClientRect().bottom, near = false;
 			[hello, ft].forEach(function (s) { if (s) { var q = s.getBoundingClientRect(); if (q.top < H * .9 && q.bottom > 0) near = true; } });
