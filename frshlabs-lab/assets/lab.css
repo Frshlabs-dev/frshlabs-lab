@@ -1661,3 +1661,10 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp .sfd .bfgo{margin-top:2px}
 #vp .sfd .bfgo .lr{padding:11px 18px}
 #vp .sfd .bfgo .lr{background:#0A0C00!important}#vp .sfd .bfgo .lr:hover{background:#F4F3EE!important;color:#0A0C00}
+/* v4.52 live specimens on hover */
+#vp #audits .pt-el .pt-live{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .25s}
+#vp #audits .pt-el.spl .pt-live{opacity:.9}
+#vp #audits .pt-el.spl .pt-img{opacity:0}
+#vp #audits .pt-el.ok .pt-live{filter:invert(1)}
+#vp #audits .pt-el.bad .pt-live{filter:brightness(0) invert(1)}
+#vp #audits .pt-el.ok.spl .pt-live,#vp #audits .pt-el.bad.spl .pt-live{opacity:.45}

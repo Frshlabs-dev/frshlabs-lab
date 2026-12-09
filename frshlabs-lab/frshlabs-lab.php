@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrshLabs Lab Homepage
  * Description: The FrshLabs "lab" homepage experience: server-rendered sections, specimen hero, morphing services bento, lab board blog, Lab Request intake with lead inbox, email + webhook delivery, and schema.
- * Version: 4.51.0
+ * Version: 4.52.0
  * Author: FrshLabs
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLAB_VER', '4.51.0' );
+define( 'FLAB_VER', '4.52.0' );
 define( 'FLAB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLAB_URL', plugin_dir_url( __FILE__ ) );
 define( 'FLAB_TEMPLATE', 'frshlabs-lab-home.php' );
@@ -70,6 +70,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'flab-wiretap', FLAB_URL . 'assets/lab-wiretap.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_enqueue_script( 'flab-tests', FLAB_URL . 'assets/lab-tests.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_enqueue_script( 'flab-ptable', FLAB_URL . 'assets/lab-ptable.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'flab-specimens', FLAB_URL . 'assets/lab-specimens.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_enqueue_script( 'flab-flow', FLAB_URL . 'assets/lab-flow.js', array( 'flab-core' ), FLAB_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 } );
 
