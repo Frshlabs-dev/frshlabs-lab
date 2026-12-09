@@ -1250,3 +1250,9 @@ body.flab-page{margin:0;background:#0A0C00}
 @media (max-width:560px){#vp .flcf7 .fgrid{grid-template-columns:1fr}}
 #vp .flcf7 .hidden-fields-container{display:none}
 #vp .flcf7 input[type=hidden]{display:none}
+
+/* v4.14 hero film scrubbed by scroll: tall section, pinned film */
+#vp .vxsec.vxscroll{height:760vh;min-height:0}
+#vp .vxsec.vxscroll .gxpin{position:sticky;top:0;height:100vh;min-height:560px}
+@media (max-width:760px){#vp .vxsec.vxscroll{height:620vh}}
+@media (prefers-reduced-motion:reduce){#vp .vxsec.vxscroll{height:100vh}}
