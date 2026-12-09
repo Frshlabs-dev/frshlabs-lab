@@ -128,6 +128,8 @@ html.fl-light #vp .wcallb.on .wpl{background:#FF0000!important;border-color:#FF0
 html.fl-light #vp .x .bc .bgo{border-top-color:#0A0C00!important}
 html.fl-light #vp .x .bc .bgo:not(:hover) .ar{border-color:#0A0C00!important;color:#0A0C00!important}
 html.fl-light #flvr{color:#0A0C00}
+html.fl-light #flvr::before{opacity:.16}
+html.fl-light #vp #dev.fl-ink{box-shadow:none!important;border:0!important}
 html.fl-light #vp .fln2{border-bottom-color:#0A0C00!important}
 '''
 extra = '''
@@ -153,7 +155,7 @@ html.fl-light #vp .rd,html.fl-light #vp .mono.rd,html.fl-light #vp .mst.rd,html.
 html.fl-light #vp .stamp{color:#FF0000!important;border-color:#FF0000!important}
 html.fl-light #vp .nt:not(.red){background-color:#FFFFFF!important;box-shadow:0 18px 40px -24px rgba(10,12,0,.35),inset 0 0 0 1px rgba(10,12,0,.08)!important}
 html.fl-light #wm,html.fl-light #wm svg,html.fl-light #wm *{color:#0A0C00!important;fill:#0A0C00!important;opacity:1}
-html.fl-light #vp .fln2>nav>a.mg-on{color:#fff!important}
+html.fl-light #vp .fln2>nav>a.mg-on.mg-on.mg-on.mg-on{color:#fff!important}
 /* text size: inline sizes in the templates */
 html.fl-s1 #vp #hello h2[style]{font-size:calc(38px * 1.15)!important}
 html.fl-s2 #vp #hello h2[style]{font-size:calc(38px * 1.3)!important}
@@ -169,7 +171,7 @@ def ex_light(block):
             line = inkx_sel(m.group(1)) + '{' + m.group(2) + '}'
         out.append(line)
     return '\n'.join(out)
-extra = ex_light(extra) + ISLAND
+extra = ex_light(extra) + ex_light(ISLAND)
 gen = START + '\n' + '\n'.join(x for x,_ in []) + '\n'.join(light) + '\n' + '\n'.join(s1) + '\n' + '\n'.join(s2) + '\n' + extra + END + '\n'
 open(P, 'w').write(src + gen)
 print(len(light), len(s1))
