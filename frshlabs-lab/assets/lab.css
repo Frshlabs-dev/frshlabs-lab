@@ -1978,3 +1978,37 @@ html.flcur-on :is(a,button,label,select,summary,[role=button],[role=switch],.pt-
 html.flcur-on input:not([type=checkbox]):not([type=radio]):not([type=submit]),html.flcur-on textarea{cursor:text!important}
 /* v4.75 word-reveal masks no longer crop letters: room for ascenders, descenders and side bearings (decision 296) */
 #vp .dw,#vp #s3 .dclh .dw,#vp #s3 .dclwrap.on .dclnext .mkick h2 .dw,#vp .fx-tw .dw{padding:.14em .06em .28em;margin:-.14em -.06em -.28em}
+/* v4.76 nav: specimen-label strip (ruled cells) + ruler rail underneath. Black and white only; red kept for the phone and Let's Talk (decision 297) */
+#vp .fln2{--nk:#F4F3EE;--pp:#0A0C00;padding:0!important;height:50px;align-items:stretch!important;gap:0!important;border-bottom:0!important;background:var(--pp)!important;position:relative}
+html.th-lt #vp .fln2{--nk:#0A0C00;--pp:#F4F3EE;background:var(--pp)!important}
+#vp .fln2>*{display:flex;align-items:center}
+#vp .fln2 .fllogo{padding:0 22px 0 var(--gut);border-right:1px solid color-mix(in srgb,var(--nk) 18%,transparent)}
+#vp .fln2 .fllogo .flogo{height:17px}
+#vp .fln2 .secl{position:static!important;top:auto!important;left:auto!important;background:none!important;border:0!important;border-radius:0!important;padding:0 18px!important;gap:8px;font-size:10px;letter-spacing:.06em;color:color-mix(in srgb,var(--nk) 62%,transparent)!important;border-right:1px solid color-mix(in srgb,var(--nk) 18%,transparent)!important}
+#vp .fln2 .secl .live i{background:var(--nk)!important;box-shadow:none!important}
+#vp .fln2 .flsp{flex:1}
+#vp .fln2>nav{gap:0!important;align-items:stretch!important;font-size:11px!important}
+#vp .fln2>nav>a,#vp .fln2>nav>button{position:relative;z-index:0;overflow:hidden;display:flex;align-items:center;padding:0 18px!important;border-left:1px solid color-mix(in srgb,var(--nk) 18%,transparent);color:var(--nk)!important;text-decoration:none;transition:color .3s;border-radius:0!important;margin:0!important;height:auto!important}
+#vp .fln2>nav>a::before,#vp .fln2>nav>button::before{content:"";position:absolute;inset:0;background:var(--nk);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+#vp .fln2>nav>a:hover::before,#vp .fln2>nav>a.mg-on::before,#vp .fln2>nav>button:hover::before,#vp .fln2>nav>a:focus-visible::before{transform:none}
+#vp .fln2>nav>a:hover,#vp .fln2>nav>a.mg-on,#vp .fln2>nav>button:hover{color:var(--pp)!important}
+#vp .fln2>nav>a.flph{display:flex!important;color:#FF0000!important;font-weight:500}
+#vp .fln2>nav>a.flph::before{background:#FF0000}
+#vp .fln2>nav>a.flph:hover{color:#F4F3EE!important}
+#vp .fln2>nav>a.lr{background:#FF0000!important;border:0!important;color:#F4F3EE!important;font-size:11px!important;font-weight:500;letter-spacing:.04em;padding:0 22px 0 22px!important;margin-right:0!important}
+#vp .fln2>nav>a.lr::before{background:#F4F3EE}
+#vp .fln2>nav>a.lr:hover{color:#0A0C00!important}
+#vp .fln2>nav>a.lr>i{display:none}
+#vp .fln2 .flrul{position:absolute;left:0;right:0;bottom:-9px;height:9px;pointer-events:none;border-top:1px solid color-mix(in srgb,var(--nk) 18%,transparent);background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--nk) 40%,transparent) 0 1px,transparent 1px 10px) top/100% 4px no-repeat,repeating-linear-gradient(90deg,color-mix(in srgb,var(--nk) 70%,transparent) 0 1px,transparent 1px 50px) top/100% 8px no-repeat}
+#vp .fln2 .flrul i{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--nk);transition:width .12s linear}
+@media (max-width:1099px){#vp .fln2 .secl{display:none!important}#vp .fln2>nav>a.flph{display:none!important}}
+@media (max-width:760px){#vp .fln2{height:48px}#vp .fln2 .fllogo{border-right:0}#vp .fln2>nav>a:not(.lr):not(.flph){display:none!important}}
+#vp #bar{display:none!important}
+#vp .fln2>nav>button.mg-burger{display:none}
+@media (max-width:760px){#vp .fln2>nav>button.mg-burger{display:flex!important;background:none!important;border:0!important;border-left:1px solid color-mix(in srgb,var(--nk) 18%,transparent)!important;color:var(--nk)!important}}
+#vp .fln2>nav>button.mg-x:not([hidden]){background:none!important;border:0!important;border-left:1px solid color-mix(in srgb,var(--nk) 18%,transparent)!important;color:var(--nk)!important}
+#vp .fln2 .mg-burger{box-shadow:none!important;border-radius:0!important;padding:0 18px!important}
+#vp .fln2 .mg-burger i{left:18px}
+#vp .fln2 .mg-burger span{padding-left:20px}
+#vp .fln2 .mg-burger.on{box-shadow:none!important;color:var(--pp)!important}
+#vp .fln2 .mg-burger.on::before{transform:none}

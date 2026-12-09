@@ -95,3 +95,5 @@ $('#wm').style.transform='translateY('+((1-cl(flowP($('#ft'))*1.6))*60)+'%)';
 if(FP&&vis($('#faq'))){const p=FP.pos,B=FP.targets;for(let i=0;i<2200;i++){const j=i*3;let bx=B[j]+Math.sin(t*.3+B[j+1]*.05)*3,by=B[j+1]+Math.cos(t*.25+B[j]*.04)*3;const dx=bx-FP.mw.x,dy=by-FP.mw.y,dd=dx*dx+dy*dy;if(dd<120){const k=(120-dd)/120*6,l=Math.sqrt(dd)||1;bx+=dx/l*k;by+=dy/l*k}p[j]+=(bx-p[j])*.08;p[j+1]+=(by-p[j+1])*.08}FP.geo.attributes.position.needsUpdate=true;FP.P.rotation.y=t*.03+FP.mx*.08;FP.rn.render(FP.sc,FP.cam)}
 requestAnimationFrame(L)})(t0);
 })();
+/* v4.76 nav ruler: fills with page progress (decision 297) */
+(function(){var f=document.getElementById('flrf');if(!f)return;var q=0;function u(){q=0;var d=document.documentElement,m=d.scrollHeight-innerHeight;f.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%';}addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(u);},{passive:true});addEventListener('resize',u);u();})();
