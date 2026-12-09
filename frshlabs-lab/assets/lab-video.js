@@ -10,7 +10,7 @@
 		panels = [].slice.call(sec.querySelectorAll('.gxp')), marks = [].slice.call(sec.querySelectorAll('.gxs')),
 		T = document.getElementById('mcT'), FILL = document.getElementById('mcFill'), PTR = document.getElementById('msPtr'),
 		BS = document.getElementById('vxSkip'),
-		CUTS = (sec.dataset.cuts || '0,12,24,34.5,44.9,53.9').split(',').map(parseFloat), TOT = CUTS[CUTS.length - 1],
+		CUTS = (sec.dataset.cuts || '0,10.4,22.4,34.4,44.9,53.9').split(',').map(parseFloat), TOT = CUTS[CUTS.length - 1],
 		ORDER = (sec.dataset.order || '1,2,3,4,0').split(',').map(Number), NSEG = CUTS.length - 1, NST = marks.length,
 		mob = innerWidth < 760, cur = -1, t = 0;
 	function stageOf(x) { var k = 0; for (var q = 1; q < NSEG; q++) if (x >= CUTS[q]) k = q; return k; }
@@ -39,12 +39,16 @@
 		if (v && (v.dataset.src || v.dataset.mobile)) {
 			var VS = (v.dataset.mobile && mob) ? v.dataset.mobile : v.dataset.src;
 			v.loop = false; v.muted = true; v.defaultMuted = true; v.preload = 'auto';
-			var go = function () { if (!v.getAttribute('src')) v.src = VS + ver; }; /* poster paints first; the film downloads after the page is up */
+			var started = false, go = function () { /* v4.88 (decision 309): the poster paints first; the film is then downloaded whole into memory so scroll-scrubbing never waits on the network */
+				if (started) return; started = true;
+				if (window.fetch && window.URL && URL.createObjectURL) {
+					fetch(VS + ver).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); }).catch(function () { if (!v.getAttribute('src')) v.src = VS + ver; });
+				} else v.src = VS + ver;
+			};
 			if (document.readyState === 'complete') setTimeout(go, 50); else addEventListener('load', function () { setTimeout(go, 50); }, { once: true });
 			addEventListener('scroll', go, { once: true, passive: true });
 			v.addEventListener('loadeddata', function () { if (fellBack) return; useV = true; v.hidden = false; cv.hidden = true; });
 			v.addEventListener('error', function () { fallBack(true); });
-			setTimeout(function () { if (!useV) fallBack(); }, 7000);
 		} else fallBack();
 		function pump() { /* fetch from the sheet in view onward (then wrap), six at a time */
 			while (busy < 6) {
@@ -89,7 +93,7 @@
 				var target = reduce ? 0 : progress() * (TOT - .05);
 				t += (target - t) * .22; if (Math.abs(target - t) < .01) t = target; /* light easing so the scrub glides */
 				if (useV) {
-					if (!v.seeking && Math.abs(v.currentTime - t) > .02) { try { v.currentTime = t; seekAt = performance.now(); } catch (e) {} }
+					if (!v.seeking && Math.abs(v.currentTime - t) > .03) { try { v.currentTime = t; seekAt = performance.now(); } catch (e) {} }
 					if (v.seeking && performance.now() - seekAt > 2500) fallBack(true); /* host can't seek fast enough: use the frame sheets */
 					exact = v.readyState >= 2;
 				} else if (fellBack) {
