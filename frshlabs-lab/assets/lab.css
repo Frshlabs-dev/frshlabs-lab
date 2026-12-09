@@ -1940,3 +1940,14 @@ html.flcur-on #vp .vxret{display:none}
 #flcur.plane.hot .fc-p .g2{stroke:rgba(255,255,255,.55)}
 #flcur.plane.hot .fc-p{transform:rotate(-8deg) scale(1.08)}
 #flcur.plane.down .fc-p,#flcur.plane.hot.down .fc-p{transform:rotate(-8deg) scale(.92,.86)}
+/* v4.67 lab glove: bigger, latex look (flared cuff, rolled rim, wrinkles, sheen); never turns red (decision 288) */
+#flcur .fc-p{left:-8.4px;top:-.6px;width:28px;height:44.5px;transform-origin:8.4px .6px}
+#flcur .fc-p .g1,#flcur .fc-p .g3{fill:#F4F3EE!important;stroke:#0A0C00!important;stroke-width:1.05;stroke-linejoin:round}
+#flcur .fc-p .g5{fill:#E4E2D8;stroke:#0A0C00;stroke-width:1.05}
+#flcur .fc-p .g6{fill:#0A0C00;opacity:.12;stroke:none}
+#flcur .fc-p .g2{fill:none!important;stroke:rgba(10,12,0,.42)!important;stroke-width:.75;stroke-linecap:round}
+#flcur .fc-p .g7{fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round;opacity:.9}
+#flcur .fc-p .g4{display:none}
+#flcur.plane .fc-p{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#flcur.plane.hot .fc-p{transform:rotate(-10deg) translateY(-1px)}
+#flcur.plane.down .fc-p,#flcur.plane.hot.down .fc-p{transform:rotate(-10deg) scale(.94,.88)}
