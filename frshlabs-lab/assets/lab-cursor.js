@@ -1,8 +1,8 @@
 /* FrshLabs · glove cursor (decisions 292-295).
    Movement: a native cursor image, so the glove moves exactly like the OS pointer (mouse and trackpad only).
-   Click: the native glove hides for half a second and a real-time 3D glove (WebGL, raymarched latex) takes its
+   Click: the native glove hides for half a second and a real-time 3D glove (three.js, latex material on a sculpted mesh) takes its
    place with the fingertip on the click point: it turns from side-on to face the screen with a fist, the finger
-   presses in with a red ping, and it turns back. Without WebGL, the 2D glove taps instead. */
+   presses in with a red ping, and it turns back. Until it has loaded, or without WebGL, the 2D glove taps instead. */
 (function () {
 	if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 	var root = document.documentElement;
@@ -11,7 +11,6 @@
 		return matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('fl-rm');
 	};
 
-	var MAP = 'float map0(vec3 p){float ix=cap(p,vec3(0.2,0.3,-0.08),vec3(-0.45,0.36,-0.05),0.21,0.18);ix=smin(ix,cap(p,vec3(-0.45,0.36,-0.05),vec3(-1.1,0.39,-0.02),0.18,0.16),0.09);ix=smin(ix,cap(p,vec3(-1.1,0.39,-0.02),vec3(-1.7,0.4,0),0.16,0.145),0.09);ix=smin(ix,cap(p,vec3(-1.7,0.4,0),vec3(-2.16,0.39,0),0.145,0.13),0.09);float th=cap(p,vec3(0.38,-0.02,0.04),vec3(-0.25,0.05,0.18),0.28,0.25);th=smin(th,cap(p,vec3(-0.25,0.05,0.18),vec3(-0.85,0.12,0.23),0.25,0.22),0.05);th=smin(th,cap(p,vec3(-0.85,0.12,0.23),vec3(-1.06,0.13,0.21),0.22,0.18),0.05);float mi=cap(p,vec3(0.28,-0.32,-0.06),vec3(-0.8,-0.3,-0.02),0.27,0.26);mi=smin(mi,cap(p,vec3(-0.8,-0.3,-0.02),vec3(-0.96,-0.3,0.14),0.26,0.24),0.11);mi=smin(mi,cap(p,vec3(-0.96,-0.3,0.14),vec3(-0.8,-0.28,0.26),0.24,0.2),0.11);float ri=cap(p,vec3(0.28,-0.6,-0.08),vec3(-0.72,-0.6,-0.04),0.24,0.24);ri=smin(ri,cap(p,vec3(-0.72,-0.6,-0.04),vec3(-0.86,-0.6,0.12),0.24,0.22),0.11);ri=smin(ri,cap(p,vec3(-0.86,-0.6,0.12),vec3(-0.7,-0.58,0.22),0.22,0.18),0.11);float pi=cap(p,vec3(0.26,-0.85,-0.1),vec3(-0.42,-0.86,-0.08),0.2,0.2);pi=smin(pi,cap(p,vec3(-0.42,-0.86,-0.08),vec3(-0.54,-0.86,0.06),0.2,0.18),0.11);pi=smin(pi,cap(p,vec3(-0.54,-0.86,0.06),vec3(-0.42,-0.84,0.14),0.18,0.15),0.11);float pa=ell(p,vec3(0.48,-0.26,-0.1),vec3(0.62,0.72,0.4));float d=smin(smin(smin(smin(ix,th,.08),mi,.13),ri,.14),pi,.13);d=smin(d,pa,.12);d=smin(d,length(p-vec3(0.1,0.28,-0.2))-0.17,.07);d=smin(d,length(p-vec3(0.14,-0.3,-0.22))-0.19,.07);d=smin(d,length(p-vec3(0.14,-0.59,-0.22))-0.18,.07);d=smin(d,length(p-vec3(0.12,-0.85,-0.2))-0.16,.07);d=smin(d,length(p-vec3(-0.9,-0.3,0.04))-0.19,.12);d=smin(d,length(p-vec3(-0.8,-0.6,0.04))-0.17,.12);d=smin(d,length(p-vec3(-0.5,-0.86,0.04))-0.14,.12);d=smin(d,cap(p,vec3(0.9,-0.32,-0.1),vec3(1.8,-0.44,-0.1),.62,.62),.14);return max(d,dot(p-vec3(1.82,-0.38,-0.1),vec3(.996,-.09,0.)));}';
 	var SZ = 150, /* css px of the 3D canvas */
 		DUR = 560,
 		QS = [0, 0, -0.358368, 0.93358], /* side-on, as the cursor points */
@@ -19,34 +18,6 @@
 		TIP = [-2.285, 0.39, 0],
 		CAM = 13,
 		FOC = 2.6;
-
-	/* the glove is modelled on the supplied flat pointing glove (same proportions) and wears its real
-	   surface: the photo is projected on from the side and relit as the hand turns */
-	var FS = [
-		'precision highp float;uniform vec2 R;uniform mat3 MT;uniform mat3 MM;uniform float PR;uniform sampler2D TX;',
-		'float cap(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(ra,rb,h);}',
-		'float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
-		'float ell(vec3 p,vec3 c,vec3 r){vec3 q=(p-c)/r;float k0=length(q),k1=length(q/r);return k0*(k0-1.)/max(k1,1e-6);}',
-		'MAPSRC',
-		/* fine latex creases: across the knuckles and the folded cuff only */
-		'float map(vec3 p){float knk=exp(-pow((p.x-.12)/.18,2.))+.6*exp(-pow((p.x+.8)/.12,2.));float cuf=clamp((p.x-.8)/.5,0.,1.);',
-		' return map0(p)+sin(46.*p.x+5.*sin(5.*p.y+2.*p.z))*.0012*knk+sin(14.*(p.x*.55+p.y*.85)+2.5*sin(7.*p.z))*.0045*cuf;}',
-		'vec3 nor(vec3 p){vec2 e=vec2(.0012,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}',
-		'float soft(vec3 p,vec3 l){float r=1.,t=.03;for(int i=0;i<24;i++){float h=map(p+l*t);r=min(r,9.*h/t);t+=clamp(h,.02,.25);if(r<.01||t>3.)break;}return clamp(r,0.,1.);}',
-		'float occ(vec3 p,vec3 n){float o=0.,s=1.;for(int k=1;k<7;k++){float h=.025*float(k);o+=(h-map(p+n*h))*s;s*=.72;}return clamp(1.-2.6*o,0.,1.);}',
-		'void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0.,0.,13.),rd=normalize(vec3(uv,-2.6));vec3 off=vec3(0.,0.,-PR*.35);',
-		' float d0=0.,mind=9.;bool hit=false;vec3 q;',
-		' for(int i=0;i<130;i++){q=MT*(ro+rd*d0-off);float h=map(q)*.85;mind=min(mind,h);if(h<.0008){hit=true;break;}d0+=h;if(d0>26.)break;}',
-		' if(hit){vec3 nl=nor(q);vec3 n=normalize(MM*nl);vec3 L=normalize(vec3(-.5,.65,.6));vec3 V=-rd;',
-		'  float s=soft(q+nl*.004,MT*L);float ao=occ(q,nl);float df=clamp((dot(n,L)+.45)/1.45,0.,1.)*(.35+.65*s);',
-		'  vec3 H=normalize(L+V);float nh=clamp(dot(n,H),0.,1.);float sp=(.10*pow(nh,10.)+.22*pow(nh,70.))*s;',
-		'  float sky=clamp(n.y*.5+.5,0.,1.);float fr=1.-clamp(dot(n,V),0.,1.);',
-		'  vec3 c=df*vec3(.955,.957,.962)+(1.-df)*vec3(.62,.64,.68)*.85;c=c*(.78+.22*sky)*(.45+.55*ao)+sp;c*=1.-.28*fr*fr*fr;',
-		'  vec3 tx=texture2D(TX,clamp(vec2((q.x*100.+230.)/423.,(-q.y*100.+60.)/166.),0.,1.)).rgb;',
-		'  float w=clamp(abs(nl.z)*2.2-.9,0.,1.)*.55;float dl=clamp(dot(tx,vec3(1./3.))/.8,.75,1.12);c*=1.-w+w*dl;',
-		'  gl_FragColor=vec4(clamp(c,0.,1.),1.);}',
-		' else{float e=clamp((.012-mind)/.012,0.,1.)*.6;gl_FragColor=vec4(vec3(.5)*e,e);}}',
-	].join('\n').replace('MAPSRC', MAP);
 
 	function q2m(q) {
 		var x = q[0], y = q[1], z = q[2], w = q[3];
@@ -67,7 +38,95 @@
 	}
 
 	var texReady = false;
-	var g = null, im = null, cv = null, gl = null, U = {}, raf = 0, t0 = 0, px = 0, py = 0, mode = '';
+	var g = null, im = null, cv = null, T = null, R3 = null, SC = null, CA = null, ME = null, raf = 0, t0 = 0, px = 0, py = 0;
+	function loadScript(src, ok) {
+		var s = document.createElement('script');
+		s.src = src;
+		s.async = true;
+		s.onload = ok;
+		document.head.appendChild(s);
+	}
+	/* the glove mesh: quantised positions, baked ambient occlusion, triangle list (assets/img/glove.bin) */
+	function meshFrom(buf) {
+		var h = new DataView(buf),
+			nv = h.getUint32(0, true),
+			nf = h.getUint32(4, true),
+			f = new Float32Array(buf, 8, 6),
+			q = new Uint16Array(buf, 32, nv * 3),
+			ao = new Uint8Array(buf, 32 + nv * 6, nv),
+			io = 32 + nv * 7;
+		io += io % 2;
+		var ix = new Uint16Array(buf, io, nf * 3),
+			pos = new Float32Array(nv * 3),
+			col = new Float32Array(nv * 3);
+		for (var i = 0; i < nv; i++) {
+			for (var k = 0; k < 3; k++) pos[i * 3 + k] = f[k] + q[i * 3 + k] * f[3 + k];
+			var a = ao[i] / 255;
+			col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = 0.12 + 0.88 * a * a;
+		}
+		var geo = new T.BufferGeometry();
+		geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+		geo.setAttribute('color', new T.BufferAttribute(col, 3));
+		geo.setIndex(new T.BufferAttribute(ix, 1));
+		geo.computeVertexNormals();
+		return geo;
+	}
+	function build3d(buf) {
+		var dpr = Math.min(devicePixelRatio || 1, 2);
+		try {
+			R3 = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, premultipliedAlpha: true });
+		} catch (e) {
+			return;
+		}
+		R3.setPixelRatio(dpr);
+		R3.setSize(SZ, SZ, false);
+		R3.toneMapping = T.ACESFilmicToneMapping;
+		R3.toneMappingExposure = 0.82;
+		R3.outputColorSpace = T.SRGBColorSpace;
+		R3.shadowMap.enabled = true;
+		R3.shadowMap.type = T.PCFSoftShadowMap;
+		SC = new T.Scene();
+		var pm = new T.PMREMGenerator(R3);
+		SC.environment = pm.fromScene(new T.RoomEnvironment(), 0.04).texture;
+		SC.environmentIntensity = 0.3;
+		CA = new T.PerspectiveCamera((2 * Math.atan(0.5 / FOC) * 180) / Math.PI, 1, 1, 40);
+		CA.position.set(0, 0, CAM);
+		var key = new T.DirectionalLight(0xffffff, 3.2);
+		key.position.set(-5, 6.5, 6);
+		key.castShadow = true;
+		key.shadow.mapSize.set(1024, 1024);
+		key.shadow.camera.left = key.shadow.camera.bottom = -3;
+		key.shadow.camera.right = key.shadow.camera.top = 3;
+		key.shadow.camera.near = 1;
+		key.shadow.camera.far = 20;
+		key.shadow.bias = -0.0004;
+		key.shadow.normalBias = 0.02;
+		key.shadow.radius = 4;
+		SC.add(key);
+		var rim = new T.DirectionalLight(0xdfe6ff, 0.9);
+		rim.position.set(5, -2, -4);
+		SC.add(rim);
+		SC.add(new T.HemisphereLight(0xffffff, 0x5c6068, 0.25));
+		/* white latex: satin base, a thin glossy coat and a soft cloth-like sheen at grazing angles */
+		var mat = new T.MeshPhysicalMaterial({
+			color: 0xeceef1,
+			vertexColors: true,
+			roughness: 0.36,
+			metalness: 0,
+			clearcoat: 0.55,
+			clearcoatRoughness: 0.22,
+			sheen: 0.35,
+			sheenRoughness: 0.45,
+			sheenColor: 0xffffff,
+		});
+		ME = new T.Mesh(meshFrom(buf), mat);
+		ME.castShadow = ME.receiveShadow = true;
+		ME.matrixAutoUpdate = false;
+		SC.add(ME);
+		draw3d(1, 0);
+		R3.compile(SC, CA); /* compile the shaders now, not on the first click */
+		texReady = true;
+	}
 	function make() {
 		g = document.createElement('div');
 		g.id = 'flglove';
@@ -76,69 +135,45 @@
 		im = g.querySelector('img');
 		cv = g.querySelector('canvas');
 		document.body.appendChild(g);
-		var dpr = Math.min(devicePixelRatio || 1, 2);
-		cv.width = cv.height = Math.round(SZ * dpr);
 		cv.style.width = cv.style.height = SZ + 'px';
-		try {
-			gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: true });
-		} catch (e) {
-			gl = null;
-		}
-		if (gl) {
-			var sh = function (t, s) {
-				var o = gl.createShader(t);
-				gl.shaderSource(o, s);
-				gl.compileShader(o);
-				return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null;
+		var F = window.FLAB || {};
+		if (!F.three || !F.gmesh || !window.fetch) return;
+		var buf = null,
+			go = function () {
+				if (buf && T) build3d(buf);
 			};
-			var v = sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'),
-				f = sh(gl.FRAGMENT_SHADER, FS);
-			if (!v || !f) gl = null;
-			else {
-				var pr = gl.createProgram();
-				gl.attachShader(pr, v);
-				gl.attachShader(pr, f);
-				gl.linkProgram(pr);
-				gl.useProgram(pr);
-				var b = gl.createBuffer();
-				gl.bindBuffer(gl.ARRAY_BUFFER, b);
-				gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-				var lp = gl.getAttribLocation(pr, 'p');
-				gl.enableVertexAttribArray(lp);
-				gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-				['R', 'MT', 'MM', 'PR', 'TX'].forEach(function (k) {
-					U[k] = gl.getUniformLocation(pr, k);
-				});
-				gl.viewport(0, 0, cv.width, cv.height);
-				gl.uniform2f(U.R, cv.width, cv.height);
-				texReady = false;
-				var F = window.FLAB || {},
-					tim = new Image();
-				tim.onload = function () {
-					var tx = gl.createTexture();
-					gl.bindTexture(gl.TEXTURE_2D, tx);
-					gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tim);
-					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-					gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-					gl.uniform1i(U.TX, 0);
-					texReady = true;
-				};
-				if (F.glove) tim.src = F.glove;
-			}
-		}
+		(F.gmesh.indexOf('data:') === 0
+			? Promise.resolve(
+					Uint8Array.from(atob(F.gmesh.slice(F.gmesh.indexOf(',') + 1)), function (c) {
+						return c.charCodeAt(0);
+					}).buffer,
+				)
+			: fetch(F.gmesh).then(function (r) {
+					return r.arrayBuffer();
+				})
+		)
+			.then(function (b) {
+				buf = b;
+				go();
+			})
+			.catch(function () {});
+		var tries = 0,
+			wait = function () {
+				/* the library may already be on the page (inlined), or still arriving */
+				if (window.FLTHREE) {
+					T = window.FLTHREE;
+					go();
+				} else if (tries++ < 100) setTimeout(wait, 100);
+			};
+		if (window.FLTHREE || F.three === 'inline') wait();
+		else loadScript(F.three, wait);
 	}
 	/* draw the 3D glove for turn t (0 side-on, 1 facing) and press amount, fingertip on the pointer */
 	function draw3d(t, press) {
 		var M = q2m(slerp(QS, QF, ease(t)));
-		/* MT (to model space) is M transposed; GLSL reads column-major, so rows of M upload as MT */
-		gl.uniformMatrix3fv(U.MT, false, [M[0][0], M[0][1], M[0][2], M[1][0], M[1][1], M[1][2], M[2][0], M[2][1], M[2][2]]);
-		gl.uniformMatrix3fv(U.MM, false, [M[0][0], M[1][0], M[2][0], M[0][1], M[1][1], M[2][1], M[0][2], M[1][2], M[2][2]]);
-		gl.uniform1f(U.PR, press);
-		gl.clearColor(0, 0, 0, 0);
-		gl.clear(gl.COLOR_BUFFER_BIT);
-		gl.drawArrays(gl.TRIANGLES, 0, 3);
+		ME.matrix.set(M[0][0], M[0][1], M[0][2], 0, M[1][0], M[1][1], M[1][2], 0, M[2][0], M[2][1], M[2][2], -press * 0.35, 0, 0, 0, 1);
+		ME.matrixWorldNeedsUpdate = true;
+		R3.render(SC, CA);
 		var w = [0, 1, 2].map(function (r) {
 				return M[r][0] * TIP[0] + M[r][1] * TIP[1] + M[r][2] * TIP[2];
 			}),
@@ -189,7 +224,7 @@
 			im.style.opacity = 1;
 			void g.offsetWidth;
 			root.classList.add('flcur-press');
-			if (gl && texReady) {
+			if (texReady) {
 				g.className = 'd3';
 				t0 = performance.now();
 				cv.style.opacity = 0;
