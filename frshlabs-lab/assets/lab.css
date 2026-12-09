@@ -1532,7 +1532,15 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #svcintro .svp{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(17px,2.25vw,38px);line-height:1.2;letter-spacing:-.05em;margin:clamp(20px,4vh,48px) 0 0;color:#F4F3EE;max-width:none}
 #vp #flstage #svcintro .sw{display:inline;color:rgba(244,243,238,.13);transition:color .35s ease}
 #vp #flstage #svcintro .sw.on{color:#F4F3EE}
-/* v4.36 · overview case file (EXP-00) opens the folder track */
-#vp .sfd0 .q{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:-.045em;color:#0A0C00;margin:6px 0 10px}
-#vp #services.hz .sfd0 .q{font-size:clamp(20px,1.7vw,26px)}
-#vp .sfd0 .sfp p{font-weight:500;color:#0A0C00}
+/* v4.36 · FL-02 folder-track header: the text that used to be folder 01 */
+#vp #services .svhd{max-width:760px;margin-top:10px}
+#vp #services .svq{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(24px,2.4vw,40px);letter-spacing:-.06em;line-height:1.02;color:inherit}
+#vp #services .svl{font-weight:600;font-size:clamp(13px,1.05vw,16px);line-height:1.5;margin:12px 0 6px;max-width:62ch}
+#vp #services .svb{font-size:13px;line-height:1.7;margin:0;max-width:66ch}
+#vp #flstage #services.was-lt .svq,#vp #flstage #services.was-lt .svl{color:#F4F3EE}
+#vp #flstage #services.was-lt .svb{color:rgba(244,243,238,.68)}
+#vp #services .svhd{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;align-items:start}
+#vp #services .svq{grid-column:1/-1}
+#vp #services .svl{margin:10px 0 0}#vp #services .svb{margin:10px 0 0}
+#vp #services.hz .sfd{height:min(46vh,420px)}
+@media (max-width:899px){#vp #services .svhd{grid-template-columns:1fr}}
