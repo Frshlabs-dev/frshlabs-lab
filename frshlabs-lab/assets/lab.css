@@ -2091,3 +2091,12 @@ html.mg-lock,html.mg-lock body{overflow:visible!important}
 html.mg-lock{overflow-y:scroll!important}
 /* v4.83 (decision 304): case-file track bleeds into the page gutters so the first tilted folder's edge isn't clipped; outgoing headline words travel far enough to fully hide inside their masks */
 #vp #services.hz .hzpin{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut)}
+/* v4.84 (decision 305): services header carries the live site's full block; nav bottom line matches the cell dividers */
+#vp #services .svb{max-width:68ch}
+#vp #services .svb p{margin:0}
+#vp #services .svb .svlead{font-weight:600;color:#F4F3EE;font-size:clamp(15px,1.25vw,20px);line-height:1.4;margin-bottom:14px}
+#vp #services .svb p.m{font-size:clamp(13px,1vw,16px);line-height:1.7;color:rgba(244,243,238,.72)}
+#vp .fln2{border-bottom:1px solid color-mix(in srgb,var(--nk) 18%,transparent)!important}
+html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transparent)!important}
+#vp #services .svb{max-width:96ch!important}
+#vp #services .svq{grid-row:1!important;align-self:center!important}
