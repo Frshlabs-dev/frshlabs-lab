@@ -48,6 +48,7 @@
 	   Small screens: no pin, words fill as they pass a reading line. Text always stays in the page. */
 	var dcl = $('#vp #dcl'), stmt = dcl ? $('.dclp', dcl) : null, words = [], dclW = [], dclN = [], dclSt = [],
 		dclOn = false, dclH = null, dclPin = null, dclTrack = null, dclBody = null, dclNext = null, dclMf = null, dclRows = [], dclKw = [];
+	var stOn = false, hzKo = null, dclKo = null;
 	function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
 	function eOut(x) { return 1 - Math.pow(1 - x, 3); }
 	if (dcl) {
@@ -89,7 +90,7 @@
 		var want = innerWidth >= 900;
 		if (want !== dclOn) dclClear();
 		dclOn = want; dcl.classList.toggle('on', want);
-		dcl.style.height = want ? (innerHeight * 6) + 'px' : '';
+		dcl.style.height = want && !stOn ? (innerHeight * 6) + 'px' : '';
 		if (dclMf) { if (want) dclMf.dataset.ext = '1'; else { delete dclMf.dataset.ext; dclRows.forEach(function (r) { r.style.removeProperty('--p'); }); } }
 	}
 	function dclFrame(H) {
@@ -101,7 +102,7 @@
 			dclN.forEach(function (n) { var q = n.getBoundingClientRect(), e = cl((H * .95 - q.top) / (H * .35), 0, 1); n.textContent = Math.round(+n.dataset.v * eOut(e)) + '+'; });
 			return;
 		}
-		var r = dcl.getBoundingClientRect(), pinH = H - 56, K = cl((56 - r.top) / Math.max(1, r.height - pinH), 0, 1), k = cl(K / .66, 0, 1);
+		var r = dcl.getBoundingClientRect(), pinH = H - 56, K = dclKo != null ? dclKo : cl((56 - r.top) / Math.max(1, r.height - pinH), 0, 1), k = cl(K / .66, 0, 1);
 		/* 1 · headline rises word by word, centred in the screen */
 		dclW.forEach(function (w, i) { var e = eOut(cl((k - i * .016) / .09, 0, 1)); w.style.transform = 'translate3d(0,' + ((1 - e) * 110).toFixed(1) + '%,0)'; });
 		/* 2 · it glides up to the top and shrinks */
@@ -182,6 +183,7 @@
 		});
 	}
 	function tStick() {
+		if (stOn) return;
 		var H = innerHeight; tGap = Math.round(H * .55);
 		tSecs.forEach(function (sec, i) {
 			sec.classList.add('fx-mo'); sec.style.zIndex = 2 + i;
@@ -197,6 +199,7 @@
 		return { x: cl((H + g - bt) / Math.max(1, H + g - 56), 0, 1), bt: bt, B: B };
 	}
 	function tFrame(H) {
+		if (stOn) return;
 		var had = tMix; tMix = false;
 		var P = tSecs.map(function (sec, i) { return tPair(i, H); });
 		tSecs.forEach(function (sec, i) {
@@ -271,17 +274,18 @@
 		hzCards.forEach(function (c, i) { c.style.setProperty('--rr', hzOn ? REST[i % REST.length] + 'deg' : '0deg'); });
 		if (hzOn) {
 			var last = hzCards[hzCards.length - 1];
+			if (stOn) { hzMax = Math.max(0, last.offsetLeft + last.offsetWidth - grid.clientWidth + 40); svc.style.height = ''; return; }
 			hzMax = Math.max(0, last.offsetLeft + last.offsetWidth - grid.clientWidth + 40);
 			svc.style.height = (pin.offsetHeight + hzMax * 1.1 + innerHeight * .25) + 'px'; /* a short hold at the end before the page moves on */
 		}
 	}
 	var hzCards = [];
 	if (grid && 'MutationObserver' in window) new MutationObserver(function () { hzSetup(); onScroll(); }).observe(grid, { attributes: true, attributeFilter: ['hidden'] });
-	hzSetup(); addEventListener('resize', function () { dclSetup(); hzSetup(); tStick(); });
+	hzSetup(); addEventListener('resize', function () { dclSetup(); hzSetup(); tStick(); if (typeof stMeasure === 'function') stMeasure(); });
 	function backOut(x) { var c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 	function hzFrame() {
 		if (!hzOn) return;
-		var r = svc.getBoundingClientRect(), span = svc.offsetHeight - pin.offsetHeight, k = span > 0 ? cl((56 - r.top) / span, 0, 1) : 0,
+		var r = svc.getBoundingClientRect(), span = svc.offsetHeight - pin.offsetHeight, k = hzKo != null ? hzKo : span > 0 ? cl((56 - r.top) / span, 0, 1) : 0,
 			x = cl(k / .86, 0, 1) * hzMax; /* straight track; the last bit of scroll holds on the final folder */
 		grid.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
 		var W = innerWidth, gl = grid.parentNode.getBoundingClientRect().left;
@@ -292,15 +296,118 @@
 	}
 
 
+	/* ---------- the whole site after the film is one full-screen stage (desktop) ----------
+	   every section is a scene inside one pinned screen. A scene plays (folders travel, the field report
+	   runs, long content scrolls inside the frame), then hands over exactly like Field report ->
+	   Declassified cases: the old scene dissolves upward block by block (last first) and its headline
+	   breaks up word by word, the screen colour turns, and the next scene assembles in the same frame.
+	   All tied to scroll position, both directions. Text stays in the page for search engines. */
+	var stage = null, stPin = null, scn = [], stTotal = 0, stT = 0, stState = null;
+	function stBuild() {
+		if (innerWidth < 900 || !tSecs.length) return;
+		stOn = true;
+		stage = document.createElement('div'); stage.id = 'stage'; stage.className = 'stage';
+		stPin = document.createElement('div'); stPin.className = 'stpin';
+		tSecs[0].parentNode.insertBefore(stage, tSecs[0]); stage.appendChild(stPin);
+		tSecs.forEach(function (sec) {
+			sec.style.position = ''; sec.style.top = ''; sec.style.marginTop = ''; sec.style.zIndex = ''; sec.style.backgroundColor = ''; sec.style.visibility = '';
+			sec.classList.add('scn'); stPin.appendChild(sec);
+			var o = { el: sec, id: sec.id, inner: null, blocks: [], items: [], over: 0, len: 0 };
+			if (sec.id !== 'services' && sec.id !== 's3') {
+				var w = document.createElement('div'); w.className = 'scin';
+				while (sec.firstChild) w.appendChild(sec.firstChild);
+				sec.appendChild(w); o.inner = w;
+				o.items = $$('.bc, .ftab, .nbd .nt, .tq, .wq, .fst, .flform', sec);
+			}
+			scn.push(o);
+		});
+		dclSetup(); hzSetup(); stMeasure();
+		if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { stMeasure(); onScroll(); }); scn.forEach(function (o) { ro.observe(o.inner || o.el); }); }
+		window.FLSTAGE = { go: stGo };
+	}
+	function stBlocks(o) {
+		if (o.id === 's3') { var nx = $('.dclnext', o.el); return nx ? [].slice.call(nx.children) : [$('.dclpin', o.el)]; }
+		if (o.id === 'services') return [].slice.call(($('.hzpin', o.el) || o.el).children);
+		return [].slice.call(o.inner.children).filter(function (el) { return getComputedStyle(el).position !== 'absolute'; });
+	}
+	function stMeasure() {
+		if (!stOn) return;
+		var H = innerHeight, pinH = H - 56;
+		stT = Math.round(H * 1.15);
+		scn.forEach(function (o) {
+			o.blocks = stBlocks(o);
+			if (o.id === 'services') o.len = Math.max(H * .3, hzMax * 1.15 + H * .3);
+			else if (o.id === 's3') o.len = H * 5;
+			else { o.over = Math.max(0, o.inner.scrollHeight - pinH + 30); o.len = o.over + H * .45; }
+		});
+		var pos = 0; scn.forEach(function (o, i) { o.start = pos; pos += o.len + (i < scn.length - 1 ? stT : 0); });
+		stTotal = pos; stage.style.height = (stTotal + pinH) + 'px';
+	}
+	function stGo(id) {
+		var o = scn.filter(function (q) { return q.id === id; })[0]; if (!o) return;
+		var y = scrollY + stage.getBoundingClientRect().top - 56 + o.start + 2;
+		scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+	}
+	function stFrame(H) {
+		if (!stOn) return;
+		var sr = stage.getBoundingClientRect(), y = cl(56 - sr.top, 0, stTotal), cur = 0, x = 0, p = 0, trans = false;
+		for (var i = 0; i < scn.length; i++) {
+			var o = scn[i], he = o.start + o.len;
+			if (y <= he || i === scn.length - 1) { cur = i; p = cl((y - o.start) / Math.max(1, o.len), 0, 1); break; }
+			if (y < he + stT) { cur = i; trans = true; x = (y - he) / stT; p = 1; break; }
+		}
+		var A = scn[cur], B = trans ? scn[cur + 1] : null;
+		/* scene internals */
+		hzKo = A.id === 'services' ? p : (B && B.id === 'services' ? 0 : (scn[0].id === 'services' && cur > 0 ? 1 : 0));
+		dclKo = A.id === 's3' ? p : (B && B.id === 's3' ? 0 : (cur > scn.map(function (q) { return q.id; }).indexOf('s3') ? 1 : 0));
+		scn.forEach(function (o, j) {
+			var on = o === A || o === B;
+			o.el.classList.toggle('cur', on);
+			if (o.inner) o.inner.style.transform = on ? 'translate3d(0,' + (-(o === A ? p : 0) * o.over).toFixed(1) + 'px,0)' : '';
+			var out = o === A && trans ? x : 0, inn = o === B ? x : 1,
+				oo = cl(out / .55, 0, 1), ip = o.id === 's3' ? 1 : cl((inn - .3) / .55, 0, 1), n = o.blocks.length;
+			o.el._tx = { o: oo, ip: ip };
+			o.blocks.forEach(function (b, k) {
+				if (!b) return;
+				var d = ease(cl((oo * (n + 2.5) - (n - 1 - k)) / 2.5, 0, 1)), e = eOut(cl((ip * (n + 2) - k) / 2, 0, 1)), ty = (1 - e) * 70 - d * 60, op = e * (1 - d);
+				b.style.translate = ty ? '0 ' + ty.toFixed(1) + 'px' : '';
+				b.style.opacity = op < 1 ? op.toFixed(3) : '';
+			});
+			o.items.forEach(function (it, k) {
+				var e = eOut(cl((ip * 1.4 - .35 - k * .045) / .3, 0, 1));
+				it.style.translate = e < 1 ? ((1 - e) * -70).toFixed(1) + 'px 0' : '';
+				it.style.opacity = e < 1 ? e.toFixed(3) : '';
+			});
+		});
+		/* one colour for the whole screen; it turns mid-way through a hand-over */
+		var ta = C[tone(A.el)], tb = B ? C[tone(B.el)] : ta, c = B ? ease(cl((x - .22) / .3, 0, 1)) : 0,
+			m = [0, 1, 2].map(function (k2) { return Math.round(ta[k2] + (tb[k2] - ta[k2]) * c); });
+		stPin.style.backgroundColor = 'rgb(' + m + ')';
+		if (sr.top <= 57 && sr.bottom > 57) {
+			if (navEl) navEl.style.setProperty('background-color', 'rgba(' + m + ',.96)', 'important');
+			var lt = (c > .5 ? tone(B.el) : tone(A.el)) === 'lt';
+			[vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt); el.classList.toggle('th-dk', !lt); });
+		}
+		tHeads.forEach(function (t) {
+			var st = t.sec._tx || { o: 0, ip: 1 }, nn = t.ws.length, win = 3;
+			t.ws.forEach(function (w, i2) {
+				var e = eOut(cl((st.ip * 1.6 - .25 - i2 * .05) / .3, 0, 1)), d = cl((st.o * 1.4 * (nn + win) - (nn - 1 - i2)) / win, 0, 1);
+				w.style.transform = 'translate3d(0,' + ((1 - e) * 110 - d * 110).toFixed(1) + '%,0)';
+			});
+		});
+	}
+	stBuild();
+
 	var ticking = false;
 	function frame() {
-		ticking = false; theme(); hzFrame();
+		ticking = false; theme(); if (stOn) stFrame(innerHeight); hzFrame();
 		var H = innerHeight;
 		dclFrame(H); tFrame(H);
 		if (mon) {
 			var hb = hero.getBoundingClientRect().bottom, near = false;
 			[hello, ft].forEach(function (s) { if (s) { var q = s.getBoundingClientRect(); if (q.top < H * .9 && q.bottom > 0) near = true; } });
 			if (hzOn) { var sq = svc.getBoundingClientRect(); if (sq.top < H * .5 && sq.bottom > H * .5) near = true; } /* keep the folder track clear */
+			if (stOn) { var gq = stage.getBoundingClientRect(); if (gq.top < H && gq.bottom > 0) near = true; }
 			if (dcl) { var dq = dcl.getBoundingClientRect(); if (dq.top < H && dq.bottom > 0) near = true; } /* keep the big type clear */
 			var au = $('#vp #audits'); if (au) { var aq = au.getBoundingClientRect(); if (aq.top < H * .9 && aq.bottom > 0) near = true; } /* keep the tests clear */
 			mon.classList.toggle('on', hb < H * .2 && !near && innerWidth >= 760);

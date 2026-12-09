@@ -35,8 +35,8 @@
 		if (!a) return;
 		e.preventDefault(); e.stopPropagation();
 		swap(+a.dataset.test, false);
-		var y = box.getBoundingClientRect().top + scrollY - 120;
-		scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+		if (window.FLSTAGE) window.FLSTAGE.go('audits');
+		else { var y = box.getBoundingClientRect().top + scrollY - 120; scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
 		setTimeout(function () { tabs[cur].focus({ preventScroll: true }); }, reduce ? 0 : 900);
 	}, true);
 
