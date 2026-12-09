@@ -90,7 +90,7 @@
 		dm: [
 			'Clear offer on the homepage',
 			'Analytics set up',
-			'Ad pixels installed',
+			'Social proof',
 			'Social profiles linked',
 			'Email signup on the site',
 			'Links look good when shared',

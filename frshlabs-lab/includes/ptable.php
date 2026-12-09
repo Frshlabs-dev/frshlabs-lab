@@ -154,10 +154,11 @@ function flab_pt_run( $url ) {
 
 	// each check: [label, passed, what we found (plain), how to fix (plain)]
 	$E = array();
+	$proof = $has( '/instagram\.com\/(p|reel)\/|instagram-media|tiktok\.com\/(embed|@[^\/"]+\/video)|tiktok-embed|youtube\.com\/(embed|shorts)|user[- ]generated|\bugc\b|as seen (on|in)|featured (on|in)|influencer|creators?\b|foursixty|taggbox|curator\.io|elfsight|snapwidget|juicer\.io/i' );
 	$E['dm'] = array(
 		array( 'Clear offer on the homepage', $hw >= 2 && $hw <= 14, $h1txt ? 'Your main headline: "' . wp_trim_words( $h1txt, 12 ) . '"' : 'There is no main headline on your homepage.', 'Write one headline that says what you sell and who it is for.' ),
 		array( 'Analytics set up', $ga, $ga ? 'Google Analytics or Tag Manager is installed.' : 'We could not find Google Analytics, so you cannot see where sales come from.', 'Install Google Analytics 4 through Google Tag Manager.' ),
-		array( 'Ad pixels installed', $pixels, $pixels ? 'Ad tracking pixels are installed.' : 'No Meta, TikTok or Google Ads pixel, so your ads cannot learn who buys.', 'Add the Meta Pixel, TikTok Pixel and Google Ads tag through Tag Manager.' ),
+		array( 'Social proof', $proof, $proof ? 'Creator content, customer posts or press mentions show people trust you.' : 'There is no creator content, customer posts or press mentions on your homepage.', 'Show creator videos, customer posts or "as seen in" press logos on your homepage.' ),
 		array( 'Social profiles linked', $social >= 2, $social ? sprintf( '%d social profiles are linked.', $social ) : 'Your social profiles are not linked from your site.', 'Link your main social profiles in the header or footer.' ),
 		array( 'Email signup on the site', $emailIn > 0 || $esp, ( $emailIn || $esp ) ? 'Visitors can join your email list.' : 'There is no way to join your email list.', 'Add an email signup with a reason to join, like a discount or a free guide.' ),
 		array( 'Links look good when shared', $og >= 3 && '' !== $ogimg, ( $og >= 3 && $ogimg ) ? 'Shared links show your title and image.' : 'Shared links show no image or the wrong text.', 'Add a share image and title (Open Graph tags) to your pages.' ),
