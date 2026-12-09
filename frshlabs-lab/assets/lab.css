@@ -1775,3 +1775,34 @@ html.th-lt #vp .fln2{border-bottom-color:color-mix(in srgb,var(--nk) 18%,transpa
 #vp .sta.open .ssl{color:#FF0000}
 #vp .sta.open:hover .ssl{color:#fff}
 #vp #hello .inln{margin-bottom:22px}
+/* v4.96 case file view toggle (Scroll / Grid) */
+#vp #services .svact{grid-column:2;grid-row:1;align-self:center;justify-self:end;display:flex;align-items:center;gap:12px}
+#vp #services .svtg{display:flex;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(244,243,238,.3)}
+#vp #services .svtg button{all:unset;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;line-height:1;padding:10px 14px;border-radius:999px;color:rgba(244,243,238,.7);transition:background .25s,color .25s}
+#vp #services .svtg button:hover{color:#F4F3EE}
+#vp #services .svtg button[aria-pressed="true"]{background:#F4F3EE;color:#0A0C00}
+#vp #services .svtg button:focus-visible{outline:2px solid #FF0000;outline-offset:2px}
+@media (max-width:899px){#vp #services .svtg{display:none}#vp #services .svact{grid-column:1;grid-row:3;justify-self:start}}
+#vp #services.hz.gv .cgrid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 14px;transform:none!important}
+@media (max-width:1279px){#vp #services.hz.gv .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#vp #services.hz.gv .sfd{height:300px;--hze:1!important;--rr:0deg!important}
+#vp #services.hz.gv .sfd .sq{font-size:16px}
+#vp #services.hz.gv .sfd .sfp{font-size:11.5px}
+/* v4.96 intake budget slider */
+#vp .bud{margin-top:16px}
+#vp .bud .budh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#vp .bud .budv{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;letter-spacing:-.04em;color:#F4F3EE}
+#vp .bud .budv small{font-size:11px;font-weight:400;letter-spacing:0;color:rgba(244,243,238,.55)}
+#vp .bud .budt{position:relative;height:30px;margin:8px 0 2px}
+#vp .bud .budr{position:absolute;left:0;right:0;top:14px;height:1px;background:rgba(244,243,238,.25)}
+#vp .bud .budf{position:absolute;left:0;top:13px;height:3px;width:40%;background:#FF0000}
+#vp .bud .budk{position:absolute;top:6px;left:40%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#FF0000;box-shadow:0 0 0 3px #121309;pointer-events:none}
+#vp .bud .budt i{position:absolute;top:9px;width:1px;height:11px;background:rgba(244,243,238,.35)}
+#vp .bud input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#vp .bud input[type=range]:focus-visible+*{outline:none}
+#vp .bud .budt:focus-within .budk{box-shadow:0 0 0 3px #121309,0 0 0 5px #FF0000}
+#vp .bud .buds{display:flex;justify-content:space-between;font-size:10px;color:rgba(244,243,238,.45)}
+#vp #flstage #services.hz.gv .hzpin,#vp #services.hz.gv .hzpin{height:auto;min-height:0;overflow:visible}
+#vp #services.hz.gv #fold{flex:none;display:block}
+#vp #services.hz.gv .cgrid{padding-top:30px}
+#vp #services.hz.gv .cgrid{align-items:start}#vp #services.hz.gv .sfd.red{height:auto;min-height:300px}

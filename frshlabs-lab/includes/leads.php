@@ -44,6 +44,7 @@ function flab_handle_request() {
 		'name'     => sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ),
 		'city'     => sanitize_text_field( wp_unslash( $_POST['city'] ?? '' ) ),
 		'services' => array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['services'] ?? array() ) ),
+		'budget'   => sanitize_text_field( wp_unslash( $_POST['budget'] ?? '' ) ),
 		'ref'      => sanitize_text_field( wp_unslash( $_POST['ref'] ?? '' ) ),
 		'visits'   => absint( $_POST['visits'] ?? 0 ),
 		'conv'     => (float) ( $_POST['conv'] ?? 0 ),

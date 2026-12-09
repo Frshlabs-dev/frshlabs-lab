@@ -727,3 +727,35 @@
 	tick();
 	setInterval(tick, 15000);
 })();
+
+/* intake budget slider: stepped ranges, value carried in the hidden "budget" field */
+(function () {
+	[].slice.call(document.querySelectorAll('#vp .bud')).forEach(function (b) {
+		var r = [];
+		try {
+			r = JSON.parse(b.getAttribute('data-r') || '[]');
+		} catch (e) {}
+		var s = b.querySelector('input[type=range]'),
+			t = b.querySelector('.budt'),
+			out = b.querySelector('.budv'),
+			hid = b.querySelector('#fbudv') || b.querySelector('input[name=budget]');
+		if (!s || !r.length) return;
+		var max = r.length - 1;
+		for (var i = 0; i <= max; i++) {
+			var k = document.createElement('i');
+			k.style.left = (i / max) * 100 + '%';
+			t.insertBefore(k, s);
+		}
+		function up() {
+			var v = +s.value,
+				p = (v / max) * 100 + '%';
+			b.querySelector('.budf').style.width = p;
+			b.querySelector('.budk').style.left = p;
+			out.firstChild.textContent = r[v];
+			s.setAttribute('aria-valuetext', r[v]);
+			if (hid) hid.value = r[v];
+		}
+		s.addEventListener('input', up);
+		up();
+	});
+})();

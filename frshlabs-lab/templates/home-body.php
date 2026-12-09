@@ -21,7 +21,7 @@
 
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<div class="svhd"><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="m">We're a digital marketing agency leading in innovation, working with startups, businesses and corporations in different industries to develop unique digital marketing experiences. We build digital marketing services around your brand's goals, plan them with you, and consult you at every step from idea to launch.</p></div></div>
+<div class="svhd"><div class="svact"><div class="svtg" role="group" aria-label="Case file view"><button type="button" data-v="scroll" aria-pressed="true">Scroll</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a></div><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="m">We're a digital marketing agency leading in innovation, working with startups, businesses and corporations in different industries to develop unique digital marketing experiences. We build digital marketing services around your brand's goals, plan them with you, and consult you at every step from idea to launch.</p></div></div>
 <?php include FLAB_DIR . 'templates/services-folders.php'; ?>
 </section>
 
@@ -67,6 +67,7 @@
 <div style="margin-top:14px"><label class="mono" for="city">Select City</label><select id="city" name="city" required><option value=""></option><option>Miami</option><option>NYC</option><option>Philly</option><option>Los Angeles</option><option>Lehigh Valley</option></select></div>
 <fieldset style="border:0;padding:0;margin:16px 0 0"><legend class="mono">Services Needed</legend>
 <div id="svn" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><?php foreach(array('Consultancy','Digital Marketing','Web/App Dev.','UI/UX Design','SEO','Ecommerce','Advertising','Videography') as $sv): ?><label class="chk"><input type="checkbox" name="services[]" value="<?php echo esc_attr($sv); ?>"><?php echo esc_html($sv); ?></label><?php endforeach; ?></div></fieldset>
+<?php echo flab_budget_markup(); // phpcs:ignore ?>
 <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <button class="lr" id="fgo" type="submit" style="margin-top:18px"><i></i>Let's Talk</button><div id="fo" class="mono" role="status" style="margin-top:10px;color:rgba(255,255,255,.75);text-transform:none;font-size:11px"></div>
 <div class="m" style="font-size:10px;margin-top:12px;line-height:1.5">By submitting, you agree to our <a href="<?php echo esc_url(get_privacy_policy_url()?:home_url('/privacy-policy/')); ?>" style="color:#fff">Privacy Policy</a>.</div></form>

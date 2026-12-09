@@ -119,3 +119,19 @@ function flab_media_url( $rel ) {
 	}
 	return apply_filters( 'flab_media_cdn', 'https://cdn.jsdelivr.net/gh/Frshlabs-dev/frshlabs-lab@main/media/' ) . $rel;
 }
+
+/** Monthly budget ranges for the intake slider. */
+function flab_budget_ranges() {
+	return apply_filters( 'flab_budget_ranges', array( 'Under $2.5k', '$2.5k – $5k', '$5k – $10k', '$10k – $25k', '$25k – $50k', '$50k+' ) );
+}
+
+/** Stepped budget slider; $field is the input that carries the value (a hidden input, or a CF7 hidden tag). */
+function flab_budget_markup( $field = '' ) {
+	$r = flab_budget_ranges();
+	if ( '' === $field ) {
+		$field = '<input type="hidden" name="budget" id="fbudv" value="' . esc_attr( $r[2] ) . '">';
+	}
+	return '<div class="bud" data-r="' . esc_attr( wp_json_encode( $r ) ) . '"><div class="budh"><label class="mono" for="fbud">Monthly budget</label><output class="budv" id="fbudo" for="fbud">' . esc_html( $r[2] ) . '<small> / month</small></output></div>'
+		. '<div class="budt"><span class="budr"></span><span class="budf"></span><span class="budk"></span><input type="range" id="fbud" min="0" max="' . ( count( $r ) - 1 ) . '" step="1" value="2" aria-valuetext="' . esc_attr( $r[2] ) . '"></div>'
+		. '<div class="buds mono"><span>' . esc_html( $r[0] ) . '</span><span>' . esc_html( end( $r ) ) . '</span></div>' . $field . '</div>';
+}

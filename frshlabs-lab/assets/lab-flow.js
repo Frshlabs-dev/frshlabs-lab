@@ -620,6 +620,12 @@
 		hzCards.forEach(function (c, i) {
 			c.style.setProperty('--rr', hzOn ? REST[i % REST.length] + 'deg' : '0deg');
 		});
+		if (hzOn && svc.classList.contains('gv')) {
+			hzMax = 0; /* grid view: every file on the table at once, no sideways track */
+			grid.style.transform = '';
+			svc.style.height = '';
+			return;
+		}
 		if (hzOn) {
 			var last = hzCards[hzCards.length - 1];
 			if (stOn) {
@@ -654,7 +660,7 @@
 		return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 	}
 	function hzFrame() {
-		if (!hzOn) return;
+		if (!hzOn || svc.classList.contains('gv')) return;
 		var r = svc.getBoundingClientRect(),
 			span = svc.offsetHeight - pin.offsetHeight,
 			k = hzKo != null ? hzKo : span > 0 ? cl((56 - r.top) / span, 0, 1) : 0,
@@ -802,7 +808,17 @@
 			if (window.FLBENTO_PLACE) window.FLBENTO_PLACE();
 		}
 		scn.forEach(function (o) {
-			if (o.id === 'services') o.len = Math.max(H * 0.3, hzMax * 1.15 + H * 0.3);
+			if (o.id === 'services') {
+				var hpn = $('.hzpin', o.el);
+				if (svc && svc.classList.contains('gv') && hpn) {
+					hpn.style.transform = '';
+					o.over = Math.max(0, hpn.offsetTop + hpn.scrollHeight + 24 - (pinH - 8));
+					o.len = H * 0.55 + o.over * 1.3;
+				} else {
+					o.over = 0;
+					o.len = Math.max(H * 0.3, hzMax * 1.15 + H * 0.3);
+				}
+			}
 			else if (o.id === 's3') o.len = H * 5;
 			else {
 				o.inner.style.transform = '';
@@ -896,6 +912,13 @@
 		if (o.id === 'svcintro' && o.hh && mode !== 'off') {
 			svcScene(o, mode, x, pinH);
 			return;
+		}
+		if (o.id === 'services') {
+			var hpz = $('.hzpin', o.el);
+			if (hpz) {
+				var tz = o.over ? (mode === 'hold' ? -x * o.over : mode === 'out' ? -o.over : 0) : 0;
+				hpz.style.transform = tz ? 'translate3d(0,' + tz.toFixed(1) + 'px,0)' : '';
+			}
 		}
 		if (o.inner) {
 			var ty = mode === 'hold' ? -x * (o.over || 0) : mode === 'out' ? -(o.over || 0) : 0;
@@ -1166,5 +1189,34 @@
 	}
 	addEventListener('scroll', onScroll, { passive: true });
 	addEventListener('resize', onScroll);
+	/* case files: Scroll (sideways track) or Grid (every file at once); the choice is remembered per visitor */
+	(function () {
+		var tg = $('#vp #services .svtg');
+		if (!tg || !svc) return;
+		var bs = $$('button', tg);
+		function set(g, jump) {
+			svc.classList.toggle('gv', g);
+			bs.forEach(function (b) {
+				b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === 'grid') === g));
+			});
+			try {
+				localStorage.setItem('flabCfView', g ? 'grid' : 'scroll');
+			} catch (e) {}
+			hzSetup();
+			if (typeof stMeasure === 'function') stMeasure();
+			if (jump && stOn) stGo('services', true);
+			onScroll();
+		}
+		bs.forEach(function (b) {
+			b.addEventListener('click', function () {
+				set(b.getAttribute('data-v') === 'grid', true);
+			});
+		});
+		var saved = null;
+		try {
+			saved = localStorage.getItem('flabCfView');
+		} catch (e) {}
+		if (saved === 'grid') set(true, false);
+	})();
 	frame();
 })();
