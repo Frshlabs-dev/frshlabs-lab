@@ -89,9 +89,9 @@ function flab_stations() {
 		$flab_h    = (int) $flab_t->format( 'G' );
 		$flab_open = $flab_h >= 9 && $flab_h < 18 && (int) $flab_t->format( 'N' ) < 6;
 		printf(
-			'<a class="sta fl-ink%13$s" href="%1$s" data-tz="%5$s"><span class="top"><span class="mono sst"><span class="pulse"></span><span class="ssl">%9$s</span></span><span class="mono stz">%10$s</span></span><span class="ct">%4$s</span><span class="clk"><span class="hm">%11$s</span><span class="ap">%12$s</span></span><svg class="ret" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-opacity=".3"/><circle cx="50" cy="50" r="14" fill="none" stroke="#fff" stroke-opacity=".3"/><path d="M50 10v80M10 50h80" stroke="#fff" stroke-opacity=".25"/><circle cx="%6$d" cy="%7$d" r="3" fill="#FF0000"/></svg><span class="go2"><span>Digital marketing in %8$s</span><span aria-hidden="true">→</span></span></a>',
+			'<a class="sta%13$s" href="%1$s" data-tz="%5$s"><span class="top"><span class="mono sst"><span class="pulse"></span><span class="ssl">%9$s</span></span><span class="mono stz">%10$s</span></span><span class="ct">%4$s</span><span class="clk"><span class="hm">%11$s</span><span class="ap">%12$s</span></span><svg class="ret" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-opacity=".3"/><circle cx="50" cy="50" r="14" fill="none" stroke="#fff" stroke-opacity=".3"/><path d="M50 10v80M10 50h80" stroke="#fff" stroke-opacity=".25"/><circle cx="%6$d" cy="%7$d" r="3" fill="#FF0000"/></svg><span class="go2"><span>Digital marketing in %8$s</span><span aria-hidden="true">→</span></span></a>',
 			esc_url( home_url( $s[3] ) ), esc_html( $s[0] ), esc_html( $s[4] ), esc_html( $s[1] ), esc_attr( $s[5] ), (int) $s[6][0], (int) $s[6][1], esc_html( $s[2] ),
-			$flab_open ? 'Open now' : 'After hours', esc_html( $flab_t->format( 'D · T' ) ), esc_html( $flab_t->format( 'g:i' ) ), esc_html( $flab_t->format( 'A' ) ), $flab_open ? ' open' : ''
+			$flab_open ? 'Open now' : 'After hours', esc_html( $flab_t->format( 'D · T' ) ), esc_html( $flab_t->format( 'g:i' ) ), esc_html( $flab_t->format( 'A' ) ), $flab_open ? ' open fl-ink' : ''
 		);
 	}
 	echo '</div>';

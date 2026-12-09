@@ -154,18 +154,17 @@ html.fl-light #vp #audits .pt-brand.fl-ink{border-color:#FF0000!important;box-sh
 html.fl-light #vp #audits .pt-run.pt-run{background:#FF0000!important;color:#fff!important;box-shadow:none!important;border-color:#FF0000!important}
 html.fl-light #vp #audits .pt-run.pt-run:hover{background:#0A0C00!important;border-color:#0A0C00!important}
 /* light mode pass 3 */
-html.fl-light #vp .sfd:is([data-k="1"],[data-k="3"],[data-k="5"],[data-k="7"]):not(.red){--c:#0A0C00!important}
-html.fl-light #vp .sfd:is([data-k="1"],[data-k="3"],[data-k="5"],[data-k="7"]):not(.red) .sq{color:#F4F3EE!important}
-html.fl-light #vp .sfd:is([data-k="1"],[data-k="3"],[data-k="5"],[data-k="7"]):not(.red) .sfp{color:rgba(244,243,238,.72)!important}
-html.fl-light #vp .sfd:is([data-k="1"],[data-k="3"],[data-k="5"],[data-k="7"]):not(.red) .sfp p:first-child{color:#F4F3EE!important}
-html.fl-light #vp .sfd:is([data-k="1"],[data-k="3"],[data-k="5"],[data-k="7"]):not(.red) .mono:not(.rd){color:rgba(244,243,238,.5)!important}
-html.fl-light #vp .sfd:is([data-k="1"],[data-k="3"],[data-k="5"],[data-k="7"]):not(.red) .fr2{box-shadow:0 18px 30px -18px rgba(10,12,0,.6)!important}
 html.fl-light #vp .x .bc:not(.fl-ink) .bgo:not(:hover) .ar path{stroke:#0A0C00}
 html.fl-light #vp #s3 .st.fl-ink{padding:22px 26px!important;border-radius:0!important}
-html.fl-light #vp #services .svtg button[aria-pressed="true"]{background:#0A0C00!important;color:#fff!important}
-html.fl-light #vp #services .svtg{box-shadow:inset 0 0 0 1px #0A0C00!important}
-html.fl-light #vp #services .svtg button:not([aria-pressed="true"]){color:#0A0C00!important}
 html.fl-light #vp .wyou.wyou .lr{border:1px solid #fff!important;padding:10px 16px!important;border-radius:999px!important}
+/* light mode: the call that's open goes black */
+html.fl-light #vp .wlog li.open .wcallb.wcallb,html.fl-light #vp .wlog li.open .wans.wans,html.fl-light #vp .wlog li.open .wcap.wcap{background:#0A0C00!important;border-color:#0A0C00!important}
+html.fl-light #vp .wlog li.open .wcallb.wcallb .wqt{color:#F4F3EE!important}
+html.fl-light #vp .wlog li.open .wcallb.wcallb .mono{color:rgba(244,243,238,.55)!important}
+html.fl-light #vp .wlog li.open .wans.wans,html.fl-light #vp .wlog li.open .wcap.wcap,html.fl-light #vp .wlog li.open .wcap.wcap *{color:#F4F3EE!important}
+html.fl-light #vp .wlog li.open .wans.wans .wrest{color:rgba(244,243,238,.3)!important}
+html.fl-light #vp .wlog li.open .wcap.wcap .mono{color:rgba(244,243,238,.55)!important}
+html.fl-light #vp .x .bc{transition:background .3s,border-color .3s!important}
 html.fl-light #flvr{color:#0A0C00}
 html.fl-light #flvr::before{opacity:.16}
 html.fl-light #vp #dev.fl-ink{box-shadow:none!important;border:0!important}

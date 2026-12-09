@@ -716,6 +716,7 @@
 			c.querySelector('.stz').textContent = p.weekday + ' · ' + p.timeZoneName;
 			c.querySelector('.ssl').textContent = open ? 'Open now' : 'After hours';
 			c.classList.toggle('open', open);
+			c.classList.toggle('fl-ink', open);
 		});
 	}
 	tick();
@@ -888,3 +889,16 @@
 	});
 	apply();
 })();
+
+/* light mode: a findings card turns black while you're on it */
+(function () {
+	[].forEach.call(document.querySelectorAll('#vp .x .bc'), function (b) {
+		function on() { b.classList.add('fl-ink'); }
+		function off() { if (!b.contains(document.activeElement)) b.classList.remove('fl-ink'); }
+		b.addEventListener('mouseenter', on);
+		b.addEventListener('mouseleave', off);
+		b.addEventListener('focusin', on);
+		b.addEventListener('focusout', function () { setTimeout(off, 0); });
+	});
+})();
+
