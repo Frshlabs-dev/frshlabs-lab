@@ -20,7 +20,7 @@
 	function tone(s) { return s.classList.contains('lt') ? 'lt' : 'dk'; }
 	function theme() { /* each section paints its own colour; only the top bar follows the section under it */
 		var y = 57, cur = null;
-		for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y) { cur = secs[i]; break; } }
+		for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y && secs[i].style.visibility !== 'hidden') cur = secs[i]; }
 		if (!cur) return;
 		var lt = tone(cur) === 'lt', c = C[lt ? 'lt' : 'dk'];
 		if (!vp.classList.contains(lt ? 'th-lt' : 'th-dk')) { [vp, document.documentElement].forEach(function (el) { el.classList.toggle('th-lt', lt); el.classList.toggle('th-dk', !lt); }); }
@@ -165,33 +165,67 @@
 			h.classList.add('fx-tw'); tHeads.push({ h: h, sec: sec, ws: ws });
 		});
 	});
-	function tBlocks(sec) {
-		if (sec.id === 's3') { var p = $('.dclpin', sec); return p && dclOn ? [p] : []; }
-		var root = sec.classList.contains('hz') ? $('.hzpin', sec) : sec;
-		return [].slice.call(root.children).filter(function (el) { return !/^(SCRIPT|STYLE)$/.test(el.tagName) && getComputedStyle(el).position !== 'absolute'; });
-	}
-	function tFrame(H) {
+	/* morph: each section sticks on its last screen while the next one travels up over it. During that
+	   travel the old section dissolves in place, the new one's colour fades in over it and its headline
+	   and blocks rise into the same screen. */
+	var TONE = { lt: '244,243,238', dk: '10,12,0' }, tBlk = new Map(), tX = new Map();
+	function tCache() {
 		tSecs.forEach(function (sec) {
-			var sr = sec.getBoundingClientRect();
-			if (sr.bottom < -H || sr.top > H * 2) return;
-			var x = ease(cl((H * .62 - sr.bottom) / (H * .47), 0, 1)), enter = sec.id !== 's3';
-			tBlocks(sec).forEach(function (b) {
+			var bl;
+			if (sec.id === 's3') { var pn = $('.dclpin', sec); bl = pn ? [pn] : []; }
+			else { var root = sec.classList.contains('hz') ? $('.hzpin', sec) : sec;
+				bl = [].slice.call(root.children).filter(function (el) { return !/^(SCRIPT|STYLE)$/.test(el.tagName) && getComputedStyle(el).position !== 'absolute'; }); }
+			tBlk.set(sec, bl);
+		});
+	}
+	function tStick() {
+		var H = innerHeight;
+		tSecs.forEach(function (sec, i) {
+			sec.classList.add('fx-mo'); sec.style.zIndex = 2 + i;
+			if (i < tSecs.length - 1) { sec.style.position = 'sticky'; sec.style.top = Math.min(56, H - sec.offsetHeight) + 'px'; }
+		});
+		tCache();
+	}
+	if ('ResizeObserver' in window) { var tro = new ResizeObserver(function () { tStick(); onScroll(); }); tSecs.forEach(function (sec) { tro.observe(sec); }); }
+	var tMix = false;
+	function tFrame(H) {
+		var had = tMix; tMix = false;
+		tSecs.forEach(function (sec, i) {
+			var nx = tSecs[i + 1], x = 0;
+			if (nx) { var bt = nx.getBoundingClientRect().top; x = ease(cl((H - bt) / Math.max(1, H - 56), 0, 1)); }
+			tX.set(sec, x);
+			var sr = sec.getBoundingClientRect(), prevX = i ? tX.get(tSecs[i - 1]) || 0 : 1;
+			/* one colour for the whole screen: the stuck section, the page behind and the top bar all morph
+			   from the old tone to the new one together, and the incoming section stays clear until it lands */
+			sec.style.backgroundColor = i && prevX < 1 ? 'transparent' : '';
+			if (nx && x > 0 && x < 1) {
+				var a = C[tone(sec)], c2 = C[tone(nx)], m = [0, 1, 2].map(function (k2) { return Math.round(a[k2] + (c2[k2] - a[k2]) * x); });
+				sec.style.backgroundColor = 'rgb(' + m + ')'; vp.style.backgroundColor = 'rgb(' + m + ')';
+				if (navEl) navEl.style.setProperty('background-color', 'rgba(' + m + ',.96)', 'important');
+				tMix = true;
+			}
+			sec.style.visibility = x >= 1 ? 'hidden' : '';
+			if (sr.bottom < -10 && x >= 1) return;
+			var enter = sec.id !== 's3' && i > 0;
+			(tBlk.get(sec) || []).forEach(function (b) {
 				var ty0 = +b.dataset.ty || 0, q = b.getBoundingClientRect(), top = q.top - ty0,
-					e = enter ? eOut(cl((H * 1.02 - top) / (H * .38), 0, 1)) : 1, ty = (1 - e) * 70 - x * 90;
+					e = enter ? eOut(cl((H * 1.02 - top) / (H * .45), 0, 1)) : 1, ty = (1 - e) * 90 - x * 70, sc = 1 - x * .04;
 				b.dataset.ty = ty.toFixed(1);
-				b.style.transform = (ty || x) ? 'translate3d(0,' + ty.toFixed(1) + 'px,0)' : '';
+				b.style.transform = (ty || x) ? 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')' : '';
 				b.style.opacity = (e * (1 - x)) < 1 ? (e * (1 - x)).toFixed(3) : '';
+				b.style.filter = x > .01 ? 'blur(' + (x * 8).toFixed(1) + 'px)' : '';
 			});
 		});
+		if (had && !tMix) vp.style.backgroundColor = '';
 		tHeads.forEach(function (t) {
-			var sr = t.sec.getBoundingClientRect(), x = cl((H * .66 - sr.bottom) / (H * .4), 0, 1),
-				q = t.h.getBoundingClientRect(), n = t.ws.length, win = 3;
+			var x = tX.get(t.sec) || 0, q = t.h.getBoundingClientRect(), n = t.ws.length, win = 3;
 			t.ws.forEach(function (w, i) {
-				var e = eOut(cl((H * 1.0 - q.top) / (H * .3) - i * .06, 0, 1)), d = cl((x * (n + win) - (n - 1 - i)) / win, 0, 1);
+				var e = eOut(cl((H * 1.0 - q.top) / (H * .3) - i * .06, 0, 1)), d = cl((x * 1.6 * (n + win) - (n - 1 - i)) / win, 0, 1);
 				w.style.transform = 'translate3d(0,' + ((1 - e) * 110 - d * 110).toFixed(1) + '%,0)';
 			});
 		});
 	}
+	tStick();
 
 	/* ---------- the film docks into a lab monitor ---------- */
 	var hero = $('#vp #dev'), mon = null;
@@ -229,7 +263,7 @@
 	}
 	var hzCards = [];
 	if (grid && 'MutationObserver' in window) new MutationObserver(function () { hzSetup(); onScroll(); }).observe(grid, { attributes: true, attributeFilter: ['hidden'] });
-	hzSetup(); addEventListener('resize', function () { dclSetup(); hzSetup(); });
+	hzSetup(); addEventListener('resize', function () { dclSetup(); hzSetup(); tStick(); });
 	function backOut(x) { var c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 	function hzFrame() {
 		if (!hzOn) return;

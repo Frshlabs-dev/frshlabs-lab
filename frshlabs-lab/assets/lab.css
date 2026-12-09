@@ -1416,3 +1416,5 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 /* v4.28 · hand-over between sections: headline words rise in / dissolve out */
 #vp h2.fx-tw .dw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 #vp h2.fx-tw .dwi{display:inline-block;will-change:transform}
+/* v4.29 · sections morph into each other on one screen */
+#vp section.fx-mo{border-top:0}
