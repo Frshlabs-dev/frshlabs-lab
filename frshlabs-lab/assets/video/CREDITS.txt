@@ -8,3 +8,7 @@ Beat cuts (seconds): 0, 9, 20.2, 32.2, 44.2, 54.7
 FAQ call voices: interrogator = Azure "Jenny" (angry style) generated via texttovoice.online (check its commercial-use terms before launch); agent = Google Translate TTS (unofficial) pitch- and formant-shifted to a male voice. Desk slam and static are synthesized.
 
 FAQ call bed: synthesized radio static (generated, no licence needed).
+
+Hero Launch + Grow stages (v4.13): NASA footage, not copyrighted (NASA media usage guidelines; no endorsement implied, NASA insignia not used as branding):
+- "Artemis I Launch 2022 CU tracking from Press Site" (images.nasa.gov, Artemis I Launch 2022 CU tracking from Press Site_compressed)
+- "Earth Views from the International Space Station" (images.nasa.gov, 2019)
