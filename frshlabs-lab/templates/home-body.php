@@ -21,7 +21,7 @@
 
 <section data-l="FL-02 · Active case files" id="services" class="lt sp">
 <div class="mono rd">FL-02 · Active case files</div>
-<div class="svhd"><div class="svact"><div class="svtg" role="group" aria-label="Case file view"><button type="button" data-v="scroll" aria-pressed="true">Scroll</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a></div><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="m">We're a digital marketing agency leading in innovation, working with startups, businesses and corporations in different industries to develop unique digital marketing experiences. We build digital marketing services around your brand's goals, plan them with you, and consult you at every step from idea to launch.</p></div></div>
+<div class="svhd"><a class="svq" href="<?php echo esc_url(home_url('/marketing/')); ?>"><i></i>Explore marketing services</a><h2 class="svl">Digital Marketing Agency Services</h2><div class="svb"><p class="m">We're a digital marketing agency leading in innovation, working with startups, businesses and corporations in different industries to develop unique digital marketing experiences. We build digital marketing services around your brand's goals, plan them with you, and consult you at every step from idea to launch.</p></div><div class="svtg" role="group" aria-label="Case file view"><button type="button" data-v="scroll" aria-pressed="true">Scroll</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div></div>
 <?php include FLAB_DIR . 'templates/services-folders.php'; ?>
 </section>
 
