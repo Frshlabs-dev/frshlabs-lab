@@ -1631,3 +1631,33 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #board .incta:hover{border-color:#FF0000;background:rgba(255,0,0,.1);transform:none}
 #vp #board .nbd{background:none;box-shadow:none;border-radius:0;padding:34px 0 10px}
 #vp #board .nbd::before,#vp #board .nbd::after{display:none}
+/* v4.51 EXP-07 intake on the red case file */
+#vp .sfd.red .fr2>span:first-child{display:flex;flex-direction:column;min-height:0}
+#vp .sfd .bform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;margin-top:clamp(14px,2.4vh,24px)}
+#vp .sfd .bf{display:flex;flex-direction:column;gap:6px;cursor:text}
+#vp .sfd .bf .mono{color:rgba(255,255,255,.8);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+#vp .sfd .bfw{grid-column:1/-1}
+#vp .sfd .bf input,#vp .sfd .bf textarea{all:unset;box-sizing:border-box;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#fff;border-bottom:1px solid rgba(255,255,255,.55);padding:6px 0 7px;resize:none}
+#vp .sfd .bf textarea{min-height:48px;line-height:1.5}
+#vp .sfd .bf input:focus,#vp .sfd .bf textarea:focus{border-bottom-color:#fff;border-bottom-width:2px;padding-bottom:6px}
+#vp .sfd .bf .err{border-bottom-color:#0A0C00;border-bottom-width:2px}
+#vp .sfd .bform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#vp .sfd .bfgo{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin-top:4px}
+#vp .sfd .bfgo .lr{color:#fff}
+#vp .sfd .bfo{color:#fff;font-size:11px}
+#vp .sfd .bform.sent .bf,#vp .sfd .bform.sent .bfgo .lr{opacity:.45;pointer-events:none}
+@media (max-width:560px){#vp .sfd .bform{grid-template-columns:1fr}}
+/* v4.51 specimens inside the FrshLabs Table */
+#vp #audits .pt-el{overflow:hidden}
+#vp #audits .pt-el .pt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;pointer-events:none;z-index:0;transition:opacity .3s,filter .3s}
+#vp #audits .pt-el>:not(.pt-img){position:relative;z-index:1}
+#vp #audits .pt-el:hover .pt-img{opacity:.7}
+#vp #audits .pt-el.ok .pt-img{filter:invert(1);opacity:.18}
+#vp #audits .pt-el.bad .pt-img{filter:brightness(0) invert(1);opacity:.2}
+#vp #audits .pt-el.off .pt-img{opacity:.15}
+#vp .sfd .bform{gap:10px 18px;margin-top:clamp(8px,1.6vh,18px)}
+#vp .sfd .bf textarea{min-height:30px}
+#vp .sfd .bf input,#vp .sfd .bf textarea{padding:4px 0 5px}
+#vp .sfd .bfgo{margin-top:2px}
+#vp .sfd .bfgo .lr{padding:11px 18px}
+#vp .sfd .bfgo .lr{background:#0A0C00!important}#vp .sfd .bfgo .lr:hover{background:#F4F3EE!important;color:#0A0C00}

@@ -7,6 +7,19 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The 7 elements: symbol, service name, service page, family. Same order as the table. */
+/** Specimen artwork for each element (decision 272): the original bento specimens, saved as SVG images so Google Images can index them. */
+function flab_specimens() {
+	return array(
+		'dm' => array( 'digital-marketing-specimen', 'Digital marketing specimen: a brand signal reaching its audience in waves' ),
+		'se' => array( 'seo-specimen', 'SEO specimen: search rankings climbing to number one on Google' ),
+		'lg' => array( 'lead-generation-specimen', 'Lead generation specimen: prospects flowing through a sales funnel' ),
+		'wd' => array( 'web-design-specimen', 'Web design specimen: a website wireframe being laid out' ),
+		'br' => array( 'branding-specimen', 'Branding specimen: a brand mark taking shape' ),
+		'ec' => array( 'ecommerce-specimen', 'Ecommerce specimen: a shopping cart filling with orders' ),
+		'ad' => array( 'app-development-specimen', 'App development specimen: mobile app screens loading' ),
+	);
+}
+
 function flab_pt_elements() {
 	return array(
 		'dm' => array( 'Dm', 'Digital marketing', '/marketing/', 'Growth' ),

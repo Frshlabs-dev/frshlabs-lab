@@ -33,7 +33,7 @@ function flab_handle_request() {
 	}
 	set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
 
-	$kind  = in_array( $_POST['kind'] ?? '', array( 'calculator', 'estimate' ), true ) ? sanitize_key( $_POST['kind'] ) : 'intake';
+	$kind  = in_array( $_POST['kind'] ?? '', array( 'calculator', 'estimate', 'build' ), true ) ? sanitize_key( $_POST['kind'] ) : 'intake';
 	$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
 	if ( ! is_email( $email ) ) {
 		wp_send_json_error( array( 'msg' => 'Enter a valid email.' ), 400 );
@@ -51,6 +51,7 @@ function flab_handle_request() {
 		'lift'     => sanitize_text_field( wp_unslash( $_POST['lift'] ?? '' ) ),
 		'platform' => sanitize_text_field( wp_unslash( $_POST['platform'] ?? '' ) ),
 		'estimate' => sanitize_text_field( wp_unslash( $_POST['estimate'] ?? '' ) ),
+		'idea'     => sanitize_textarea_field( wp_unslash( $_POST['idea'] ?? '' ) ),
 		'page'     => esc_url_raw( wp_unslash( $_POST['page'] ?? '' ) ),
 		'time'     => current_time( 'mysql' ),
 	);
@@ -58,9 +59,13 @@ function flab_handle_request() {
 		wp_send_json_error( array( 'msg' => 'Add your name and city.' ), 400 );
 	}
 
-	$title = 'intake' === $kind
+	if ( 'build' === $kind && ( '' === $data['name'] || '' === $data['idea'] ) ) {
+		wp_send_json_error( array( 'msg' => 'Add your name and what you want to build.' ), 400 );
+	}
+
+	$title = 'build' === $kind ? sprintf( 'Unlisted experiment · %s · %s', $data['name'], $email ) : ( 'intake' === $kind
 		? sprintf( '%s · %s · %s', $data['name'], $data['city'], $data['ref'] ?: 'Intake' )
-		: ( 'estimate' === $kind ? sprintf( 'App estimate · %s · %s', $email, $data['estimate'] ) : sprintf( 'Calculator · %s · %s/mo', $email, $data['lift'] ) );
+		: ( 'estimate' === $kind ? sprintf( 'App estimate · %s · %s', $email, $data['estimate'] ) : sprintf( 'Calculator · %s · %s/mo', $email, $data['lift'] ) ) );
 	$id = wp_insert_post( array( 'post_type' => 'flab_request', 'post_status' => 'private', 'post_title' => $title ) );
 	if ( $id && ! is_wp_error( $id ) ) {
 		foreach ( $data as $k => $v ) {

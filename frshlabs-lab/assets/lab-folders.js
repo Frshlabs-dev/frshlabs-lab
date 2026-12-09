@@ -76,3 +76,23 @@ document.addEventListener('click', function (e) {
 	}
 
 })();
+/* EXP-07 · unlisted experiment: a short intake right on the red case file (decision 272) */
+(function () {
+	var f = document.getElementById('bform'); if (!f) return;
+	var o = document.getElementById('bfo'), ok = function (v) { return /^\S+@\S+\.\S+$/.test(v); };
+	f.addEventListener('submit', function (ev) {
+		ev.preventDefault();
+		var n = f.elements.name, e = f.elements.email, i = f.elements.idea;
+		[n, e, i].forEach(function (x) { x.classList.remove('err'); });
+		if (!n.value.trim()) { n.classList.add('err'); o.textContent = 'Add your name.'; n.focus(); return; }
+		if (!ok(e.value)) { e.classList.add('err'); o.textContent = 'Add a valid email.'; e.focus(); return; }
+		if (!i.value.trim()) { i.classList.add('err'); o.textContent = 'Tell us what you want to build.'; i.focus(); return; }
+		var fd = new FormData(f); fd.append('action', 'flab_request'); fd.append('kind', 'build'); fd.append('nonce', (window.FLAB || {}).nonce || ''); fd.append('page', location.href);
+		var b = f.querySelector('button'); b.disabled = true; o.textContent = 'Sending…';
+		if ((window.FLAB || {}).demo) { setTimeout(function () { f.classList.add('sent'); o.textContent = "Got it. We'll be in touch."; }, 600); return; }
+		fetch((window.FLAB || {}).ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+			if (j && j.success) { f.classList.add('sent'); o.textContent = "Got it. We'll be in touch."; }
+			else { b.disabled = false; o.textContent = (j && j.data && j.data.msg) || "That didn't send. Try again."; }
+		}).catch(function () { b.disabled = false; o.textContent = "That didn't send. Try again."; });
+	});
+})();
