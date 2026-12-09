@@ -12,3 +12,7 @@ FAQ call bed: synthesized radio static (generated, no licence needed).
 Hero Launch + Grow stages (v4.13): NASA footage, not copyrighted (NASA media usage guidelines; no endorsement implied, NASA insignia not used as branding):
 - "Artemis I Launch 2022 CU tracking from Press Site" (images.nasa.gov, Artemis I Launch 2022 CU tracking from Press Site_compressed)
 - "Earth Views from the International Space Station" (images.nasa.gov, 2019)
+Hero Disrupt + Develop stages (v4.15): NASA footage, not copyrighted:
+- "NASA Conducts Long Duration Hot Fire of RS-25 Certification Test" (SSC_2023-03-21_RS-25_Engine_Test)
+- "B-Roll: NASA's Michoud Assembly Facility assemble main structures of NASA's SLS" (MAF_20191204_SLSAssembly-B-roll-UHD)
+- "Artemis I Launch Rollout - Aerials" (KSC-20220816-MH-RLB01-0001)
