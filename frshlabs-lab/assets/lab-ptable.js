@@ -54,6 +54,56 @@
 		$('ptlog').appendChild(l);
 		while ($('ptlog').children.length > 14) $('ptlog').firstChild.remove();
 	}
+	/* idle: a quiet demo scan runs in the brand tile until someone types their site */
+	var IDLE = [
+			['dm', 'Clear offer on the homepage', 1], ['dm', 'Analytics set up', 1], ['se', 'Page title', 1], ['se', 'Business details for Google', 0],
+			['lg', 'Clear next step', 1], ['lg', 'Offer for visitors not ready to buy', 0], ['av', 'Meta Pixel', 1], ['av', 'Retargeting ready', 0],
+			['wd', 'Set up for phones', 1], ['wd', 'Fast first response', 0], ['br', 'Consistent name', 1], ['br', 'Share image', 0],
+			['ec', 'Shipping shown early', 1], ['ec', 'Abandoned cart emails', 0], ['ad', 'App Store link', 1], ['se', 'Images described', 0]
+		],
+		NAMES = { dm: 'digital marketing', se: 'seo', lg: 'lead generation', av: 'advertising', wd: 'web design', br: 'branding', ec: 'ecommerce', ad: 'app development' },
+		idleT = null,
+		idleI = 0;
+	function idleOn() {
+		return !busy && !R && !clean(u.value) && !root.classList.contains('done');
+	}
+	function idleLine() {
+		var c = IDLE[idleI++ % IDLE.length];
+		if (idleI % 4 === 1) log('scanning ' + NAMES[c[0]] + '…', 'idl');
+		log((c[2] ? '✓ ' : '✕ ') + c[1].toLowerCase(), c[2] ? 'p idl' : 'f idl');
+	}
+	function idleStart() {
+		if (idleT || !idleOn()) return;
+		$('ptlog').classList.add('idle');
+		if (reduce) {
+			for (var k = 0; k < 8; k++) idleLine();
+			idleT = true;
+			return;
+		}
+		idleLine();
+		idleT = setInterval(function () {
+			if (!idleOn()) return idleStop();
+			if (document.hidden) return;
+			var r = sec.getBoundingClientRect();
+			if (r.bottom < 0 || r.top > innerHeight) return;
+			idleLine();
+		}, 1100);
+	}
+	function idleStop() {
+		if (!idleT) return;
+		if (idleT !== true) clearInterval(idleT);
+		idleT = null;
+		[].slice.call($('ptlog').querySelectorAll('.idl')).forEach(function (l) {
+			l.remove();
+		});
+		$('ptlog').classList.remove('idle');
+	}
+	u.addEventListener('input', function () {
+		if (clean(u.value)) idleStop();
+		else setTimeout(idleStart, 400);
+	});
+	setTimeout(idleStart, 600);
+
 	function reset() {
 		els.forEach(function (el) {
 			el.className = 'pt-el';
@@ -188,6 +238,7 @@
 			u.focus();
 			return;
 		}
+		idleStop();
 		busy = true;
 		go.disabled = true;
 		go.textContent = 'Running…';
