@@ -105,8 +105,15 @@
 			v.defaultMuted = true;
 			v.preload = 'auto';
 			var started = false,
+				direct = function () {
+					/* stream the file straight from the server */
+					if (v.getAttribute('src') && v.getAttribute('src').indexOf('blob:') !== 0) return;
+					v.src = VS + ver;
+				},
 				go = function () {
-					/* v4.88 (decision 309): the poster paints first; the film is then downloaded whole into memory so scroll-scrubbing never waits on the network */
+					/* v4.88/4.90.1 (decisions 309, 312): the poster paints first; the film is then downloaded whole into memory
+					   so scroll-scrubbing never waits on the network. If that download is blocked, stalls or the browser refuses
+					   the in-memory copy, it streams the file directly instead; frame sheets are the last resort. */
 					if (started) return;
 					started = true;
 					if (window.fetch && window.URL && URL.createObjectURL) {
@@ -116,12 +123,16 @@
 								return r.blob();
 							})
 							.then(function (b) {
-								v.src = URL.createObjectURL(b);
+								if (!useV && !v.getAttribute('src')) v.src = URL.createObjectURL(b);
 							})
-							.catch(function () {
-								if (!v.getAttribute('src')) v.src = VS + ver;
-							});
-					} else v.src = VS + ver;
+							.catch(direct);
+						setTimeout(function () {
+							if (!useV && !v.getAttribute('src')) direct();
+						}, 6000);
+					} else direct();
+					setTimeout(function () {
+						if (!useV) fallBack();
+					}, 20000);
 				};
 			if (document.readyState === 'complete') setTimeout(go, 50);
 			else
@@ -140,7 +151,8 @@
 				cv.hidden = true;
 			});
 			v.addEventListener('error', function () {
-				fallBack(true);
+				if ((v.getAttribute('src') || '').indexOf('blob:') === 0) direct();
+				else fallBack(true);
 			});
 		} else fallBack();
 		function pump() {
