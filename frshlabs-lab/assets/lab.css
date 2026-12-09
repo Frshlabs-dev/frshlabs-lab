@@ -2083,3 +2083,6 @@ html.th-lt #vp .fln2{border-bottom-color:#0A0C00!important}
 #vp .fln2>nav>button.mg-x::before{background:var(--nk)!important}
 #vp .fln2>nav>a.flph{width:auto}
 #vp .fln2>nav>button.mg-x{box-shadow:none!important;border-radius:0!important}
+/* v4.81: menu tiles appear without the staggered slide, so quick in-and-out hovers can't leave half-faded tiles (decision 302) */
+#vp .mega .mg-t,#vp .mega.on .mg-t{transition:background .2s!important;transform:none!important;opacity:1!important}
+#vp .mega{transition:opacity .15s!important}

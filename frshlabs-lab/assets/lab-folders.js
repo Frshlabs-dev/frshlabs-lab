@@ -76,7 +76,7 @@ document.addEventListener('click', function (e) {
 	}
 
 })();
-/* EXP-07 · unlisted experiment: the same Lab intake as the bottom of the page, on the red case file (decision 274) */
+/* EXP-08 · unlisted experiment: the same Lab intake as the bottom of the page, on the red case file (decision 274) */
 (function () {
 	var f = document.getElementById('bform'); if (!f) return;
 	var o = document.getElementById('bfo'), ok = function (v) { return /^\S+@\S+\.\S+$/.test(v); };
@@ -87,7 +87,7 @@ document.addEventListener('click', function (e) {
 		if (!n.value.trim()) { n.classList.add('err'); o.textContent = 'Add your name.'; n.focus(); return; }
 		if (!ok(e.value)) { e.classList.add('err'); o.textContent = 'Add a valid email.'; e.focus(); return; }
 		if (!c.value) { c.classList.add('err'); o.textContent = 'Select a city.'; c.focus(); return; }
-		var fd = new FormData(f); fd.append('action', 'flab_request'); fd.append('kind', 'intake'); fd.append('ref', 'EXP-07'); fd.append('nonce', (window.FLAB || {}).nonce || ''); fd.append('page', location.href);
+		var fd = new FormData(f); fd.append('action', 'flab_request'); fd.append('kind', 'intake'); fd.append('ref', 'EXP-08'); fd.append('nonce', (window.FLAB || {}).nonce || ''); fd.append('page', location.href);
 		var b = f.querySelector('button'); b.disabled = true; o.textContent = 'Sending…';
 		var done = function () { f.classList.add('sent'); o.textContent = 'Lab request logged. A strategist replies within one business day.'; if (window.dataLayer) dataLayer.push({ event: 'lab_request', form: 'exp-07' }); };
 		if ((window.FLAB || {}).demo) { setTimeout(done, 600); return; }
