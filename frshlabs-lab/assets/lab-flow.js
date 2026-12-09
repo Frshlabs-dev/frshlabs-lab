@@ -184,7 +184,7 @@
 	}
 	function tStick() {
 		if (stOn) return;
-		var H = innerHeight; tGap = Math.round(H * .55);
+		var H = innerHeight; tGap = Math.round(H * (innerWidth < 900 ? .32 : .55));
 		tSecs.forEach(function (sec, i) {
 			sec.classList.add('fx-mo'); sec.style.zIndex = 2 + i;
 			if (i < tSecs.length - 1) { sec.style.position = 'sticky'; sec.style.top = Math.min(56, H - sec.offsetHeight) + 'px'; }
@@ -242,6 +242,8 @@
 			});
 		});
 	}
+	/* phones and tablets: the same all-dark frame as desktop, so tones never flip between sections (decision 278) */
+	if (innerWidth < 900) $$('#vp section.lt').forEach(function (sec) { sec.classList.remove('lt'); sec.classList.add('dk', 'was-lt'); });
 	tStick();
 
 	/* ---------- the film docks into a lab monitor ---------- */
@@ -471,6 +473,9 @@
 		}
 	}
 	stBuild();
+	/* a tablet turned between portrait and landscape crosses the full-screen breakpoint: rebuild the page for the new layout */
+	(function () { var wide = innerWidth >= 900, rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if ((innerWidth >= 900) !== wide) { var y = scrollY / Math.max(1, document.documentElement.scrollHeight); try { sessionStorage.setItem('flab_y', y); } catch (e) {} location.reload(); } }, 350); });
+		try { var sy = sessionStorage.getItem('flab_y'); if (sy != null) { sessionStorage.removeItem('flab_y'); setTimeout(function () { scrollTo(0, +sy * document.documentElement.scrollHeight); }, 120); } } catch (e) {} })();
 
 	var ticking = false;
 	function frame() {
@@ -484,7 +489,7 @@
 			if (stOn) { var gq = flst.getBoundingClientRect(); if (gq.top < H && gq.bottom > 0) near = true; }
 			if (dcl) { var dq = dcl.getBoundingClientRect(); if (dq.top < H && dq.bottom > 0) near = true; } /* keep the big type clear */
 			var au = $('#vp #audits'); if (au) { var aq = au.getBoundingClientRect(); if (aq.top < H * .9 && aq.bottom > 0) near = true; } /* keep the tests clear */
-			mon.classList.toggle('on', hb < H * .2 && !near && innerWidth >= 760);
+			mon.classList.toggle('on', hb < H * .2 && !near && innerWidth >= 900);
 		}
 		if (wm && ft) { var f = ft.getBoundingClientRect(), p = cl((H - f.top) / Math.max(1, f.height), 0, 1); wm.style.transform = 'translateY(' + (60 - p * 45) + '%)'; }
 		if (!hover && cards.length) {

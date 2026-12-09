@@ -1537,8 +1537,8 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svq{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(24px,2.4vw,40px);letter-spacing:-.06em;line-height:1.02;color:inherit}
 #vp #services .svl{font-weight:600;font-size:clamp(13px,1.05vw,16px);line-height:1.5;margin:12px 0 6px;max-width:62ch}
 #vp #services .svb{font-size:13px;line-height:1.7;margin:0;max-width:66ch}
-#vp #flstage #services.was-lt .svq,#vp #flstage #services.was-lt .svl{color:#F4F3EE}
-#vp #flstage #services.was-lt .svb{color:rgba(244,243,238,.68)}
+#vp #services.was-lt .svq,#vp #services.was-lt .svl{color:#F4F3EE}
+#vp #services.was-lt .svb{color:rgba(244,243,238,.68)}
 #vp #services .svhd{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;align-items:start}
 #vp #services .svq{grid-column:1/-1}
 #vp #services .svl{margin:10px 0 0}#vp #services .svb{margin:10px 0 0}
@@ -1550,9 +1550,9 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svq:hover,#vp #services .svq:focus-visible{color:#FF0000;outline:none}
 #vp #services .svl{margin:0;font-weight:700;font-size:clamp(22px,2.35vw,40px);line-height:1.08;letter-spacing:-.045em;max-width:22ch;text-wrap:balance}
 #vp #services .svb{margin:0;font-size:13px;line-height:1.75;max-width:54ch;padding-left:18px;border-left:2px solid #FF0000}
-#vp #flstage #services.was-lt .svq,#vp #flstage #services.was-lt .svl{color:#F4F3EE}
-#vp #flstage #services.was-lt .svq:hover{color:#FF0000}
-#vp #flstage #services.was-lt .svb{color:rgba(244,243,238,.66)}
+#vp #services.was-lt .svq,#vp #services.was-lt .svl{color:#F4F3EE}
+#vp #services.was-lt .svq:hover{color:#FF0000}
+#vp #services.was-lt .svb{color:rgba(244,243,238,.66)}
 #vp #services .sfd{cursor:pointer}
 #vp #services .sfd .fau::after{content:"";position:absolute;inset:0;z-index:2}
 #vp #services .sfd:has(.fau:hover){transform:translateY(-6px)}
@@ -1569,7 +1569,7 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svl{order:1;margin:0;font-weight:500;font-size:clamp(19px,2.05vw,34px);line-height:1.16;letter-spacing:-.05em;max-width:40ch;text-wrap:balance}
 #vp #services .svb{order:2;margin:clamp(10px,1.6vh,16px) 0 0;padding:0;border:0;font-size:13px;line-height:1.65;max-width:92ch}
 #vp #services .svq{order:3;grid-column:auto;margin:clamp(8px,1.2vh,12px) 0 0;padding:0;border:0;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.4;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-#vp #flstage #services.was-lt .svb{color:rgba(244,243,238,.6)}
+#vp #services.was-lt .svb{color:rgba(244,243,238,.6)}
 #vp #services .svl{font-size:clamp(18px,1.8vw,30px)}
 #vp #services .svb{font-size:12.5px;max-width:100ch}
 #vp #services .svhd{margin-bottom:clamp(26px,4.5vh,48px)}
@@ -1595,7 +1595,7 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svl{grid-column:1;grid-row:1}
 #vp #services .svb{grid-column:1;grid-row:2}
 #vp #services .svq.lr{grid-column:2;grid-row:1/3;align-self:end;justify-self:end;margin:0;padding:14px 22px;border:0;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.12em;line-height:1;color:#fff;white-space:nowrap}
-#vp #flstage #services.was-lt .svq.lr,#vp #flstage #services.was-lt .svq.lr:hover{color:#fff}
+#vp #services.was-lt .svq.lr,#vp #services.was-lt .svq.lr:hover{color:#fff}
 #vp #services .svq.lr:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:899px){#vp #services .svhd{grid-template-columns:1fr}#vp #services .svq.lr{grid-column:1;grid-row:3;justify-self:start;margin-top:14px}}
 /* v4.40 FAQ: calls flow in two independent columns, so an open transcript only pushes its own column */
@@ -1610,7 +1610,7 @@ footer#ft #wm .flogo{display:block;width:100%;height:auto}
 #vp #services .svq{grid-column:2;grid-row:2;align-self:end;justify-self:end;display:inline-flex;align-items:center;gap:10px;margin:0;padding:12px 20px;border:1px solid rgba(244,243,238,.32);border-radius:999px;background:transparent;color:#F4F3EE;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;line-height:1;white-space:nowrap;transition:border-color .2s,background .2s}
 #vp #services .svq i{width:6px;height:6px;border-radius:50%;background:#FF0000;display:block}
 #vp #services .svq:hover{border-color:#FF0000;background:rgba(255,0,0,.1);color:#F4F3EE}
-#vp #flstage #services.was-lt .svq,#vp #flstage #services.was-lt .svq:hover{color:#F4F3EE}
+#vp #services.was-lt .svq,#vp #services.was-lt .svq:hover{color:#F4F3EE}
 @media (max-width:899px){#vp #services .svhd{grid-template-columns:1fr}#vp #services .svq{grid-column:1;grid-row:3;justify-self:start}}
 /* v4.43 measurement ruler on every section: one ruler on the full-screen stage (desktop), one per section on mobile */
 #vp #flstage .stpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:6;pointer-events:none;color:#F4F3EE;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 8px),repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 40px);background-size:6px 100%,14px 100%;background-repeat:no-repeat;opacity:.35}
@@ -1774,3 +1774,44 @@ footer#ft a:hover{color:#FF0000}
 #vp .sfd .bfgo .lr:hover,#vp .sfd .bfgo .lr:focus-visible{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #0A0C00!important}
 #vp .sfd .bfgo .lr:hover i{background:#FF0000!important}
 @media (prefers-reduced-motion:reduce){#vp .lr::before,#vp #audits .pt-run::before,#vp #services .svq::before,#vp #board .incta::before{transition:none}}
+/* v4.57 phones and tablets (decision 278) */
+@media (max-width:899px){
+#vp section.was-lt{background-color:#0A0C00;color:#F4F3EE}
+#vp section.was-lt h2,#vp section.was-lt .h,#vp section.was-lt .inhint{color:#F4F3EE}
+#vp section.was-lt p.m,#vp section.was-lt>p,#vp section.was-lt .hd+p{color:rgba(244,243,238,.72)}
+#vp section.was-lt .mono:not(.rd){color:rgba(244,243,238,.6)}
+#vp section.was-lt .rd{color:#FF0000}
+#vp .vxskip{white-space:nowrap}
+#vp .flnav .lr{padding:7px 11px!important}
+#vp #services .svl{font-size:clamp(20px,6vw,28px)}
+#vp #board .hd{flex-wrap:wrap;gap:12px}
+#vp #hello>div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+}
+@media (max-width:1099px){#vp .secl{display:none!important}}
+/* v4.58 Services menu: flush under the nav, page locked while open, close button, fits the screen */
+#vp .mega{top:var(--mgt,56px);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);overflow:hidden;padding-top:clamp(10px,1.8vh,20px)}
+html.mg-lock,html.mg-lock body{overflow:hidden!important;overscroll-behavior:none}
+#vp .mg-bar{flex:none;display:flex;justify-content:space-between;align-items:center}
+#vp .mg-lbl{color:rgba(244,243,238,.5);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+#vp .mg-x{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#F4F3EE;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(244,243,238,.3);transition:box-shadow .2s,color .2s}
+#vp .mg-x i{position:relative;width:10px;height:10px}
+#vp .mg-x i::before,#vp .mg-x i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:currentColor;transform:translateX(-50%) rotate(45deg);transition:transform .25s}
+#vp .mg-x i::after{transform:translateX(-50%) rotate(-45deg)}
+#vp .mg-x:hover,#vp .mg-x:focus-visible{box-shadow:inset 0 0 0 1.5px #FF0000;color:#FF0000;outline:none}
+#vp .mg-x:hover i::before{transform:translateX(-50%) rotate(135deg)}#vp .mg-x:hover i::after{transform:translateX(-50%) rotate(45deg)}
+#vp .mg-grid{flex:1;min-height:0;height:auto}
+#vp .mg-t{min-height:0}
+#vp .mg-bd{min-height:0}
+@media (max-height:820px) and (min-width:900px){#vp .mg-t{padding:14px 16px;gap:8px}#vp .mg-in span{font-size:9.5px;padding:2px 6px}#vp .mg-d{font-size:11.5px;line-height:1.4}#vp .mg-dm .mg-d{font-size:12.5px}#vp .mg-nm{font-size:clamp(16px,1.4vw,22px)}#vp .mg-dm .mg-nm{font-size:clamp(20px,1.9vw,30px)}#vp .mg-sy{font-size:clamp(22px,2vw,32px)}#vp .mg-dm .mg-sy{font-size:clamp(34px,3.6vw,60px)}}
+@media (max-width:899px){#vp .mega{overflow:auto}#vp .mg-grid{flex:none}}
+/* v4.58 menu tile buttons use the sample-fill style (decision 277) */
+#vp .mg-go{align-self:flex-start;position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #FF0000;color:#F4F3EE;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;transition:color .3s,gap .3s}
+#vp .mg-go i{width:6px;height:6px;border-radius:50%;background:#FF0000;transition:background .3s}
+#vp .mg-go::before{content:"";position:absolute;inset:0;z-index:-1;background:#FF0000;transform:translateY(102%);border-radius:40% 40% 0 0/12px 12px 0 0;transition:transform .55s cubic-bezier(.2,.8,.2,1),border-radius .55s}
+#vp .mg-t:hover .mg-go,#vp .mg-t:focus-visible .mg-go{letter-spacing:.12em;color:#fff;gap:12px}
+#vp .mg-t:hover .mg-go::before,#vp .mg-t:focus-visible .mg-go::before{transform:translateY(0);border-radius:0}
+#vp .mg-t:hover .mg-go i{background:#fff}
+#vp .mg-test .mg-go{box-shadow:inset 0 0 0 1.5px #fff;color:#fff}
+#vp .mg-test .mg-go i{background:#fff}
+#vp .mg-test .mg-go::before{background:#0A0C00}
+#vp .mg-test:hover .mg-go i{background:#FF0000}

@@ -14,15 +14,16 @@ $flab_mg = array(
 $flab_sp = flab_specimens();
 ?>
 <div class="mega" id="mega" role="region" aria-label="Services" hidden>
+<div class="mg-bar"><span class="mono mg-lbl">Services · The FrshLabs Table</span><button type="button" class="mg-x" id="mgx" aria-label="Close the services menu"><span>Close</span><i aria-hidden="true"></i></button></div>
 <div class="mg-grid">
 <?php foreach ( $flab_mg as $i => $m ) : ?>
 <a class="mg-t mg-<?php echo esc_attr( $m[0] ); ?>" data-k="<?php echo esc_attr( $m[0] ); ?>" href="<?php echo esc_url( home_url( $m[3] ) ); ?>">
-<?php if ( isset( $flab_sp[ $m[0] ] ) ) : ?><img class="pt-img" src="<?php echo esc_url( FLAB_URL . 'assets/img/specimens/' . $flab_sp[ $m[0] ][0] . '.svg' ); ?>" alt="" width="300" height="324" loading="lazy" decoding="async"><?php endif; ?>
+<?php if ( isset( $flab_sp[ $m[0] ] ) ) : ?><img class="pt-img" src="<?php echo esc_url( FLAB_URL . 'assets/img/specimens/' . $flab_sp[ $m[0] ][0] . '.svg' ); ?>" alt="<?php echo esc_attr( $flab_sp[ $m[0] ][1] ); ?>" width="300" height="324" loading="lazy" decoding="async"><?php endif; ?>
 <span class="mg-top"><span class="mg-n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><span class="mg-sy" aria-hidden="true"><?php echo esc_html( $m[1] ); ?></span></span>
 <span class="mg-bd"><span class="mg-nm"><?php echo esc_html( $m[2] ); ?></span><span class="mg-d"><?php echo esc_html( $m[4] ); ?></span><span class="mg-in"><?php foreach ( $m[5] as $x ) : ?><span><?php echo esc_html( $x ); ?></span><?php endforeach; ?></span></span>
-<span class="mg-go">Explore <?php echo esc_html( strtolower( $m[2] ) === 'seo' ? 'SEO' : strtolower( $m[2] ) ); ?> <span aria-hidden="true">→</span></span>
+<span class="mg-go"><i aria-hidden="true"></i>Explore</span>
 </a>
 <?php endforeach; ?>
-<a class="mg-t mg-test" href="<?php echo esc_url( home_url( '/#audits' ) ); ?>" data-test="1"><span class="mg-top"><span class="mg-n">00</span></span><span class="mg-bd"><span class="mg-nm">Not sure what you need?</span><span class="mg-d">Run the free lab test on your website and see which services would help most.</span></span><span class="mg-go">Free lab test <span aria-hidden="true">→</span></span></a>
+<a class="mg-t mg-test" href="<?php echo esc_url( home_url( '/#audits' ) ); ?>" data-test="1"><span class="mg-top"><span class="mg-n">00</span></span><span class="mg-bd"><span class="mg-nm">Not sure what you need?</span><span class="mg-d">Run the free lab test on your website and see which services would help most.</span></span><span class="mg-go"><i aria-hidden="true"></i>Free lab test</span></a>
 </div>
 </div>
