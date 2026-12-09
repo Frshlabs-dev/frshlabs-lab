@@ -1926,3 +1926,17 @@ html.flcur-on #vp .vxret{display:none}
 #flcur.plane .fc-p{transition:transform .18s ease}
 #flcur.plane.hot .fc-p{transform:scale(1.15)}
 #flcur.plane.down .fc-p{transform:scale(.88)}
+/* v4.66 lab-glove pointer (decision 287): gloved index finger, fingertip = hotspot */
+#flcur .fc-p{left:-6.5px;top:-.5px;width:22px;height:30px;transform-origin:6.5px .5px}
+#flcur .fc-p .g1{fill:var(--fc-ink);stroke:rgba(10,12,0,.85);stroke-width:1.1;stroke-linejoin:round;opacity:1}
+#flcur .fc-p .g2{fill:none;stroke:rgba(10,12,0,.45);stroke-width:.9;stroke-linecap:round}
+#flcur .fc-p .g3{fill:var(--fc-ink);stroke:rgba(10,12,0,.85);stroke-width:1.1}
+#flcur .fc-p .g4{fill:none;stroke:#FF0000;stroke-width:.9}
+#flcur.onlight .fc-p .g1,#flcur.onlight .fc-p .g3{fill:#F4F3EE;stroke:#0A0C00}
+#flcur.onred .fc-p .g1,#flcur.onred .fc-p .g3{fill:#F4F3EE;stroke:#0A0C00}
+#flcur.onred .fc-p .g4{stroke:#0A0C00}
+#flcur.plane.hot .fc-p .g1,#flcur.plane.hot .fc-p .g3{fill:var(--fc-hot);stroke:rgba(10,12,0,.85)}
+#flcur.plane.hot .fc-p .g4{stroke:#F4F3EE}
+#flcur.plane.hot .fc-p .g2{stroke:rgba(255,255,255,.55)}
+#flcur.plane.hot .fc-p{transform:rotate(-8deg) scale(1.08)}
+#flcur.plane.down .fc-p,#flcur.plane.hot.down .fc-p{transform:rotate(-8deg) scale(.92,.86)}

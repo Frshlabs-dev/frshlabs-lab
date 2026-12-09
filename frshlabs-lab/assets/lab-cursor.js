@@ -9,7 +9,7 @@
 	c.innerHTML = '<div class="fc-r">' + src.outerHTML + '</div>' +
 		'<svg class="fc-t" viewBox="-50 -50 100 100"><circle r="46" class="t1"/><circle r="31" class="t2"/><circle r="16" class="t3"/><circle r="5" class="t4"/><path d="M0 -50V-38M0 38V50M-50 0H-38M38 0H50"/></svg>' +
 		'<span class="fc-ax fc-x"></span><span class="fc-ax fc-y"></span>' +
-		'<svg class="fc-p" viewBox="-2 -2 26 26"><path class="p1" d="M0 0 L22 9 L10 11 Z"/><path class="p2" d="M0 0 L10 11 L9 22 Z"/><path class="p3" d="M10 11 L13 16 L9 22 Z"/></svg>';
+		'<svg class="fc-p" viewBox="0 0 22 30"><path class="g1" d="M6.5 0.5C7.9 0.5 9 1.6 9 3V10C9 9 10 8.3 11 8.3C12 8.3 13 9 13 10V10.5C13 9.6 14 9 15 9C16 9 17 9.7 17 10.6V11.3C17 10.6 17.8 10.2 18.6 10.2C19.5 10.2 20.3 10.9 20.3 11.8V17C20.3 20.5 18.8 23 16.8 24H7.6C6.4 22.8 5 21 3.6 19L0.9 15.2C0.3 14.3 0.6 13.2 1.5 12.7C2.3 12.3 3.3 12.6 3.8 13.4L4 13.8V3C4 1.6 5.1 0.5 6.5 0.5Z"/><path class="g2" d="M13 10.6V14.6M17 11.3V14.6M9 10V14.2"/><rect class="g3" x="6.6" y="23.6" width="11.2" height="5.6" rx="1.4"/><path class="g4" d="M7.4 25.6H17M7.4 27.4H17"/></svg>';
 	document.body.appendChild(c); document.documentElement.classList.add('flcur-on');
 	var pg = c.querySelector('.fc-pg'), ang = -135, tgt = -135, px = 0, py = 0, ax = c.querySelector('.fc-x'), ay = c.querySelector('.fc-y'), lastT = null, pad = function (n) { return ('000' + Math.max(0, Math.round(n))).slice(-4); }, dev = document.getElementById('dev'), x = -200, y = -200, cx = x, cy = y, raf = 0, shown = false;
 	var HOT = 'a,button,label,select,summary,[role="button"],[role="switch"],.pt-el,.mg-t,.wcallb,.nt,.mrow,.sfd,canvas.wwave';
