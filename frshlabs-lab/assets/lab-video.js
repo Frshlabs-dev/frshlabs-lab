@@ -107,44 +107,65 @@
 			v.defaultMuted = true;
 			v.preload = 'auto';
 			var started = false,
-				direct = function () {
-					/* stream the file straight from the server */
-					if (v.getAttribute('src') && v.getAttribute('src').indexOf('blob:') !== 0) return;
-					v.src = VS + ver;
-				},
 				go = function () {
-					/* v4.88/4.90.1 (decisions 309, 312): the poster paints first; the film is then downloaded whole into memory
-					   so scroll-scrubbing never waits on the network. If that download is blocked, stalls or the browser refuses
-					   the in-memory copy, it streams the file directly instead; frame sheets are the last resort. */
+					/* v4.91.2 (decision 315): stream the film right away so frames show and scrub as soon as they arrive (never a
+					   frozen poster while a download finishes). In parallel the whole file is pulled into memory; once it is there
+					   the player swaps to that copy at the same frame, so scrubbing anywhere is instant from then on. */
 					if (started) return;
 					started = true;
-					if (window.fetch && window.URL && URL.createObjectURL) {
+					v.src = VS + ver;
+					if (window.fetch && window.URL && URL.createObjectURL)
 						fetch(VS + ver)
 							.then(function (r) {
 								if (!r.ok) throw 0;
 								return r.blob();
 							})
 							.then(function (b) {
-								if (!useV && !v.getAttribute('src')) v.src = URL.createObjectURL(b);
+								if (fellBack) return;
+								var v2 = document.createElement('video');
+								v2.className = v.className;
+								v2.muted = v2.defaultMuted = true;
+								v2.playsInline = true;
+								v2.setAttribute('playsinline', '');
+								v2.setAttribute('aria-hidden', 'true');
+								v2.preload = 'auto';
+								v2.hidden = true;
+								v2.addEventListener(
+									'loadeddata',
+									function () {
+										var swap = function () {
+											if (fellBack) return;
+											var old = v;
+											v2.hidden = false;
+											v = v2;
+											useV = true;
+											cv.hidden = true;
+											old.removeAttribute('id');
+											old.removeAttribute('src');
+											try {
+												old.load();
+											} catch (e) {}
+											old.remove();
+											v2.id = 'vx';
+										};
+										v2.addEventListener('seeked', swap, { once: true });
+										try {
+											v2.currentTime = t;
+										} catch (e) {
+											swap();
+										}
+									},
+									{ once: true },
+								);
+								v.parentNode.insertBefore(v2, v.nextSibling);
+								v2.src = URL.createObjectURL(b);
 							})
-							.catch(direct);
-						setTimeout(function () {
-							if (!useV && !v.getAttribute('src')) direct();
-						}, 6000);
-					} else direct();
+							.catch(function () {});
 					setTimeout(function () {
 						if (!useV) fallBack();
 					}, 20000);
 				};
-			if (document.readyState === 'complete') setTimeout(go, 50);
-			else
-				addEventListener(
-					'load',
-					function () {
-						setTimeout(go, 50);
-					},
-					{ once: true },
-				);
+			go();
 			addEventListener('scroll', go, { once: true, passive: true });
 			v.addEventListener('loadeddata', function () {
 				if (fellBack) return;
@@ -153,8 +174,7 @@
 				cv.hidden = true;
 			});
 			v.addEventListener('error', function () {
-				if ((v.getAttribute('src') || '').indexOf('blob:') === 0) direct();
-				else fallBack(true);
+				fallBack(true);
 			});
 		} else fallBack();
 		function pump() {
