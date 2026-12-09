@@ -20,6 +20,7 @@
 	if (mf && !reduce) {
 		var rws = [].slice.call(mf.querySelectorAll('.mrow:not(.mcols)'));
 		var tick = function () {
+			if (mf.dataset.ext) { requestAnimationFrame(tick); return; } /* the Field report pin drives the bars on desktop */
 			var vh = innerHeight;
 			rws.forEach(function (r) {
 				var b = r.getBoundingClientRect(), mid = b.top + b.height / 2;

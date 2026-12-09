@@ -47,7 +47,7 @@
 	   glide in and count. Everything is tied to scroll position, so scrolling back plays it in reverse.
 	   Small screens: no pin, words fill as they pass a reading line. Text always stays in the page. */
 	var dcl = $('#vp #dcl'), stmt = dcl ? $('.dclp', dcl) : null, words = [], dclW = [], dclN = [], dclSt = [],
-		dclOn = false, dclH = null, dclPin = null, dclTrack = null, dclBody = null;
+		dclOn = false, dclH = null, dclPin = null, dclTrack = null, dclBody = null, dclNext = null, dclMf = null, dclRows = [], dclKw = [];
 	function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
 	function eOut(x) { return 1 - Math.pow(1 - x, 3); }
 	if (dcl) {
@@ -71,16 +71,26 @@
 		while (dcl.firstChild) dclTrack.appendChild(dcl.firstChild);
 		dclTrack.appendChild(dclBody);
 		dclPin = document.createElement('div'); dclPin.className = 'dclpin'; dclPin.appendChild(dclTrack); dcl.appendChild(dclPin);
+		/* the brands (Declassified cases) live in the same pin and rise as the field report fades out */
+		var mk = $('#vp #s3 .mkick'), mf = $('#vp #files');
+		if (mk && mf) {
+			dclNext = document.createElement('div'); dclNext.className = 'dclnext';
+			dclNext.appendChild(mk); dclNext.appendChild(mf); dclPin.appendChild(dclNext);
+			dclMf = mf; dclRows = $$('.mrow:not(.mcols)', mf);
+			dclKw = []; var kh = $('h2', mk); if (kh) { kh.classList.remove('fx-h'); var kt = kh.textContent; kh.textContent = '';
+				kt.split(/\s+/).forEach(function (w, i) { if (i) kh.appendChild(document.createTextNode(' ')); var o = document.createElement('span'), n = document.createElement('span'); o.className = 'dw'; n.className = 'dwi'; n.textContent = w; o.appendChild(n); kh.appendChild(o); dclKw.push(n); }); }
+		}
 	}
 	function dclClear() {
-		[dclH, dclBody, dclTrack].concat(dclW, words, dclSt).forEach(function (el) { if (el) { el.style.transform = ''; el.style.opacity = ''; } });
+		[dclH, dclBody, dclTrack, dclNext, dclMf].concat(dclW, words, dclSt, dclRows, dclKw).forEach(function (el) { if (el) { el.style.transform = ''; el.style.opacity = ''; } });
 	}
 	function dclSetup() {
 		if (!dcl) return;
 		var want = innerWidth >= 900;
 		if (want !== dclOn) dclClear();
 		dclOn = want; dcl.classList.toggle('on', want);
-		dcl.style.height = want ? (innerHeight * 4.2) + 'px' : '';
+		dcl.style.height = want ? (innerHeight * 6) + 'px' : '';
+		if (dclMf) { if (want) dclMf.dataset.ext = '1'; else { delete dclMf.dataset.ext; dclRows.forEach(function (r) { r.style.removeProperty('--p'); }); } }
 	}
 	function dclFrame(H) {
 		if (!dcl) return;
@@ -91,7 +101,7 @@
 			dclN.forEach(function (n) { var q = n.getBoundingClientRect(), e = cl((H * .95 - q.top) / (H * .35), 0, 1); n.textContent = Math.round(+n.dataset.v * eOut(e)) + '+'; });
 			return;
 		}
-		var r = dcl.getBoundingClientRect(), pinH = H - 56, k = cl((56 - r.top) / Math.max(1, r.height - pinH), 0, 1);
+		var r = dcl.getBoundingClientRect(), pinH = H - 56, K = cl((56 - r.top) / Math.max(1, r.height - pinH), 0, 1), k = cl(K / .66, 0, 1);
 		/* 1 · headline rises word by word, centred in the screen */
 		dclW.forEach(function (w, i) { var e = eOut(cl((k - i * .016) / .09, 0, 1)); w.style.transform = 'translate3d(0,' + ((1 - e) * 110).toFixed(1) + '%,0)'; });
 		/* 2 · it glides up to the top and shrinks */
@@ -99,10 +109,12 @@
 			mid = Math.max(0, (pinH - hh) / 2 - top0);
 		dclH.style.transform = 'translate3d(0,' + ((1 - sh) * mid).toFixed(1) + 'px,0) scale(' + S.toFixed(4) + ')';
 		/* 3 · statement glides in word by word under it */
-		var w = cl((k - .28) / .34, 0, 1), N = words.length, win = 7;
+		var w = cl((k - .28) / .34, 0, 1), N = words.length, win = 7,
+			o = ease(cl((K - .64) / .12, 0, 1)); /* hand-over: words dissolve upward from the last one back */
 		words.forEach(function (el, j) {
-			var e = eOut(cl((w * (N + win) - j) / win, 0, 1));
-			el.style.transform = 'translate3d(0,' + ((1 - e) * .55).toFixed(3) + 'em,0)';
+			var e = eOut(cl((w * (N + win) - j) / win, 0, 1)), x = cl((o * (N + win) - (N - 1 - j)) / win, 0, 1);
+			el.style.transform = 'translate3d(0,' + ((1 - e) * .55 - x * .9).toFixed(3) + 'em,0)';
+			el.style.opacity = o > 0 ? (1 - x).toFixed(3) : '';
 			el.classList.toggle('on', e > .5);
 		});
 		var ba = ease(cl((k - .24) / .08, 0, 1));
@@ -117,6 +129,24 @@
 			st.style.transform = 'translate3d(' + ((1 - e) * 140).toFixed(1) + 'px,' + ((1 - e) * 60).toFixed(1) + 'px,0)';
 			st.style.opacity = e.toFixed(3);
 			var n = $('.dcn', st); if (n) n.textContent = Math.round(+n.dataset.v * e) + '+';
+		});
+		/* 5 · the field report lifts away and Declassified cases rises into the same screen */
+		var out = ease(cl((K - .7) / .1, 0, 1));
+		dclTrack.style.transform = 'translate3d(0,' + (-lift - out * 120).toFixed(1) + 'px,0)';
+		dclTrack.style.opacity = (1 - out).toFixed(3);
+		if (!dclNext) return;
+		var nx = ease(cl((K - .72) / .1, 0, 1)), nh = dclNext.scrollHeight, fit = Math.min(1, (pinH - 24) / Math.max(1, nh));
+		dclNext.style.opacity = nx.toFixed(3);
+		dclNext.style.transform = 'translate3d(0,' + ((1 - nx) * 90).toFixed(1) + 'px,0) scale(' + fit.toFixed(4) + ')';
+		dclNext.style.pointerEvents = nx > .5 ? 'auto' : 'none';
+		dclKw.forEach(function (wd, i) { var e = eOut(cl((K - .73 - i * .008) / .06, 0, 1)); wd.style.transform = 'translate3d(0,' + ((1 - e) * 110).toFixed(1) + '%,0)'; });
+		var pe = eOut(cl((K - .76) / .08, 0, 1));
+		dclMf.style.transform = 'translate3d(0,' + ((1 - pe) * 70).toFixed(1) + '%,0) rotate(' + ((1 - pe) * 4).toFixed(2) + 'deg)';
+		dclRows.forEach(function (row, i) {
+			var e = eOut(cl((K - .8 - i * .012) / .06, 0, 1)), d = cl((K - .86 - i * .012) / .05, 0, 1);
+			row.style.transform = 'translate3d(' + ((1 - e) * -60).toFixed(1) + 'px,0,0)'; row.style.opacity = e.toFixed(3);
+			row.style.setProperty('--p', d.toFixed(3)); /* bars pull back one row after another */
+			if (d > .98) row.dispatchEvent(new Event('mouseenter'));
 		});
 	}
 	dclSetup();

@@ -1394,3 +1394,22 @@ footer#ft #wm{font-family:Unbounded,sans-serif;color:#F4F3EE;font-size:clamp(64p
 #vp #s3 .dclp{font-weight:500;letter-spacing:-.05em;font-size:clamp(22px,3.5vw,62px);line-height:1.16}
 #vp #s3 .dclst .st .h{font-weight:700;letter-spacing:-.08em}
 #vp .gxt,#vp .gx h1,#vp .gx h2{letter-spacing:-.06em}
+/* v4.27 · supplied frshlabs logo; full-width layout */
+#vp .flnav .fllogo{display:inline-flex;align-items:center;line-height:0}
+#vp .flnav .fllogo .flogo{height:17px;width:auto;display:block}
+footer#ft #wm{line-height:0;font-size:0!important}
+footer#ft #wm .flogo{display:block;width:100%;height:auto}
+#vp{--gut:clamp(20px,3.4vw,72px)}
+#vp .inr,#vp .pr,#vp .tbx{max-width:none}
+/* v4.27 · Declassified cases rises into the Field report pin as the text fades out */
+#vp #s3 .dclwrap.on .dclnext{position:absolute;left:0;right:0;top:0;padding-top:clamp(18px,3vh,36px);opacity:0;transform-origin:50% 0;will-change:transform,opacity;pointer-events:none}
+#vp #s3 .dclwrap.on .dclnext .mkick{margin-top:0}
+#vp #s3 .dclwrap.on .dclnext .mkick h2 .dw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+#vp #s3 .dclwrap.on .dclnext .mkick h2 .dwi{display:inline-block}
+#vp #s3 .dclwrap.on .dclnext .mfst{transform-origin:20% 100%;will-change:transform}
+#vp #s3 .dclwrap.on .dclnext .mrow{will-change:transform,opacity}
+#vp #s3 .dclwrap.on .fx-w{will-change:transform,opacity}
+#vp .secl{left:calc(var(--gut) + 150px)!important}
+#vp #s3 .dclwrap.on .dclnext{transform-origin:0 0}
+#vp #s3 .dclwrap.on .dclnext .mrow{padding:9px 0}
+#vp #s3 .dclwrap.on .dclnext .mfst{margin-top:18px}

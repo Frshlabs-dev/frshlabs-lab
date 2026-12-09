@@ -4,7 +4,7 @@
 <div id="fly"></div>
 
 <div style="position:sticky;top:0;z-index:30;height:0">
-<header class="row flnav" style="justify-content:space-between;background:#0A0C00;border-bottom:1px solid rgba(255,255,255,.08)"><a href="<?php echo esc_url(home_url('/')); ?>" class="fllogo" aria-label="frshlabs home">frshlabs</a><nav class="row" aria-label="Primary" style="gap:14px;font-size:12px"><?php flab_nav(); ?><a class="mono flph" href="tel:<?php echo esc_attr(flab_tel()); ?>"><?php echo esc_html(flab_opt('phone')); ?></a><a class="lr go" href="<?php echo esc_url(home_url('/contact/')); ?>" style="padding:7px 12px;font-size:10px"><i></i>Let's Talk</a></nav></header>
+<header class="row flnav" style="justify-content:space-between;background:#0A0C00;border-bottom:1px solid rgba(255,255,255,.08)"><a href="<?php echo esc_url(home_url('/')); ?>" class="fllogo" aria-label="frshlabs home"><?php echo flab_logo_svg( '', '' ); // phpcs:ignore ?></a><nav class="row" aria-label="Primary" style="gap:14px;font-size:12px"><?php flab_nav(); ?><a class="mono flph" href="tel:<?php echo esc_attr(flab_tel()); ?>"><?php echo esc_html(flab_opt('phone')); ?></a><a class="lr go" href="<?php echo esc_url(home_url('/contact/')); ?>" style="padding:7px 12px;font-size:10px"><i></i>Let's Talk</a></nav></header>
 <div class="row mono secl" style="position:absolute;top:58px;gap:8px"><span class="live"><i></i></span><span id="secl">FL-01 · Chamber</span></div>
 <div style="position:absolute;left:0;top:0;height:2px;background:#FF0000;width:0" id="bar"></div></div>
 
@@ -68,6 +68,6 @@
 
 <footer data-l="Locations" id="ft" class="dk" style="padding:40px 20px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.07)">
 <div class="row mono" style="justify-content:space-between;margin-top:0;flex-wrap:wrap"><span>FRSHLABS © COPYRIGHT <?php echo esc_html(gmdate('Y')); ?>. ALL RIGHTS RESERVED.</span><a href="<?php echo esc_url(get_privacy_policy_url()?:home_url('/privacy-policy/')); ?>" style="color:inherit;text-decoration:none">Privacy Policy</a></div>
-<div id="wm" class="h" aria-hidden="true" style="font-size:116px;font-weight:700;letter-spacing:-0.06em;margin-top:18px;line-height:.8;transform:translateY(60%)">frshlabs</div>
+<div id="wm" aria-hidden="true" style="transform:translateY(60%)"><?php echo flab_logo_svg( '', '' ); // phpcs:ignore ?></div>
 </footer>
 </div>
