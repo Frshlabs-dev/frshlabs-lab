@@ -17,6 +17,7 @@
 		panels = [].slice.call(sec.querySelectorAll('.gxp')),
 		marks = [].slice.call(sec.querySelectorAll('.gxs')),
 		T = document.getElementById('mcT'),
+		ST = document.getElementById('mcSt'),
 		FILL = document.getElementById('mcFill'),
 		PTR = document.getElementById('msPtr'),
 		BS = document.getElementById('vxSkip'),
@@ -46,6 +47,7 @@
 			P = fin ? 1 : cl((i + (x - CUTS[i]) / (CUTS[i + 1] - CUTS[i])) / NST);
 		if (i !== cur) {
 			cur = i;
+			if (ST) ST.textContent = fin ? 'Lab' : (marks[i] ? marks[i].textContent.trim() : '');
 			panels.forEach(function (p, k) {
 				p.classList.toggle('on', k === pi);
 			});
@@ -282,7 +284,7 @@
 						last = 0;
 					}
 				} else exact = false;
-				T.textContent = exact ? tc(t) : 'Loading…';
+				T.textContent = tc(t); /* never a loading message: the poster/frames are always on screen (decision 314) */
 				paint(t);
 			}
 			requestAnimationFrame(L);
@@ -318,7 +320,7 @@
 	});
 	(function L() {
 		t = v.currentTime || 0;
-		T.textContent = v.readyState >= 2 ? tc(t) : 'Loading…';
+		T.textContent = tc(t);
 		paint(t);
 		requestAnimationFrame(L);
 	})();
