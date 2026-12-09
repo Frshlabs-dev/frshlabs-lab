@@ -2874,6 +2874,10 @@ html.fl-light #vp .wcallb .wpl:not(.fl-ink):not(.fl-ink *){background:#0A0C00!im
 html.fl-light #vp .wcallb.on .wpl:not(.fl-ink):not(.fl-ink *){background:#FF0000!important;border-color:#FF0000!important}
 html.fl-light #vp .x .bc .bgo:not(.fl-ink):not(.fl-ink *){border-top-color:#0A0C00!important}
 html.fl-light #vp .x .bc .bgo:not(:hover) .ar:not(.fl-ink):not(.fl-ink *){border-color:#0A0C00!important;color:#0A0C00!important}
+html.fl-light #vp .nt .st.st:not(.fl-ink):not(.fl-ink *){background:none!important;border:1.5px solid currentColor!important}
+html.fl-light #vp .nt.red .st.st:not(.fl-ink):not(.fl-ink *){color:#fff!important}
+html.fl-light #vp .nt.red h3:not(.fl-ink):not(.fl-ink *),html.fl-light #vp .nt.red h3 a:not(.fl-ink):not(.fl-ink *),html.fl-light #vp .nt.red .ex.ex:not(.fl-ink):not(.fl-ink *){color:#fff!important}
+html.fl-light #vp .nt.red .dt.dt:not(.fl-ink):not(.fl-ink *){color:rgba(255,255,255,.8)!important}
 html.fl-light #flvr:not(.fl-ink):not(.fl-ink *){color:#0A0C00}
 html.fl-light #flvr:not(.fl-ink):not(.fl-ink *)::before{opacity:.16}
 html.fl-light #vp #dev.fl-ink{box-shadow:none!important;border:0!important}

@@ -127,6 +127,10 @@ html.fl-light #vp .wcallb .wpl{background:#0A0C00!important;border-color:#0A0C00
 html.fl-light #vp .wcallb.on .wpl{background:#FF0000!important;border-color:#FF0000!important}
 html.fl-light #vp .x .bc .bgo{border-top-color:#0A0C00!important}
 html.fl-light #vp .x .bc .bgo:not(:hover) .ar{border-color:#0A0C00!important;color:#0A0C00!important}
+html.fl-light #vp .nt .st.st{background:none!important;border:1.5px solid currentColor!important}
+html.fl-light #vp .nt.red .st.st{color:#fff!important}
+html.fl-light #vp .nt.red h3,html.fl-light #vp .nt.red h3 a,html.fl-light #vp .nt.red .ex.ex{color:#fff!important}
+html.fl-light #vp .nt.red .dt.dt{color:rgba(255,255,255,.8)!important}
 html.fl-light #flvr{color:#0A0C00}
 html.fl-light #flvr::before{opacity:.16}
 html.fl-light #vp #dev.fl-ink{box-shadow:none!important;border:0!important}
