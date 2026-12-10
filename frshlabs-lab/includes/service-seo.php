@@ -232,7 +232,7 @@ function flab_rm_breadcrumbs_on() {
 /* The FAQ questions written into a post: the H3s under its "FAQs" H2. */
 function flab_post_faqs( $html ) {
 	$out = array();
-	if ( ! preg_match( '#<h2[^>]*>\s*(?:FAQs?|Frequently asked questions)\s*</h2>(.*?)(?=<h2|$)#is', $html, $m ) ) {
+	if ( ! preg_match( '#<h2[^>]*>\s*(?:FAQs?|Frequently asked questions|Preguntas frecuentes)\s*</h2>(.*?)(?=<h2|$)#is', $html, $m ) ) {
 		return $out;
 	}
 	preg_match_all( '#<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|$)#is', $m[1], $qs, PREG_SET_ORDER );

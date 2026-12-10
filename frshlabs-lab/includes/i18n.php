@@ -142,8 +142,18 @@ function flab_url_build( $p, $path ) {
 }
 
 /* home_url() follows the current language on the front end, so every link the plugin prints stays in Spanish. */
+/* WP strips the home path from the request without a slash boundary, so "/es" would eat the start of
+   slugs like "estrategia-…". The request is already rewritten to the real path, so parse it against the plain home. */
+add_filter( 'do_parse_request', function ( $do ) {
+	$GLOBALS['flab_parsing'] = 1;
+	return $do;
+}, 1 );
+add_action( 'parse_request', function () {
+	unset( $GLOBALS['flab_parsing'] );
+}, 0 );
+
 add_filter( 'home_url', function ( $url, $path ) {
-	if ( ! flab_is_es() || ! empty( $GLOBALS['flab_no_es'] ) || ( is_admin() && ! wp_doing_ajax() ) ) {
+	if ( ! flab_is_es() || ! empty( $GLOBALS['flab_no_es'] ) || ! empty( $GLOBALS['flab_parsing'] ) || ( is_admin() && ! wp_doing_ajax() ) ) {
 		return $url;
 	}
 	if ( preg_match( '#^/?(wp-|xmlrpc|feed|\?)#', (string) $path ) ) {
@@ -191,7 +201,7 @@ add_action( 'template_redirect', function () {
 
 /* Lists only show articles in the current language. */
 add_action( 'pre_get_posts', function ( $q ) {
-	if ( is_admin() || $q->is_singular() || $q->get( 'name' ) || $q->get( 'p' ) || $q->get( 'post__in' ) ) {
+	if ( is_admin() || $q->is_singular() || $q->get( 'name' ) || $q->get( 'p' ) || $q->get( 'post__in' ) || in_array( $q->get( 'meta_key' ), array( '_flab_lang', '_flab_tr' ), true ) ) {
 		return;
 	}
 	$pt = $q->get( 'post_type' );
