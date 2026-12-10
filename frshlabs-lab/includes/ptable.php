@@ -27,7 +27,7 @@ function flab_pt_elements() {
 		'dm' => array( 'Dm', 'Digital marketing', '/marketing/', 'Growth' ),
 		'se' => array( 'Se', 'SEO', '/search-engine-optimization/', 'Growth' ),
 		'lg' => array( 'Lg', 'Lead generation', '/lead-generation/', 'Growth' ),
-		'av' => array( 'Av', 'Advertising', '/contact/', 'Growth' ),
+		'av' => array( 'Av', 'Advertising', '/advertising/', 'Growth' ),
 		'wd' => array( 'Wd', 'Web design', '/web-design/', 'Brand and web' ),
 		'br' => array( 'Br', 'Branding', '/brand-creation/', 'Brand and web' ),
 		'ec' => array( 'Ec', 'Ecommerce', '/ecommerce/', 'Commerce' ),

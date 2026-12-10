@@ -2,13 +2,25 @@
 defined( 'ABSPATH' ) || exit;
 
 /** FL-06 lab board: latest 3 posts as pinned sticky notes (hover shows the excerpt). */
-function flab_board() {
-	$q = new WP_Query( array(
+function flab_board( $args = array() ) {
+	$q = new WP_Query( array_merge( array(
 		'post_type'           => 'post',
 		'posts_per_page'      => 3,
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
-	) );
+	), (array) flab_ctx( 'board' ), $args ) );
+	/* On a service page, the cluster's main guide leads: it links to every other article in the cluster. */
+	$flab_b = (array) flab_ctx( 'board' );
+	if ( ! empty( $flab_b['category_name'] ) && empty( $args ) ) {
+		$pil = get_posts( array( 'post_type' => 'post', 'category_name' => $flab_b['category_name'], 'meta_key' => 'rank_math_pillar_content', 'meta_value' => 'on', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $pil ) {
+			$rest = get_posts( array( 'post_type' => 'post', 'category_name' => $flab_b['category_name'], 'post__not_in' => $pil, 'numberposts' => 2, 'fields' => 'ids', 'ignore_sticky_posts' => true ) );
+			$q    = new WP_Query( array( 'post_type' => 'post', 'post__in' => array_merge( $pil, $rest ), 'orderby' => 'post__in', 'posts_per_page' => 3, 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+		}
+	}
+	if ( ! $q->have_posts() && flab_ctx( 'board' ) ) {
+		$q = new WP_Query( array_merge( array( 'post_type' => 'post', 'posts_per_page' => 3, 'ignore_sticky_posts' => true, 'no_found_rows' => true ), $args ) );
+	}
 	if ( ! $q->have_posts() ) {
 		return;
 	}

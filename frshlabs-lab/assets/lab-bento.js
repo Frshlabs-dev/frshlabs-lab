@@ -1,3 +1,5 @@
+/* research findings bento: only on pages that have it */
+if (document.getElementById('stage')) {
 const $ = (s) => document.querySelector(s),
 	R = Math.random,
 	PI = Math.PI,
@@ -1013,3 +1015,4 @@ const t0 = performance.now();
 	});
 	requestAnimationFrame(L);
 })(t0);
+}

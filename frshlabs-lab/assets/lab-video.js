@@ -114,7 +114,10 @@
 					if (started) return;
 					started = true;
 					v.src = VS + ver;
-					if (window.fetch && window.URL && URL.createObjectURL)
+					var cn = navigator.connection || {},
+						lean = mob || cn.saveData || /2g|3g/.test(cn.effectiveType || '');
+					/* SEO/perf: phones and slow or data-saver connections stream only, so the film is never downloaded twice */
+					var pull = function () {
 						fetch(VS + ver)
 							.then(function (r) {
 								if (!r.ok) throw 0;
@@ -161,6 +164,12 @@
 								v2.src = URL.createObjectURL(b);
 							})
 							.catch(function () {});
+					};
+					/* the in-memory copy waits for the page to finish loading, so it never competes with first paint */
+					if (!lean && window.fetch && window.URL && URL.createObjectURL) {
+						if (document.readyState === 'complete') pull();
+						else addEventListener('load', pull, { once: true });
+					}
 					setTimeout(function () {
 						if (!useV) fallBack();
 					}, 20000);

@@ -21,8 +21,8 @@ add_action( 'wp_head', function () {
 		'@context'           => 'https://schema.org',
 		'@type'              => 'ProfessionalService',
 		'@id'                => $home . '#organization',
-		'name'               => 'Frshlabs',
-		'alternateName'      => 'frshlabs',
+		'name'               => 'FrshLabs',
+		'alternateName'      => 'Frshlabs',
 		'description'        => flab_seo_meta()['desc'],
 		'slogan'             => 'Digital Marketing Agency',
 		'image'              => flab_seo_meta()['image'],
@@ -43,7 +43,7 @@ add_action( 'wp_head', function () {
 	$page = array(
 		'@context'    => 'https://schema.org',
 		'@graph'      => array(
-			array( '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => 'Frshlabs', 'publisher' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
+			array( '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => 'FrshLabs', 'publisher' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
 			array( '@type' => 'WebPage', '@id' => $home . '#webpage', 'url' => $home, 'name' => flab_seo_meta()['title'], 'headline' => 'Digital Marketing Agency', 'description' => flab_seo_meta()['desc'], 'isPartOf' => array( '@id' => $home . '#website' ), 'about' => array( '@id' => $home . '#organization' ), 'inLanguage' => 'en-US' ),
 		),
 	);

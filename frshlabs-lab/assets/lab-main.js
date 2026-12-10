@@ -637,7 +637,8 @@
 			o.x.clearRect(0, 0, w, h);
 			F[o.k](o.x, w, h, t, o.m, o.s);
 		}
-		const pc = cl(flowP($('#s3')) * 2);
+		const s3 = $('#s3'),
+			pc = s3 ? cl(flowP(s3) * 2) : 1; /* pages without the field report */
 		$$('.cn').forEach((n) => (n.textContent = Math.round(+n.dataset.v * pc) + '+'));
 
 		$('#wm').style.transform = 'translateY(' + (1 - cl(flowP($('#ft')) * 1.6)) * 60 + '%)';
@@ -713,7 +714,7 @@
 				open = h24 >= 9 && h24 < 18 && p.weekday !== 'Sat' && p.weekday !== 'Sun';
 			c.querySelector('.hm').textContent = p.hour + ':' + p.minute;
 			c.querySelector('.ap').textContent = (p.dayPeriod || '').toUpperCase();
-			c.querySelector('.stz').textContent = p.weekday + ' · ' + p.timeZoneName;
+			c.querySelector('.stz').textContent = (document.documentElement.lang === 'es' ? { Mon: 'lun', Tue: 'mar', Wed: 'mié', Thu: 'jue', Fri: 'vie', Sat: 'sáb', Sun: 'dom' }[p.weekday] || p.weekday : p.weekday) + ' · ' + p.timeZoneName;
 			c.querySelector('.ssl').textContent = open ? 'Open now' : 'After hours';
 			c.classList.toggle('open', open);
 		});

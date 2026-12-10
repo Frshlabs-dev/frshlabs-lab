@@ -6,7 +6,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_head', function () {
-	if ( ! flab_is_lab_page() ) {
+	if ( ! flab_uses_lab() ) {
 		return;
 	}
 	echo "<script>(function(){try{var a=JSON.parse(localStorage.getItem('flabA11y')||'{}'),h=document.documentElement;if(a.mode==='light')h.classList.add('fl-light');if(a.size===1)h.classList.add('fl-s1');if(a.size===2)h.classList.add('fl-s2');if(a.motion)h.classList.add('fl-rm');if(a.ul)h.classList.add('fl-ul')}catch(e){}})();</script>\n";
@@ -14,8 +14,11 @@ add_action( 'wp_head', function () {
 
 /** The panel markup (printed once, after the nav). */
 function flab_a11y_panel() {
-	$en = home_url( '/' );
-	$es = home_url( '/es/' );
+	$alt = function_exists( 'flab_alt_urls' ) ? flab_alt_urls() : array( 'en' => '', 'es' => '' );
+	$GLOBALS['flab_no_es'] = 1;
+	$en = $alt['en'] ? $alt['en'] : home_url( '/' );
+	unset( $GLOBALS['flab_no_es'] );
+	$es = $alt['es'] ? $alt['es'] : ( function_exists( 'flab_url_es' ) ? flab_url_es( $en ) : home_url( '/es/' ) );
 	$is_es = function_exists( 'flab_is_es' ) && flab_is_es();
 	?>
 <div class="flpanel fl-ink" id="flpanel" role="dialog" aria-modal="false" aria-labelledby="flpt" hidden>

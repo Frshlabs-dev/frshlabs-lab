@@ -55,8 +55,8 @@ function flab_services() {
 		array( 'Branding', '/brand-creation/' ),
 		array( 'App Development', '/app-development/' ),
 		array( 'Ecommerce', '/ecommerce/' ),
-		array( 'Advertising', '' ),
-		array( 'Videography', '' ),
+		array( 'Advertising', '/advertising/' ),
+		array( 'Videography', '/videography/' ),
 	);
 }
 
@@ -70,7 +70,8 @@ function flab_service_link( $key ) {
 		'Branding'        => array( 'Brand Creation', '/brand-creation/' ),
 		'App Development' => array( 'App Development', '/app-development/' ),
 		'Ecommerce'       => array( 'Ecommerce', '/ecommerce/' ),
-		'Advertising'     => array( 'Advertising', '/contact/' ),
+		'Advertising'     => array( 'Advertising', '/advertising/' ),
+		'Videography'     => array( 'Videography', '/videography/' ),
 	);
 	return isset( $map[ $key ] ) ? $map[ $key ] : array( $key, '/' );
 }
@@ -99,6 +100,7 @@ function flab_stations() {
 
 /* Recorded FAQ calls: assets/audio/call-01.mp3 … with assets/audio/calls.json ({"1":{"d":seconds,"q":question_end}}). */
 function flab_call_audio() {
+	if ( function_exists( 'flab_ctx' ) && flab_ctx( 'faqs' ) ) { return array(); } /* recordings belong to the home page questions */
 	$f = FLAB_DIR . 'assets/audio/calls.json';
 	if ( ! file_exists( $f ) ) { return array(); }
 	$m = json_decode( (string) file_get_contents( $f ), true );

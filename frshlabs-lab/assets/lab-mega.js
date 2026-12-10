@@ -3,7 +3,8 @@
 	var mega = document.getElementById('mega');
 	if (!mega) return;
 	var trig = [].slice.call(document.querySelectorAll('.flnav nav a')).filter(function (a) {
-		return /^\s*services\s*$/i.test(a.textContent);
+		var t = [].slice.call(a.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join('');
+		return /^\s*(services|servicios)\s*$/i.test(t);
 	})[0];
 	var burger = document.getElementById('mgb');
 	if (!trig && !burger) return;

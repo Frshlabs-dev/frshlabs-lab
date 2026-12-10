@@ -161,6 +161,9 @@ html.fl-light #vp #audits .pt-grid.fl-ink{border-radius:14px;padding:10px;box-sh
 html.fl-light #vp .fl-ink.sta,html.fl-light #vp .x .bc.fl-ink{box-shadow:0 24px 44px -30px rgba(10,12,0,.6)!important}
 html.fl-light #vp #s3 .dclst .st.st{background:none!important;border-top:0!important;border-right:0!important;border-bottom:0!important}
 html.fl-light #vp #s3 .dclst .st.st:first-child{border-left:0!important;padding-left:0!important}
+html.fl-light #vp .ntchips a.mono.mono{border:1px solid rgba(10,12,0,.25)!important;color:rgba(10,12,0,.7)!important}
+html.fl-light #vp .ntchips a.mono.mono.on{background:#FF0000!important;border-color:#FF0000!important;color:#fff!important}
+html.fl-light #vp .ntchips a.mono.mono:hover{border-color:#FF0000!important;color:#FF0000!important}
 html.fl-light #flvr{color:#0A0C00}
 html.fl-light #flvr::before{opacity:.16}
 html.fl-light #vp #dev.fl-ink{box-shadow:none!important;border:0!important}

@@ -356,11 +356,11 @@
 	/* ---------- hand-over between every section (same feel as Field report -> Declassified cases) ----------
 	   as a section ends, its headline dissolves upward word by word (last word first) and its blocks lift and fade;
 	   the next section's headline rises word by word and its blocks glide up into place. Scroll-tied both ways. */
-	var tSecs = ['#svcintro', '#services', '#audits', '#s3', '#faq', '#story', '#board', '#hello']
-			.map(function (q) {
-				return $('#vp ' + q);
-			})
-			.filter(Boolean),
+	/* the stage takes the page's own sections in page order (home: case files to intake); a page's opening
+	   sections (service hero, method, article) and the hero film stay outside it */
+	var tSecs = $$('#vp > section').filter(function (s) {
+			return !s.classList.contains('vxsec') && !s.hasAttribute('data-nostage');
+		}),
 		tHeads = [];
 	tSecs.forEach(function (sec) {
 		if (sec.id === 's3') return;

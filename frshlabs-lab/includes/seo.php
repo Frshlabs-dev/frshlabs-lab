@@ -37,7 +37,7 @@ add_action( 'wp_head', function () {
 		'<meta name="description" content="' . esc_attr( $m['desc'] ) . '">',
 		'<meta name="robots" content="index, follow, max-image-preview:large">',
 		'<meta property="og:type" content="website">',
-		'<meta property="og:site_name" content="Frshlabs">',
+		'<meta property="og:site_name" content="FrshLabs">',
 		'<meta property="og:title" content="' . esc_attr( $m['title'] ) . '">',
 		'<meta property="og:description" content="' . esc_attr( $m['desc'] ) . '">',
 		'<meta property="og:url" content="' . esc_url( $url ) . '">',
@@ -48,7 +48,7 @@ add_action( 'wp_head', function () {
 	);
 	if ( $m['image'] ) {
 		$out[] = '<meta property="og:image" content="' . esc_url( $m['image'] ) . '">';
-		$out[] = '<meta property="og:image:alt" content="Frshlabs digital marketing agency: the lab bench film">';
+		$out[] = '<meta property="og:image:alt" content="FrshLabs digital marketing agency: the lab bench film">';
 		$out[] = '<meta name="twitter:image" content="' . esc_url( $m['image'] ) . '">';
 	}
 	echo implode( "\n", $out ) . "\n";

@@ -33,7 +33,7 @@ function flab_handle_request() {
 	}
 	set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
 
-	$kind  = in_array( $_POST['kind'] ?? '', array( 'calculator', 'estimate', 'build' ), true ) ? sanitize_key( $_POST['kind'] ) : 'intake';
+	$kind  = in_array( $_POST['kind'] ?? '', array( 'calculator', 'estimate', 'build', 'rfp' ), true ) ? sanitize_key( $_POST['kind'] ) : 'intake';
 	$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
 	if ( ! is_email( $email ) ) {
 		wp_send_json_error( array( 'msg' => 'Enter a valid email.' ), 400 );
@@ -55,6 +55,8 @@ function flab_handle_request() {
 		'estimate' => sanitize_text_field( wp_unslash( $_POST['estimate'] ?? '' ) ),
 		'idea'     => sanitize_textarea_field( wp_unslash( $_POST['idea'] ?? '' ) ),
 		'brief'    => sanitize_textarea_field( wp_unslash( $_POST['brief'] ?? '' ) ),
+		'company'  => sanitize_text_field( wp_unslash( $_POST['company'] ?? '' ) ),
+		'deadline' => sanitize_text_field( wp_unslash( $_POST['deadline'] ?? '' ) ),
 		'page'     => esc_url_raw( wp_unslash( $_POST['page'] ?? '' ) ),
 		'time'     => current_time( 'mysql' ),
 	);
@@ -66,13 +68,46 @@ function flab_handle_request() {
 		$data = flab_geo_fill( $data ); /* city and location from the visitor's IP: the form doesn't ask */
 	}
 
+	$flab_att = array();
+	if ( 'rfp' === $kind ) {
+		if ( '' === $data['name'] ) {
+			wp_send_json_error( array( 'msg' => 'Add your name.' ), 400 );
+		}
+		if ( ! empty( $_FILES['rfp']['name'] ) ) {
+			$f   = $_FILES['rfp']; // phpcs:ignore
+			$ok  = array( 'pdf' => 'application/pdf', 'doc' => 'application/msword', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'xls' => 'application/vnd.ms-excel', 'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'ppt' => 'application/vnd.ms-powerpoint', 'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'txt' => 'text/plain', 'zip' => 'application/zip' );
+			if ( (int) $f['size'] > 15 * MB_IN_BYTES ) {
+				wp_send_json_error( array( 'msg' => 'That file is over 15 MB. Email it to us instead.' ), 400 );
+			}
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			$dir = function ( $u ) {
+				$u['subdir'] = '/flab-rfp';
+				$u['path']   = $u['basedir'] . $u['subdir'];
+				$u['url']    = $u['baseurl'] . $u['subdir'];
+				return $u;
+			};
+			add_filter( 'upload_dir', $dir );
+			$up = wp_handle_upload( $f, array( 'test_form' => false, 'mimes' => $ok, 'unique_filename_callback' => function ( $d, $n, $e ) { return 'rfp-' . wp_generate_password( 10, false ) . $e; } ) );
+			remove_filter( 'upload_dir', $dir );
+			if ( empty( $up['file'] ) ) {
+				wp_send_json_error( array( 'msg' => 'Upload a PDF, Word, Excel, PowerPoint, text or zip file.' ), 400 );
+			}
+			$idx = dirname( $up['file'] ) . '/index.php';
+			if ( ! file_exists( $idx ) ) {
+				file_put_contents( $idx, '<?php // Silence.' );
+			}
+			$data['file'] = $up['url'];
+			$flab_att[]   = $up['file'];
+		}
+	}
+
 	if ( 'build' === $kind && ( '' === $data['name'] || '' === $data['idea'] ) ) {
 		wp_send_json_error( array( 'msg' => 'Add your name and what you want to build.' ), 400 );
 	}
 
-	$title = 'build' === $kind ? sprintf( 'Unlisted experiment · %s · %s', $data['name'], $email ) : ( 'intake' === $kind
+	$title = 'rfp' === $kind ? sprintf( 'RFP · %s · %s', $data['company'] ?: $data['name'], $email ) : ( 'build' === $kind ? sprintf( 'Unlisted experiment · %s · %s', $data['name'], $email ) : ( 'intake' === $kind
 		? ( $data['brief'] ? 'No website · ' : '' ) . sprintf( '%s · %s · %s', $data['name'], $data['city'], $data['ref'] ?: 'Intake' )
-		: ( 'estimate' === $kind ? sprintf( 'App estimate · %s · %s', $email, $data['estimate'] ) : sprintf( 'Calculator · %s · %s/mo', $email, $data['lift'] ) ) );
+		: ( 'estimate' === $kind ? sprintf( 'App estimate · %s · %s', $email, $data['estimate'] ) : sprintf( 'Calculator · %s · %s/mo', $email, $data['lift'] ) ) ) );
 	$id = wp_insert_post( array( 'post_type' => 'flab_request', 'post_status' => 'private', 'post_title' => $title ) );
 	if ( $id && ! is_wp_error( $id ) ) {
 		foreach ( $data as $k => $v ) {
@@ -88,7 +123,7 @@ function flab_handle_request() {
 			$lines[] = ucfirst( $k ) . ': ' . ( is_array( $v ) ? implode( ', ', $v ) : $v );
 		}
 	}
-	wp_mail( $to, 'New Lab Request: ' . $title, implode( "\n", $lines ), array( 'Reply-To: ' . ( $data['name'] ?: $email ) . ' <' . $email . '>' ) );
+	wp_mail( $to, 'New Lab Request: ' . $title, implode( "\n", $lines ), array( 'Reply-To: ' . ( $data['name'] ?: $email ) . ' <' . $email . '>' ), $flab_att );
 
 	// optional CRM webhook
 	$hook = flab_opt( 'webhook' );
