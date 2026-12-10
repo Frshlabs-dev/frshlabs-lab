@@ -889,3 +889,23 @@
 	});
 	apply();
 })();
+
+/* v5.0.1 scroll performance: looping animations (audit card ring and scan bars, film details) pause while their
+   section is off screen, so the browser is not repainting things nobody can see while the page scrolls */
+(function () {
+	if (!('IntersectionObserver' in window)) return;
+	var els = [].slice.call(document.querySelectorAll('#vp > section, #vp aside.acta'));
+	if (!els.length) return;
+	var io = new IntersectionObserver(
+		function (es) {
+			es.forEach(function (e) {
+				if (e.isIntersecting) e.target.removeAttribute('data-off');
+				else e.target.setAttribute('data-off', '');
+			});
+		},
+		{ rootMargin: '200px 0px' }
+	);
+	els.forEach(function (el) {
+		io.observe(el);
+	});
+})();
