@@ -1,3 +1,15 @@
+/* v5.0.2 header height = white top bar + nav (56px); sticky sections and scroll math use it. Kept current on resize. */
+var FLHDR = 92;
+(function () {
+	var set = function () {
+		var tb = document.querySelector('.fltop'),
+			h = tb ? tb.offsetHeight : 0;
+		FLHDR = 56 + h;
+		document.documentElement.style.setProperty('--tbh', h + 'px');
+	};
+	set();
+	addEventListener('resize', set, { passive: true });
+})();
 (async function () {
 	const $ = (s) => document.querySelector(s),
 		$$ = (s) => [...document.querySelectorAll(s)],
@@ -908,4 +920,28 @@
 	els.forEach(function (el) {
 		io.observe(el);
 	});
+})();
+
+/* v5.0.3 smooth scrolling under the pointer: while the page scrolls, hover effects are switched off. Otherwise every
+   card, row and note that slides under a still pointer starts its hover lift animation mid-scroll, which fights the
+   scroll motion and stutters. Hover comes back 150ms after scrolling stops. */
+(function () {
+	var root = document.documentElement,
+		t = 0,
+		on = false;
+	addEventListener(
+		'scroll',
+		function () {
+			if (!on) {
+				on = true;
+				root.classList.add('flscr');
+			}
+			clearTimeout(t);
+			t = setTimeout(function () {
+				on = false;
+				root.classList.remove('flscr');
+			}, 150);
+		},
+		{ passive: true },
+	);
 })();

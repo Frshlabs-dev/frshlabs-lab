@@ -38,14 +38,14 @@
 			if (window.FLSTAGE) window.FLSTAGE.go('audits', true);
 			else {
 				var s = document.getElementById('audits');
-				if (s) scrollTo({ top: pageTop(s) - 56, behavior: 'auto' });
+				if (s) scrollTo({ top: pageTop(s) - FLHDR, behavior: 'auto' });
 			}
 			/* sections above can still be settling (fonts, images, scroll scenes): re-aim until it holds */
 			[350, 900, 1600, 2600, 4000].forEach(function (ms) {
 				setTimeout(function () {
 					var s = document.getElementById('audits');
 					if (!s || window.FLSTAGE) return;
-					var want = pageTop(s) - 56;
+					var want = pageTop(s) - FLHDR;
 					if (Math.abs(scrollY - want) > 12) scrollTo({ top: want, behavior: 'auto' });
 				}, ms);
 			});
@@ -64,13 +64,13 @@
 			if (window.FLSTAGE) window.FLSTAGE.go('hello', true);
 			else {
 				var s = document.getElementById('hello');
-				if (s) scrollTo({ top: pageTop(s) - 56, behavior: 'auto' });
+				if (s) scrollTo({ top: pageTop(s) - FLHDR, behavior: 'auto' });
 			}
 			[350, 900, 1600, 2600].forEach(function (ms) {
 				setTimeout(function () {
 					var s = document.getElementById('hello');
 					if (!s || window.FLSTAGE) return;
-					var want = pageTop(s) - 56;
+					var want = pageTop(s) - FLHDR;
 					if (Math.abs(scrollY - want) > 12) scrollTo({ top: want, behavior: 'auto' });
 				}, ms);
 			});

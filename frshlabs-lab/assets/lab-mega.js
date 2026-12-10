@@ -26,6 +26,7 @@
 		clearTimeout(t);
 		if (open) return;
 		open = true;
+		lockOn();
 		at = Date.now();
 		fit();
 		document.documentElement.classList.add('mg-lock');
@@ -44,6 +45,7 @@
 		clearTimeout(t);
 		if (!open) return;
 		open = false;
+		lockOff();
 		document.documentElement.classList.remove('mg-lock');
 		if (burger) {
 			burger.classList.remove('on');
@@ -173,8 +175,15 @@
 				e.preventDefault();
 		}
 	}
-	addEventListener('wheel', block, { passive: false });
-	addEventListener('touchmove', block, { passive: false });
+	/* v5.0.3 the scroll lock only listens while the menu is open, so normal page scrolling never waits on this script */
+	function lockOn() {
+		addEventListener('wheel', block, { passive: false });
+		addEventListener('touchmove', block, { passive: false });
+	}
+	function lockOff() {
+		removeEventListener('wheel', block, { passive: false });
+		removeEventListener('touchmove', block, { passive: false });
+	}
 	addEventListener('keydown', function (e) {
 		if (
 			open &&

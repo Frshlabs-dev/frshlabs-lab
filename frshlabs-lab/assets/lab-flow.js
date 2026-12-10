@@ -271,8 +271,8 @@
 			return;
 		}
 		var r = dcl.getBoundingClientRect(),
-			pinH = H - 56,
-			K = dclKo != null ? dclKo : cl((56 - r.top) / Math.max(1, r.height - pinH), 0, 1),
+			pinH = H - FLHDR,
+			K = dclKo != null ? dclKo : cl((FLHDR - r.top) / Math.max(1, r.height - pinH), 0, 1),
 			k = cl(K / 0.66, 0, 1);
 		/* 1 · headline rises word by word, centred in the screen */
 		dclW.forEach(function (w, i) {
@@ -463,7 +463,7 @@
 			sec.style.zIndex = 2 + i;
 			if (i < tSecs.length - 1) {
 				sec.style.position = 'sticky';
-				sec.style.top = Math.min(56, H - sec.offsetHeight) + 'px';
+				sec.style.top = Math.min(FLHDR, H - sec.offsetHeight) + 'px';
 			}
 			sec.style.marginTop = i && sec.id !== 's3' ? tGap + 'px' : '';
 		});
@@ -484,7 +484,7 @@
 		if (!B) return 0;
 		var g = B.id === 's3' ? 0 : tGap,
 			bt = B.getBoundingClientRect().top;
-		return { x: cl((H + g - bt) / Math.max(1, H + g - 56), 0, 1), bt: bt, B: B };
+		return { x: cl((H + g - bt) / Math.max(1, H + g - FLHDR), 0, 1), bt: bt, B: B };
 	}
 	function tFrame(H) {
 		if (stOn) return;
@@ -501,7 +501,7 @@
 				own = sec.id === 's3' || !inn /* s3 runs its own pinned sequence */,
 				o = ease(cl(ox / 0.45, 0, 1)),
 				ip = own ? 1 : cl((ix - 0.42) / 0.58, 0, 1),
-				comp = !own && inn && inn.bt > 56 ? inn.bt - 56 : 0;
+				comp = !own && inn && inn.bt > FLHDR ? inn.bt - FLHDR : 0;
 			sec.style.visibility = ox >= 1 ? 'hidden' : '';
 			sec.style.backgroundColor = !own && ix < 1 ? 'transparent' : '';
 			/* one colour across the screen while the tone turns */
@@ -663,7 +663,7 @@
 		if (!hzOn || svc.classList.contains('gv')) return;
 		var r = svc.getBoundingClientRect(),
 			span = svc.offsetHeight - pin.offsetHeight,
-			k = hzKo != null ? hzKo : span > 0 ? cl((56 - r.top) / span, 0, 1) : 0,
+			k = hzKo != null ? hzKo : span > 0 ? cl((FLHDR - r.top) / span, 0, 1) : 0,
 			x = cl(k / 0.86, 0, 1) * hzMax; /* straight track; the last bit of scroll holds on the final folder */
 		grid.style.transform = 'translate3d(' + -x + 'px,0,0)';
 		var W = innerWidth,
@@ -801,7 +801,7 @@
 	function stMeasure() {
 		if (!stOn) return;
 		var H = innerHeight,
-			pinH = H - 56;
+			pinH = H - FLHDR;
 		stT = Math.round(H * 1.25);
 		if (window.FLSTG_H !== pinH) {
 			window.FLSTG_H = pinH;
@@ -854,7 +854,7 @@
 		})[0];
 		if (!o) return;
 		scrollTo({
-			top: scrollY + flst.getBoundingClientRect().top - 56 + o.start + 2,
+			top: scrollY + flst.getBoundingClientRect().top - FLHDR + o.start + 2,
 			behavior: reduce || now ? 'auto' : 'smooth',
 		});
 	}
@@ -908,7 +908,7 @@
 
 	function stScene(o, mode, x, H) {
 		/* mode: 'hold' | 'out' | 'in' | 'off' */
-		var pinH = H - 56;
+		var pinH = H - FLHDR;
 		if (o.id === 'svcintro' && o.hh && mode !== 'off') {
 			svcScene(o, mode, x, pinH);
 			return;
@@ -1027,7 +1027,7 @@
 	function stFrame(H) {
 		if (!stOn) return;
 		var sr = flst.getBoundingClientRect(),
-			y = cl(56 - sr.top, 0, stTotal),
+			y = cl(FLHDR - sr.top, 0, stTotal),
 			cur = 0,
 			x = 0,
 			p = 0,
@@ -1035,7 +1035,7 @@
 			lead = false;
 		if (stHero) {
 			var hb = stHero.getBoundingClientRect().bottom,
-				hf = cl((H - hb) / Math.max(1, (H - 56 - stLead) * 1.2), 0, 1),
+				hf = cl((H - hb) / Math.max(1, (H - FLHDR - stLead) * 1.2), 0, 1),
 				hu = $('.gxhud', stHero);
 			stHero.style.opacity = hf ? (1 - ease(hf)).toFixed(3) : '';
 			if (hu) hu.style.translate = hf ? '0 ' + (-ease(hf) * 70).toFixed(1) + 'px' : '';
